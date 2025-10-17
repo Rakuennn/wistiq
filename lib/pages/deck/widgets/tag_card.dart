@@ -12,7 +12,10 @@ class TagCard extends StatelessWidget {
         borderRadius: BorderRadius.all(Radius.circular(8)),
         border: Border.all(color: Colors.white),
       ),
-      child: Padding(padding: const EdgeInsets.all(4), child: Text(text)),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 6, right: 6),
+        child: Center(child: Text(text)),
+      ),
     );
   }
 }

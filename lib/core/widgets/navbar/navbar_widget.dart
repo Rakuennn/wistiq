@@ -21,8 +21,7 @@ class NavbarWidget extends ConsumerWidget  {
       ),
       child: NavigationBar(
         selectedIndex: selectedIndex,
-        onDestinationSelected: (value) =>
-            ref.read(navIndexProvider.notifier).state = value,
+        onDestinationSelected: (value) => ref.read(navIndexProvider.notifier).state = value,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
         indicatorColor: Colors.transparent,
         elevation: 0,

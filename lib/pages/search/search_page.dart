@@ -14,11 +14,12 @@ class SearchPage extends StatelessWidget {
           children: [
             Expanded(
               child: Container(
+                padding: EdgeInsets.only(left: 8, right: 8, top: 4, bottom: 4),
                 decoration: BoxDecoration(
                   color: const Color.fromARGB(123, 110, 110, 110),
                   borderRadius: BorderRadius.all(Radius.circular(24)),
                 ),
-                child: Center(child: Text("Search")),
+                child: Text("Search"),
               ),
             ),
             IconButton(icon: const Icon(Icons.search), onPressed: () {}),

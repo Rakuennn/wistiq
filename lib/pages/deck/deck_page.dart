@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/widgets/dashed_border.dart';
+import 'package:wistiq_project/pages/cards/cards_page.dart';
 import 'package:wistiq_project/pages/deck/deck_state.dart';
 import 'package:wistiq_project/pages/deck/widgets/status_card.dart';
 import 'package:wistiq_project/pages/deck/widgets/tag_card.dart';
@@ -14,7 +15,7 @@ class DeckPage extends ConsumerWidget {
   final double authorNameSize = 16.0;
   final double classIconSize = 80;
   final double buttonFontSize = 18;
-  final double tagGap = 8;
+  final double tagGap = 4;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final toggleStarIcon = ref.watch(starIconProvider);
@@ -170,7 +171,15 @@ class DeckPage extends ConsumerWidget {
                   ),
                 ),
               ),
-              WistiqCard(title: "title", onTap: () {}),
+              WistiqCard(
+                title: "title",
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const CardsPage()),
+                  );
+                },
+              ),
               WistiqCard(title: "title", onTap: () {}),
               WistiqCard(title: "title", onTap: () {}),
               WistiqCard(title: "title", onTap: () {}),
@@ -182,6 +191,3 @@ class DeckPage extends ConsumerWidget {
     );
   }
 }
-
-
-
