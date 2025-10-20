@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wistiq_project/pages/deck/deck_page.dart';
+import 'package:wistiq_project/pages/class/class_page.dart';
 import 'package:wistiq_project/pages/search/search_page.dart';
 
 class WistiqClass extends StatelessWidget {

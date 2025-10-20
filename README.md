@@ -1,16 +1,41 @@
-# wistiq_project
+# Wistiq Project
 
-A new Flutter project.
+A flash card Application
 
-## Getting Started
+# 📁 Project Structure Overview
 
-This project is a starting point for a Flutter application.
+lib
+ ├── core
+ |   ├── constant
+ |   ├── resources
+ |   ├── utils
+ |   └── widgets
+ |
+ └── pages
 
-A few resources to get you started if this is your first Flutter project:
+🧩 core/
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Contains core components and shared logic used throughout the project.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+constant/ — Stores all constant values used in the project (e.g., API keys, routes, colors, etc.).
+
+resources/ — Handles access to various assets and resources (e.g., images, icons, fonts) but does not store the actual files themselves.
+
+utils/ — Contains reusable utility functions that can be used across different parts of the app.
+
+widgets/ — Stores shared widgets or UI components that are reused in multiple screens.
+
+📄 pages/
+
+Contains all the individual screens or pages of the application.
+Each page represents a distinct view or section of the app (e.g., Home, Settings, Profile).
+
+widgets/ — in each page use for only in the page.
+
+## Naming Convention
+
+Folder / File: lower_snake_case
+
+Class / Enum / Extension: PascalCase
+
+Variable / Function / Parameter / Argument: lowerCamelCase
