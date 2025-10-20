@@ -1,41 +1,49 @@
-# Wistiq Project
+Wistiq
 
-A flash card Application
+A simple, fast flash card application.
 
-# 📁 Project Structure Overview
+Project Structure
+lib/
+├─ core/
+│  ├─ constant/     # Project-wide constants (e.g., routes, colors)
+│  ├─ resources/    # Accessors/mappers for asset paths & loaders (not the asset files)
+│  ├─ utils/        # Reusable utility functions
+│  └─ widgets/      # Shared/reusable UI widgets
+└─ pages/           # Application screens (Home, Settings, Profile, etc.)
 
-lib
- ├── core
- |   ├── constant
- |   ├── resources
- |   ├── utils
- |   └── widgets
- |
- └── pages
+Details
 
-🧩 core/
+core/
+Shared building blocks and logic used across the app.
 
-Contains core components and shared logic used throughout the project.
+constant/ — Stores all constant values used in the project (e.g., routes, colors, feature flags).
 
-constant/ — Stores all constant values used in the project (e.g., API keys, routes, colors, etc.).
+resources/ — Centralized access to assets (images, icons, fonts) and related helpers. Does not store the actual asset files.
 
-resources/ — Handles access to various assets and resources (e.g., images, icons, fonts) but does not store the actual files themselves.
+utils/ — Reusable helper/utility functions.
 
-utils/ — Contains reusable utility functions that can be used across different parts of the app.
+widgets/ — Shared widgets/UI components used in multiple screens.
 
-widgets/ — Stores shared widgets or UI components that are reused in multiple screens.
+pages/
+Contains all the individual screens of the app.
+Each page represents a distinct view (e.g., home_page, settings_page, profile_page).
 
-📄 pages/
+Page-local widgets — Place widgets used only by a specific page inside that page’s folder (e.g., pages/review_page/widgets/…).
 
-Contains all the individual screens or pages of the application.
-Each page represents a distinct view or section of the app (e.g., Home, Settings, Profile).
+Naming Conventions
 
-widgets/ — in each page use for only in the page.
+Folders & files: lower_snake_case
 
-## Naming Convention
+Examples: home_page.dart, flashcard_item.dart, app_router.dart
 
-Folder / File: lower_snake_case
+Classes / Enums / Extensions: PascalCase
 
-Class / Enum / Extension: PascalCase
+Examples: FlashcardItem, AuthStatus, BuildContextX
 
-Variable / Function / Parameter / Argument: lowerCamelCase
+Variables / Functions / Parameters / Arguments: lowerCamelCase
+
+Examples: itemCount, loadDecks(), isDarkMode
+
+Tests: end with _test.dart
+
+Example: home_page_test.dart
