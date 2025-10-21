@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/adapters.dart';
-import 'package:wistiq_project/core/constants/hive_constants.dart';
-import 'package:wistiq_project/core/widgets/navbar/navshell.dart';
+import 'package:wistiq_project/core/widgets/navbar/nav_shell.dart';
+import 'package:wistiq_project/database/hive_service.dart';
 
-Future<void> main() async {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Hive.initFlutter();
-  await Hive.openBox(HiveConstants.hiveBox);
+  //init Hive Database
+  await HiveService().initialize();
 
   runApp(const ProviderScope(child: MyApp()));
 }
