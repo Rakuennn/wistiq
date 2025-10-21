@@ -1,49 +1,44 @@
-Wistiq
+# Wistiq Project
 
-A simple, fast flash card application.
+A flash card Application
 
-Project Structure
-lib/
-├─ core/
-│  ├─ constant/     # Project-wide constants (e.g., routes, colors)
-│  ├─ resources/    # Accessors/mappers for asset paths & loaders (not the asset files)
-│  ├─ utils/        # Reusable utility functions
-│  └─ widgets/      # Shared/reusable UI widgets
-└─ pages/           # Application screens (Home, Settings, Profile, etc.)
+# Project Structure Overview
 
-Details
+| Folder | Description |
+| --- | --- |
+| *core* | Contains core components and shared logic used throughout the project. |
+| constant | Stores all constant values used in the project  |
+| resources | Handles access to various assets and resources (e.g., images, icons, fonts) |
+| utils | Contains reusable utility functions that can be used across different parts of the app. |
+| widgets | Stores shared widgets or UI components that are reused in multiple screens. |
+| *pages* | Contains all the individual screens or pages of the application. |
+| widgets | in each page use for only in the page. |
 
-core/
-Shared building blocks and logic used across the app.
+> [!NOTE]
+> Each page represents a distinct view or section of the app (e.g., Home, Settings, Profile).
 
-constant/ — Stores all constant values used in the project (e.g., routes, colors, feature flags).
+## Naming Convention
 
-resources/ — Centralized access to assets (images, icons, fonts) and related helpers. Does not store the actual asset files.
+Folder / File 
+> lower_snake_case
 
-utils/ — Reusable helper/utility functions.
+Class / Enum / Extension 
+> PascalCase
 
-widgets/ — Shared widgets/UI components used in multiple screens.
+Variable / Function / Parameter / Argument 
+> lowerCamelCase
 
-pages/
-Contains all the individual screens of the app.
-Each page represents a distinct view (e.g., home_page, settings_page, profile_page).
+# How to run Project 
 
-Page-local widgets — Place widgets used only by a specific page inside that page’s folder (e.g., pages/review_page/widgets/…).
+### widow
+- pub command
+```
+flutter pub get
+flutter pub outdated
+flutter pub upgrade
+``` 
 
-Naming Conventions
-
-Folders & files: lower_snake_case
-
-Examples: home_page.dart, flashcard_item.dart, app_router.dart
-
-Classes / Enums / Extensions: PascalCase
-
-Examples: FlashcardItem, AuthStatus, BuildContextX
-
-Variables / Functions / Parameters / Arguments: lowerCamelCase
-
-Examples: itemCount, loadDecks(), isDarkMode
-
-Tests: end with _test.dart
-
-Example: home_page_test.dart
+- run poject
+```
+flutter run
+```
