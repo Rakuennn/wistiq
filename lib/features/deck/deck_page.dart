@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/resources/gen/assets.gen.dart';
 import 'package:wistiq_project/core/widgets/dashed_border.dart';
-import 'package:wistiq_project/pages/deck/deck_state.dart';
-import 'package:wistiq_project/pages/deck/widgets/status_card.dart';
-import 'package:wistiq_project/pages/deck/widgets/tag_card.dart';
+import 'package:wistiq_project/features/deck/deck_state.dart';
+import 'package:wistiq_project/features/deck/widgets/status_card.dart';
+import 'package:wistiq_project/features/deck/widgets/tag_card.dart';
 
 class CardsPage extends ConsumerWidget {
   const CardsPage({super.key});
