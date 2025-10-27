@@ -1,4 +1,5 @@
 import 'package:hive_ce_flutter/adapters.dart';
+import 'package:wistiq_project/database/hive_adapters/hive_registrar.g.dart';
 
 class HiveService {
   HiveService._internal();
@@ -8,5 +9,6 @@ class HiveService {
 
   Future<void> initialize() async {
     await Hive.initFlutter();
+    Hive.registerAdapters();
   }
 }

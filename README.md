@@ -47,6 +47,12 @@ flutter pub add
 flutter run
 ```
 
+- generate code
+```
+dart run build_runner clean
+dart run build_runner build --delete-conflicting-outputs
+```
+
 # Project Documentation
 
 [Application Design](https://www.figma.com/design/N7obN2ulJKF2pgS9C1GW7u/Wistiq-Project?node-id=0-1&p=f&t=a4qP0LujkF1UIeCc-0)
