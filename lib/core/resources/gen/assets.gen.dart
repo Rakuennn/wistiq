@@ -51,7 +51,8 @@ class $AssetsIconsAppbarIconsGen {
 
   /// File path: assets/icons/appbar_icons/insert_chart_outlined.png
   AssetGenImage get insertChartOutlined => const AssetGenImage(
-      'assets/icons/appbar_icons/insert_chart_outlined.png');
+    'assets/icons/appbar_icons/insert_chart_outlined.png',
+  );
 
   /// File path: assets/icons/appbar_icons/notifications.png
   AssetGenImage get notifications =>
@@ -63,15 +64,15 @@ class $AssetsIconsAppbarIconsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
-        aleartNotifications,
-        backward,
-        calendarToday,
-        createIcon,
-        fire,
-        insertChartOutlined,
-        notifications,
-        searchIcon
-      ];
+    aleartNotifications,
+    backward,
+    calendarToday,
+    createIcon,
+    fire,
+    insertChartOutlined,
+    notifications,
+    searchIcon,
+  ];
 }
 
 class $AssetsIconsNavButtomIconsGen {
@@ -95,7 +96,8 @@ class $AssetsIconsNavButtomIconsGen {
 
   /// File path: assets/icons/nav_buttom_icons/profile_filled_icon.svg
   SvgGenImage get profileFilledIcon => const SvgGenImage(
-      'assets/icons/nav_buttom_icons/profile_filled_icon.svg');
+    'assets/icons/nav_buttom_icons/profile_filled_icon.svg',
+  );
 
   /// File path: assets/icons/nav_buttom_icons/profile_icon.svg
   SvgGenImage get profileIcon =>
@@ -103,13 +105,13 @@ class $AssetsIconsNavButtomIconsGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
-        decksFilledIcon,
-        decksOutlineIcon,
-        homeFilledIcon,
-        homeOutlineIcon,
-        profileFilledIcon,
-        profileIcon
-      ];
+    decksFilledIcon,
+    decksOutlineIcon,
+    homeFilledIcon,
+    homeOutlineIcon,
+    profileFilledIcon,
+    profileIcon,
+  ];
 }
 
 class Assets {
@@ -185,15 +187,8 @@ class AssetGenImage {
     );
   }
 
-  ImageProvider provider({
-    AssetBundle? bundle,
-    String? package,
-  }) {
-    return AssetImage(
-      _assetName,
-      bundle: bundle,
-      package: package,
-    );
+  ImageProvider provider({AssetBundle? bundle, String? package}) {
+    return AssetImage(_assetName, bundle: bundle, package: package);
   }
 
   String get path => _assetName;
@@ -214,17 +209,11 @@ class AssetGenImageAnimation {
 }
 
 class SvgGenImage {
-  const SvgGenImage(
-    this._assetName, {
-    this.size,
-    this.flavors = const {},
-  }) : _isVecFormat = false;
+  const SvgGenImage(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = false;
 
-  const SvgGenImage.vec(
-    this._assetName, {
-    this.size,
-    this.flavors = const {},
-  }) : _isVecFormat = true;
+  const SvgGenImage.vec(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = true;
 
   final String _assetName;
   final Size? size;
@@ -280,7 +269,8 @@ class SvgGenImage {
       placeholderBuilder: placeholderBuilder,
       semanticsLabel: semanticsLabel,
       excludeFromSemantics: excludeFromSemantics,
-      colorFilter: colorFilter ??
+      colorFilter:
+          colorFilter ??
           (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
       clipBehavior: clipBehavior,
       cacheColorFilter: cacheColorFilter,

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:wistiq_project/features/class/class_page.dart';
-import 'package:wistiq_project/features/search/search_page.dart';
+import 'package:wistiq_project/presentation/class/class_page.dart';
+import 'package:wistiq_project/presentation/search/search_page.dart';
 
-class WistiqClass extends StatelessWidget {
-  const WistiqClass({super.key});
+class FolderPage extends StatelessWidget {
+  const FolderPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +41,7 @@ class WistiqClass extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute<void>(
-                      builder: (context) => const DeckPage(),
+                      builder: (context) => const ClassPage(),
                     ),
                   );
                 },
