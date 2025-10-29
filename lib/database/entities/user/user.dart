@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 @immutable
 class User {
-  final String id;
+  final int id;
   final String name;
   final String lastName;
   final int streak;

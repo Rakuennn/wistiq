@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ClassEnrollment {
 
- String get id; String get userId; String get classId; DateTime get lastReviewedAt; bool get isFavorite;
+ int get id; int get userId; int get classId; DateTime get lastReviewedAt; bool get isFavorite;
 /// Create a copy of ClassEnrollment
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $ClassEnrollmentCopyWith<$Res>  {
   factory $ClassEnrollmentCopyWith(ClassEnrollment value, $Res Function(ClassEnrollment) _then) = _$ClassEnrollmentCopyWithImpl;
 @useResult
 $Res call({
- String id, String userId, String classId, DateTime lastReviewedAt, bool isFavorite
+ int id, int userId, int classId, DateTime lastReviewedAt, bool isFavorite
 });
 
 
@@ -68,9 +68,9 @@ class _$ClassEnrollmentCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? classId = null,Object? lastReviewedAt = null,Object? isFavorite = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as String,classId: null == classId ? _self.classId : classId // ignore: cast_nullable_to_non_nullable
-as String,lastReviewedAt: null == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable
+as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as int,classId: null == classId ? _self.classId : classId // ignore: cast_nullable_to_non_nullable
+as int,lastReviewedAt: null == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -157,7 +157,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String userId,  String classId,  DateTime lastReviewedAt,  bool isFavorite)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int userId,  int classId,  DateTime lastReviewedAt,  bool isFavorite)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ClassEnrollment() when $default != null:
 return $default(_that.id,_that.userId,_that.classId,_that.lastReviewedAt,_that.isFavorite);case _:
@@ -178,7 +178,7 @@ return $default(_that.id,_that.userId,_that.classId,_that.lastReviewedAt,_that.i
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String userId,  String classId,  DateTime lastReviewedAt,  bool isFavorite)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int userId,  int classId,  DateTime lastReviewedAt,  bool isFavorite)  $default,) {final _that = this;
 switch (_that) {
 case _ClassEnrollment():
 return $default(_that.id,_that.userId,_that.classId,_that.lastReviewedAt,_that.isFavorite);case _:
@@ -198,7 +198,7 @@ return $default(_that.id,_that.userId,_that.classId,_that.lastReviewedAt,_that.i
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String userId,  String classId,  DateTime lastReviewedAt,  bool isFavorite)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int userId,  int classId,  DateTime lastReviewedAt,  bool isFavorite)?  $default,) {final _that = this;
 switch (_that) {
 case _ClassEnrollment() when $default != null:
 return $default(_that.id,_that.userId,_that.classId,_that.lastReviewedAt,_that.isFavorite);case _:
@@ -216,9 +216,9 @@ class _ClassEnrollment implements ClassEnrollment {
    _ClassEnrollment({required this.id, required this.userId, required this.classId, required this.lastReviewedAt, required this.isFavorite});
   factory _ClassEnrollment.fromJson(Map<String, dynamic> json) => _$ClassEnrollmentFromJson(json);
 
-@override final  String id;
-@override final  String userId;
-@override final  String classId;
+@override final  int id;
+@override final  int userId;
+@override final  int classId;
 @override final  DateTime lastReviewedAt;
 @override final  bool isFavorite;
 
@@ -255,7 +255,7 @@ abstract mixin class _$ClassEnrollmentCopyWith<$Res> implements $ClassEnrollment
   factory _$ClassEnrollmentCopyWith(_ClassEnrollment value, $Res Function(_ClassEnrollment) _then) = __$ClassEnrollmentCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String userId, String classId, DateTime lastReviewedAt, bool isFavorite
+ int id, int userId, int classId, DateTime lastReviewedAt, bool isFavorite
 });
 
 
@@ -275,9 +275,9 @@ class __$ClassEnrollmentCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? classId = null,Object? lastReviewedAt = null,Object? isFavorite = null,}) {
   return _then(_ClassEnrollment(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as String,classId: null == classId ? _self.classId : classId // ignore: cast_nullable_to_non_nullable
-as String,lastReviewedAt: null == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable
+as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as int,classId: null == classId ? _self.classId : classId // ignore: cast_nullable_to_non_nullable
+as int,lastReviewedAt: null == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

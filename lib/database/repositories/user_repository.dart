@@ -1,28 +1,23 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce_flutter/adapters.dart';
-import 'package:injectable/injectable.dart';
 import 'package:wistiq_project/database/entities/user/user.dart';
+import 'package:wistiq_project/database/hive/hive_box.dart';
 
-abstract class IUserRepository {
-  Future<void> saveUser(User user);
-  User? getUser(String id);
-}
+final userRepositoryProvider = Provider<UserRepository>((ref) {
+  final box = Hive.box<User>(HiveBox.user);
+  return UserRepository(box);
+});
 
-@LazySingleton(as: IUserRepository)
-class UserRepository implements IUserRepository {
-
+class UserRepository {
   final Box<User> _userBox;
 
-  // Inject Dependency
   UserRepository(this._userBox);
 
-  @override
   Future<void> saveUser(User user) async {
     await _userBox.put(user.id, user);
   }
 
-  @override
-  User? getUser(String id) {
+  User? getUser(int id) {
     return _userBox.get(id);
   }
 }
-

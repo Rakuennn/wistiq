@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/resources/gen/assets.gen.dart';
-import 'package:wistiq_project/core/widgets/dashed_border.dart';
+import 'package:wistiq_project/presentation/widgets/dashed_border.dart';
 import 'package:wistiq_project/presentation/deck/deck_state.dart';
 import 'package:wistiq_project/presentation/deck/widgets/status_card.dart';
 import 'package:wistiq_project/presentation/deck/widgets/tag_card.dart';

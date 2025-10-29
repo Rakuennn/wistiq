@@ -17,7 +17,7 @@ class UserAdapter extends TypeAdapter<User> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return User(
-      id: fields[0] as String,
+      id: (fields[0] as num).toInt(),
       name: fields[1] as String,
       lastName: fields[2] as String,
       streak: (fields[3] as num).toInt(),
@@ -60,9 +60,9 @@ class ClassEnrollmentAdapter extends TypeAdapter<ClassEnrollment> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return ClassEnrollment(
-      id: fields[0] as String,
-      userId: fields[1] as String,
-      classId: fields[2] as String,
+      id: (fields[0] as num).toInt(),
+      userId: (fields[1] as num).toInt(),
+      classId: (fields[2] as num).toInt(),
       lastReviewedAt: fields[3] as DateTime,
       isFavorite: fields[4] as bool,
     );
@@ -91,6 +91,52 @@ class ClassEnrollmentAdapter extends TypeAdapter<ClassEnrollment> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ClassEnrollmentAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class WistiqClassAdapter extends TypeAdapter<WistiqClass> {
+  @override
+  final typeId = 2;
+
+  @override
+  WistiqClass read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return WistiqClass(
+      id: (fields[0] as num).toInt(),
+      ownerId: (fields[1] as num).toInt(),
+      tags: (fields[2] as num).toInt(),
+      className: fields[3] as String,
+      visibility: fields[4] as bool,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, WistiqClass obj) {
+    writer
+      ..writeByte(5)
+      ..writeByte(0)
+      ..write(obj.id)
+      ..writeByte(1)
+      ..write(obj.ownerId)
+      ..writeByte(2)
+      ..write(obj.tags)
+      ..writeByte(3)
+      ..write(obj.className)
+      ..writeByte(4)
+      ..write(obj.visibility);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WistiqClassAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }

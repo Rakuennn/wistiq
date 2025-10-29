@@ -8,9 +8,9 @@ part of 'class_enrollment.dart';
 
 _ClassEnrollment _$ClassEnrollmentFromJson(Map<String, dynamic> json) =>
     _ClassEnrollment(
-      id: json['id'] as String,
-      userId: json['userId'] as String,
-      classId: json['classId'] as String,
+      id: (json['id'] as num).toInt(),
+      userId: (json['userId'] as num).toInt(),
+      classId: (json['classId'] as num).toInt(),
       lastReviewedAt: DateTime.parse(json['lastReviewedAt'] as String),
       isFavorite: json['isFavorite'] as bool,
     );

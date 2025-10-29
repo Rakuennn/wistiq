@@ -6,9 +6,9 @@ part 'class_enrollment.g.dart';
 @freezed
 abstract class ClassEnrollment with _$ClassEnrollment{
   factory ClassEnrollment({
-    required String id,
-    required String userId,
-    required String classId,
+    required int id,
+    required int userId,
+    required int classId,
     required DateTime lastReviewedAt,
     required bool isFavorite
   }) = _ClassEnrollment;

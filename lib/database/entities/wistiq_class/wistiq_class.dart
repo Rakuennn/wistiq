@@ -7,7 +7,7 @@ part 'wistiq_class.g.dart';
 abstract class WistiqClass with _$WistiqClass {
   factory WistiqClass({
     required int id,
-    required String ownerId,
+    required int ownerId,
     required int tags, //Todo change int to object
     required String className,
     required bool visibility
