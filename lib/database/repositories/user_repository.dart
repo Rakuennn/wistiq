@@ -13,11 +13,23 @@ class UserRepository {
 
   UserRepository(this._userBox);
 
-  Future<void> saveUser(User user) async {
-    await _userBox.put(user.id, user);
+  Future<int> saveUser(User user) async {
+    return await _userBox.add(user);
   }
 
   User? getUser(int id) {
     return _userBox.get(id);
+  }
+
+  List<User> getAllUsers() {
+    return _userBox.values.toList();
+  }
+
+  User? getFirstUser() {
+    return _userBox.getAt(0);
+  }
+
+  Future<void> updateUser(int id, User user) async {
+    await _userBox.put(id, user);
   }
 }
