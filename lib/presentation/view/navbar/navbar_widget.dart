@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/resources/resources.dart';
-import 'package:wistiq_project/presentation/navbar/navbar_state.dart';
+import 'package:wistiq_project/presentation/view/navbar/navbar_state.dart';
 
 
 

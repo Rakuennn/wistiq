@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:wistiq_project/presentation/home/widgets/more_card.dart';
-import 'package:wistiq_project/presentation/home/widgets/section_title.dart';
-import 'package:wistiq_project/presentation/home/widgets/wistiq_card.dart';
-import 'package:wistiq_project/presentation/search/search_page.dart';
+import 'package:wistiq_project/presentation/view/home/widgets/more_card.dart';
+import 'package:wistiq_project/presentation/view/home/widgets/section_title.dart';
+import 'package:wistiq_project/presentation/view/home/widgets/wistiq_card.dart';
+import 'package:wistiq_project/presentation/view/search/search_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});

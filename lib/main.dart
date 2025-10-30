@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/presentation/navbar/nav_shell.dart';
+import 'package:wistiq_project/presentation/view/navbar/nav_shell.dart';
 import 'package:wistiq_project/database/hive/hive_service.dart';
 
 void main() async {

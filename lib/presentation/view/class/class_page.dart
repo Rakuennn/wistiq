@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/core/resources/gen/assets.gen.dart';
 import 'package:wistiq_project/presentation/widgets/dashed_border.dart';
-import 'package:wistiq_project/presentation/deck/deck_state.dart';
-import 'package:wistiq_project/presentation/deck/widgets/status_card.dart';
-import 'package:wistiq_project/presentation/deck/widgets/tag_card.dart';
-import 'package:wistiq_project/presentation/deck/widgets/word_card.dart';
+import 'package:wistiq_project/presentation/view/deck/deck_page.dart';
+import 'package:wistiq_project/presentation/view/class/class_state.dart';
+import 'package:wistiq_project/presentation/view/class/widgets/status_card.dart';
+import 'package:wistiq_project/presentation/view/class/widgets/tag_card.dart';
+import 'package:wistiq_project/presentation/view/home/widgets/wistiq_card.dart';
 
-class DeckPage extends ConsumerWidget {
-  const DeckPage({super.key});
+class ClassPage extends ConsumerWidget {
+  const ClassPage({super.key});
 
   final double sizeBoxHeight = 20.0;
-  final double deckNameSize = 18.0;
+  final double classNameSize = 18.0;
   final double authorNameSize = 16.0;
-  final double deckIconSize = 80;
+  final double classIconSize = 80;
   final double buttonFontSize = 18;
   final double tagGap = 4;
   @override
@@ -37,6 +37,21 @@ class DeckPage extends ConsumerWidget {
           ],
         ),
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {},
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        label: SizedBox(
+          width: 200,
+          child: Center(
+            child: Text(
+              "Start (30)",
+              style: TextStyle(fontSize: buttonFontSize),
+            ),
+          ),
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 16, right: 16),
@@ -45,13 +60,10 @@ class DeckPage extends ConsumerWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Assets.icons.navButtomIcons.decksOutlineIcon.svg(
-                      colorFilter: const ColorFilter.mode(
-                        Colors.white,
-                        BlendMode.srcIn,
-                      ),
-                      width: deckIconSize,
-                      height: deckIconSize,
+                    child: Icon(
+                      Icons.layers_outlined,
+                      color: Colors.white,
+                      size: classIconSize,
                     ),
                   ),
                   Expanded(
@@ -60,8 +72,8 @@ class DeckPage extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Deck Name",
-                          style: TextStyle(fontSize: deckNameSize),
+                          "Class Name",
+                          style: TextStyle(fontSize: classNameSize),
                         ),
                         Text(
                           "Author Name",
@@ -77,7 +89,6 @@ class DeckPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              SizedBox(height: sizeBoxHeight),
               Padding(
                 padding: const EdgeInsets.only(left: 10, right: 10),
                 child: Row(
@@ -153,14 +164,26 @@ class DeckPage extends ConsumerWidget {
                     borderRadius: BorderRadius.all(Radius.circular(25)),
                   ),
                   width: 336,
-                  height: 71,
+                  height: 112,
                   child: DashedBorder(
                     dashArray: const [8, 4],
                     child: Center(child: Icon(Icons.add)),
                   ),
                 ),
               ),
-              WordCard(word: '', meaning: '', cardColor: Colors.white,),
+              WistiqCard(
+                title: "title",
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const DeckPage()),
+                  );
+                },
+              ),
+              WistiqCard(title: "title", onTap: () {}),
+              WistiqCard(title: "title", onTap: () {}),
+              WistiqCard(title: "title", onTap: () {}),
+              SizedBox(height: 100),
             ],
           ),
         ),
