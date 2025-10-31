@@ -9,11 +9,11 @@ final findUserByIdProvider = Provider<FindUserById>((ref) {
 });
 
 class FindUserById {
-  final IUserRepository userRepository;
-  FindUserById(this.userRepository);
+  final IUserRepository _userRepository;
+  FindUserById(this._userRepository);
 
   User? call(int userId) {
     if (userId.isNaN) throw ArgumentError('userId required');
-    return userRepository.getUser(userId);
+    return _userRepository.getUser(userId);
   }
 }

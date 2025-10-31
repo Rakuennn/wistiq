@@ -5,18 +5,18 @@ import 'package:wistiq_project/database/hive/hive_box.dart';
 import 'package:wistiq_project/domain/repositories/wistiq_class_repository.dart';
 
 class WistiqClassRepository implements IWistiqClassRepository{
-  final Box<WistiqClass> _wistiqClass;
+  final Box<WistiqClass> _wistiqClassBox;
 
-  WistiqClassRepository(this._wistiqClass);
+  WistiqClassRepository(this._wistiqClassBox);
 
   @override
   WistiqClass? getWistiqClass(int id) {
-    return _wistiqClass.get(id);
+    return _wistiqClassBox.get(id);
   }
 
   @override
   Future<void> saveWistiqClass(WistiqClass wistiqClass) async {
-    await _wistiqClass.put(wistiqClass.id, wistiqClass);
+    await _wistiqClassBox.add(wistiqClass);
   }
 }
 

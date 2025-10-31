@@ -9,10 +9,10 @@ final saveWtqClassProvider = Provider<SaveWtqClass>((ref) {
 });
 
 class SaveWtqClass {
-  final IWistiqClassRepository wistiqClassRepository;
-  SaveWtqClass(this.wistiqClassRepository);
+  final IWistiqClassRepository _wistiqClassRepository;
+  SaveWtqClass(this._wistiqClassRepository);
 
   Future<void> call(WistiqClass wtqClass) async {
-    await wistiqClassRepository.saveWistiqClass(wtqClass);
+    await _wistiqClassRepository.saveWistiqClass(wtqClass);
   }
 }

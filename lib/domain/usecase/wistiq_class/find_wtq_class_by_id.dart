@@ -9,11 +9,11 @@ final findWtqClassByIdProvider = Provider<FindWtqClassById>((ref) {
 });
 
 class FindWtqClassById {
-  final IWistiqClassRepository wistiqClassRepository;
+  final IWistiqClassRepository _wistiqClassRepository;
 
-  FindWtqClassById(this.wistiqClassRepository);
+  FindWtqClassById(this._wistiqClassRepository);
 
   WistiqClass? call(int id) {
-    return wistiqClassRepository.getWistiqClass(id);
+    return _wistiqClassRepository.getWistiqClass(id);
   }
 }

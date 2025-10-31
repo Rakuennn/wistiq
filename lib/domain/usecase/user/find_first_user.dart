@@ -9,23 +9,21 @@ final findUserProvider = Provider<FindFirstUser>((ref) {
 });
 
 class FindFirstUser {
-  final IUserRepository userRepository;
+  final IUserRepository _userRepository;
 
-  FindFirstUser(this.userRepository);
+  FindFirstUser(this._userRepository);
 
-  Future<User> call() async{
-    final temp = const User(
-      id: null,
-      name: 'Guest',
-      lastName: '',
-      streak: 0,
-    );
+  Future<User> call() async {
+    User? user = _userRepository.getFirstUser();
+    if (user == null) {
+      final temp = const User(id: 0, name: 'Guest', lastName: '', streak: 0);
 
-    final int id = await userRepository.saveUser(temp);
+      final int id = await _userRepository.saveUser(temp);
 
-    final fixed = temp.copyWith(id: id, name: 'Guest$id');
-    await userRepository.updateUser(id, fixed);
+      user = temp.copyWith(id: id, name: 'Guest$id');
+      await _userRepository.updateUser(id, user);
+    }
 
-    return fixed;
+    return user;
   }
 }

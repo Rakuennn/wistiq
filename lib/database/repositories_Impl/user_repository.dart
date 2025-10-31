@@ -1,10 +1,11 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 import 'package:wistiq_project/database/entities/user/user.dart';
 import 'package:wistiq_project/database/hive/hive_box.dart';
 import 'package:wistiq_project/domain/repositories/user_repository.dart';
 
-class UserRepository implements IUserRepository{
+class UserRepository implements IUserRepository {
   final Box<User> _userBox;
 
   UserRepository(this._userBox);
@@ -26,6 +27,7 @@ class UserRepository implements IUserRepository{
 
   @override
   User? getFirstUser() {
+    if (_userBox.isEmpty) return null;
     return _userBox.getAt(0);
   }
 
@@ -38,5 +40,10 @@ class UserRepository implements IUserRepository{
 // Riverpod Dependency Injection
 final userRepositoryProvider = Provider<IUserRepository>((ref) {
   final box = Hive.box<User>(HiveBox.user);
+  debugPrint('keys: ${box.keys.toList()}');
+  for (final k in box.keys) {
+    final u = box.get(k);
+    debugPrint('[$k] ${(u)?.toJson()}');
+  }
   return UserRepository(box);
 });

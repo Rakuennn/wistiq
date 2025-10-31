@@ -4,11 +4,11 @@ import 'package:wistiq_project/database/repositories_Impl/class_enrollment_repos
 import 'package:wistiq_project/domain/repositories/class_enrollment_repository.dart';
 
 class SaveClassEnrollment {
-  final IClassEnrollmentRepository classEnrollmentRepository;
-  SaveClassEnrollment(this.classEnrollmentRepository);
+  final IClassEnrollmentRepository _classEnrollmentRepository;
+  SaveClassEnrollment(this._classEnrollmentRepository);
 
   Future<void> call(ClassEnrollment classEnrollment) async {
-    // await classEnrollmentRepository.saveClassEnrollment(classEnrollment);
+    await _classEnrollmentRepository.upsert(classEnrollment);
   }
 }
 
