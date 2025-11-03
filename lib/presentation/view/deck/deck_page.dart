@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/resources/gen/assets.gen.dart';
+import 'package:wistiq_project/presentation/view/deck/deck_appbar.dart';
 import 'package:wistiq_project/presentation/widgets/dashed_border.dart';
 import 'package:wistiq_project/presentation/view/deck/deck_state.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/status_card.dart';
@@ -21,22 +22,7 @@ class DeckPage extends ConsumerWidget {
     final toggleStarIcon = ref.watch(starIconProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        title: Row(
-          children: [
-            Spacer(),
-            IconButton(
-              icon: const Icon(Icons.calendar_month),
-              onPressed: () {},
-            ),
-            IconButton(icon: const Icon(Icons.search), onPressed: () {}),
-            IconButton(icon: const Icon(Icons.more_horiz), onPressed: () {}),
-          ],
-        ),
-      ),
+      appBar: DeckAppbar(),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 16, right: 16),

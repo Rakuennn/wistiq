@@ -25,13 +25,23 @@ class _FolderPageState extends ConsumerState<FolderPage> {
         ref.read(classEnrollmentVMProvider.notifier).loadClassEnrollment(id);
       }
     });
+
+    ref.listen(userViewModelProvider, (prev, next) {
+      next.whenOrNull(
+        data: (u) {
+          final id = u.id;
+          if (id != null) {
+            ref.read(classEnrollmentVMProvider.notifier).loadClassEnrollment(id);
+          }
+        },
+      );
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final userState = ref.watch(userViewModelProvider);
     final enrollState = ref.watch(classEnrollmentVMProvider);
-    
 
     return Scaffold(
       appBar: const FolderAppbar(),

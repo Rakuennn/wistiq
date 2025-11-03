@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/database/entities/wistiq_class/wistiq_class.dart';
+import 'package:wistiq_project/domain/model/create_wtq_class_request.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/find_wtq_class_by_id.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/save_wtq_class.dart';
 
@@ -27,12 +28,13 @@ class WistiqClassViewModel extends StateNotifier<AsyncValue<WistiqClass>> {
     }
   }
 
-  Future<void> saveWistiqClass(WistiqClass wtqClass) async {
+  Future<void> saveWistiqClass(CreateWtqClassRequest request) async {
     final previous = state;
     state = const AsyncValue.loading();
+
     try {
-      await _saveWtqClass(wtqClass);
-      state = AsyncValue.data(wtqClass);
+      await _saveWtqClass(request);
+      state = AsyncValue.data(request);
     } catch (e, st) {
       state = previous;
       state = AsyncValue.error(e, st);

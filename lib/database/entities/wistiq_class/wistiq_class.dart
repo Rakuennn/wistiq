@@ -6,7 +6,7 @@ part 'wistiq_class.g.dart';
 @freezed
 abstract class WistiqClass with _$WistiqClass {
   factory WistiqClass({
-    required int id,
+    int? id,
     required int ownerId,
     required int tags, //Todo change int to object
     required String className,
