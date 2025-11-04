@@ -7,7 +7,7 @@ part of 'wistiq_class.dart';
 // **************************************************************************
 
 _WistiqClass _$WistiqClassFromJson(Map<String, dynamic> json) => _WistiqClass(
-  id: (json['id'] as num).toInt(),
+  id: (json['id'] as num?)?.toInt(),
   ownerId: (json['ownerId'] as num).toInt(),
   tags: (json['tags'] as num).toInt(),
   className: json['className'] as String,

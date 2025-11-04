@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$WistiqClass {
 
- int get id; int get ownerId; int get tags;//Todo change int to object
+ int? get id; int get ownerId; int get tags;//Todo change int to object
  String get className; bool get visibility;
 /// Create a copy of WistiqClass
 /// with the given fields replaced by the non-null parameter values.
@@ -49,7 +49,7 @@ abstract mixin class $WistiqClassCopyWith<$Res>  {
   factory $WistiqClassCopyWith(WistiqClass value, $Res Function(WistiqClass) _then) = _$WistiqClassCopyWithImpl;
 @useResult
 $Res call({
- int id, int ownerId, int tags, String className, bool visibility
+ int? id, int ownerId, int tags, String className, bool visibility
 });
 
 
@@ -66,10 +66,10 @@ class _$WistiqClassCopyWithImpl<$Res>
 
 /// Create a copy of WistiqClass
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? ownerId = null,Object? tags = null,Object? className = null,Object? visibility = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? ownerId = null,Object? tags = null,Object? className = null,Object? visibility = null,}) {
   return _then(_self.copyWith(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,ownerId: null == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int?,ownerId: null == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
 as int,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
 as int,className: null == className ? _self.className : className // ignore: cast_nullable_to_non_nullable
 as String,visibility: null == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
@@ -158,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int ownerId,  int tags,  String className,  bool visibility)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  int ownerId,  int tags,  String className,  bool visibility)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WistiqClass() when $default != null:
 return $default(_that.id,_that.ownerId,_that.tags,_that.className,_that.visibility);case _:
@@ -179,7 +179,7 @@ return $default(_that.id,_that.ownerId,_that.tags,_that.className,_that.visibili
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int ownerId,  int tags,  String className,  bool visibility)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  int ownerId,  int tags,  String className,  bool visibility)  $default,) {final _that = this;
 switch (_that) {
 case _WistiqClass():
 return $default(_that.id,_that.ownerId,_that.tags,_that.className,_that.visibility);case _:
@@ -199,7 +199,7 @@ return $default(_that.id,_that.ownerId,_that.tags,_that.className,_that.visibili
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int ownerId,  int tags,  String className,  bool visibility)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  int ownerId,  int tags,  String className,  bool visibility)?  $default,) {final _that = this;
 switch (_that) {
 case _WistiqClass() when $default != null:
 return $default(_that.id,_that.ownerId,_that.tags,_that.className,_that.visibility);case _:
@@ -213,11 +213,11 @@ return $default(_that.id,_that.ownerId,_that.tags,_that.className,_that.visibili
 /// @nodoc
 @JsonSerializable()
 
-class _WistiqClass implements WistiqClass {
-   _WistiqClass({required this.id, required this.ownerId, required this.tags, required this.className, required this.visibility});
+class _WistiqClass extends WistiqClass {
+   _WistiqClass({this.id, required this.ownerId, required this.tags, required this.className, required this.visibility}): super._();
   factory _WistiqClass.fromJson(Map<String, dynamic> json) => _$WistiqClassFromJson(json);
 
-@override final  int id;
+@override final  int? id;
 @override final  int ownerId;
 @override final  int tags;
 //Todo change int to object
@@ -257,7 +257,7 @@ abstract mixin class _$WistiqClassCopyWith<$Res> implements $WistiqClassCopyWith
   factory _$WistiqClassCopyWith(_WistiqClass value, $Res Function(_WistiqClass) _then) = __$WistiqClassCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int ownerId, int tags, String className, bool visibility
+ int? id, int ownerId, int tags, String className, bool visibility
 });
 
 
@@ -274,10 +274,10 @@ class __$WistiqClassCopyWithImpl<$Res>
 
 /// Create a copy of WistiqClass
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? ownerId = null,Object? tags = null,Object? className = null,Object? visibility = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? ownerId = null,Object? tags = null,Object? className = null,Object? visibility = null,}) {
   return _then(_WistiqClass(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,ownerId: null == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int?,ownerId: null == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
 as int,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
 as int,className: null == className ? _self.className : className // ignore: cast_nullable_to_non_nullable
 as String,visibility: null == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable

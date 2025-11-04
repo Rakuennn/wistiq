@@ -16,8 +16,8 @@ class UserRepository implements IUserRepository {
   }
 
   @override
-  User? getUser(int id) {
-    return _userBox.get(id);
+  User? getUser(int key) {
+    return _userBox.get(key);
   }
 
   @override

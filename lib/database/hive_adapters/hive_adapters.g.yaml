@@ -7,8 +7,6 @@ types:
     typeId: 0
     nextIndex: 4
     fields:
-      id:
-        index: 0
       name:
         index: 1
       lastName:
@@ -17,29 +15,27 @@ types:
         index: 3
   ClassEnrollment:
     typeId: 1
-    nextIndex: 5
+    nextIndex: 9
     fields:
-      id:
-        index: 0
       userId:
-        index: 1
+        index: 5
       classId:
-        index: 2
+        index: 6
       lastReviewedAt:
-        index: 3
+        index: 7
       isFavorite:
-        index: 4
+        index: 8
   WistiqClass:
     typeId: 2
-    nextIndex: 5
+    nextIndex: 10
     fields:
       id:
-        index: 0
+        index: 5
       ownerId:
-        index: 1
+        index: 6
       tags:
-        index: 2
+        index: 7
       className:
-        index: 3
+        index: 8
       visibility:
-        index: 4
+        index: 9

@@ -5,6 +5,8 @@ abstract class IClassEnrollmentRepository {
 
   Future<ClassEnrollment?> getByUserAndClass(String userId, String classId);
 
+  Future<int> saveClassEnrollment(ClassEnrollment enrollment);
+
   Future<List<ClassEnrollment>> listByUser(int userId);
 
   Future<void> upsert(ClassEnrollment enrollment);

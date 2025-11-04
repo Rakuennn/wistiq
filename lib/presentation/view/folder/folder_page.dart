@@ -20,21 +20,9 @@ class _FolderPageState extends ConsumerState<FolderPage> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final u = ref.read(userViewModelProvider).valueOrNull;
-      final id = u?.id;
-      if (id != null) {
+      if (u != null) {
         ref.read(classEnrollmentVMProvider.notifier).loadClassEnrollment(id);
       }
-    });
-
-    ref.listen(userViewModelProvider, (prev, next) {
-      next.whenOrNull(
-        data: (u) {
-          final id = u.id;
-          if (id != null) {
-            ref.read(classEnrollmentVMProvider.notifier).loadClassEnrollment(id);
-          }
-        },
-      );
     });
   }
 

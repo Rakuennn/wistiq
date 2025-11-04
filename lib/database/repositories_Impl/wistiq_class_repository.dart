@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:wistiq_project/database/entities/wistiq_class/wistiq_class.dart';
@@ -23,5 +24,10 @@ class WistiqClassRepository implements IWistiqClassRepository{
 // Riverpod Dependency Injection
 final wistiqClassProvider = Provider<IWistiqClassRepository>((ref) {
   final box = Hive.box<WistiqClass>(HiveBox.wistiqClass);
+  debugPrint('keys: ${box.keys.toList()}');
+  for (final k in box.keys) {
+    final u = box.get(k);
+    debugPrint('[$k] ${(u)?.toJson()}');
+  }
   return WistiqClassRepository(box);
 });

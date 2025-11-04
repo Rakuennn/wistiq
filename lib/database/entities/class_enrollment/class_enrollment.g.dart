@@ -8,7 +8,6 @@ part of 'class_enrollment.dart';
 
 _ClassEnrollment _$ClassEnrollmentFromJson(Map<String, dynamic> json) =>
     _ClassEnrollment(
-      id: (json['id'] as num).toInt(),
       userId: (json['userId'] as num).toInt(),
       classId: (json['classId'] as num).toInt(),
       lastReviewedAt: DateTime.parse(json['lastReviewedAt'] as String),
@@ -17,7 +16,6 @@ _ClassEnrollment _$ClassEnrollmentFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$ClassEnrollmentToJson(_ClassEnrollment instance) =>
     <String, dynamic>{
-      'id': instance.id,
       'userId': instance.userId,
       'classId': instance.classId,
       'lastReviewedAt': instance.lastReviewedAt.toIso8601String(),

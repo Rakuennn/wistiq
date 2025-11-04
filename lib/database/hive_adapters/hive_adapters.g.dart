@@ -17,9 +17,8 @@ class UserAdapter extends TypeAdapter<User> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return User(
-      id: (fields[0] as num).toInt(),
-      name: fields[1] as String,
-      lastName: fields[2] as String,
+      name: fields[1] as String?,
+      lastName: fields[2] as String?,
       streak: (fields[3] as num).toInt(),
     );
   }
@@ -27,9 +26,7 @@ class UserAdapter extends TypeAdapter<User> {
   @override
   void write(BinaryWriter writer, User obj) {
     writer
-      ..writeByte(4)
-      ..writeByte(0)
-      ..write(obj.id)
+      ..writeByte(3)
       ..writeByte(1)
       ..write(obj.name)
       ..writeByte(2)
@@ -60,27 +57,24 @@ class ClassEnrollmentAdapter extends TypeAdapter<ClassEnrollment> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return ClassEnrollment(
-      id: (fields[0] as num).toInt(),
-      userId: (fields[1] as num).toInt(),
-      classId: (fields[2] as num).toInt(),
-      lastReviewedAt: fields[3] as DateTime,
-      isFavorite: fields[4] as bool,
+      userId: (fields[5] as num).toInt(),
+      classId: (fields[6] as num).toInt(),
+      lastReviewedAt: fields[7] as DateTime,
+      isFavorite: fields[8] as bool,
     );
   }
 
   @override
   void write(BinaryWriter writer, ClassEnrollment obj) {
     writer
-      ..writeByte(5)
-      ..writeByte(0)
-      ..write(obj.id)
-      ..writeByte(1)
-      ..write(obj.userId)
-      ..writeByte(2)
-      ..write(obj.classId)
-      ..writeByte(3)
-      ..write(obj.lastReviewedAt)
       ..writeByte(4)
+      ..writeByte(5)
+      ..write(obj.userId)
+      ..writeByte(6)
+      ..write(obj.classId)
+      ..writeByte(7)
+      ..write(obj.lastReviewedAt)
+      ..writeByte(8)
       ..write(obj.isFavorite);
   }
 
@@ -106,11 +100,11 @@ class WistiqClassAdapter extends TypeAdapter<WistiqClass> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return WistiqClass(
-      id: (fields[0] as num).toInt(),
-      ownerId: (fields[1] as num).toInt(),
-      tags: (fields[2] as num).toInt(),
-      className: fields[3] as String,
-      visibility: fields[4] as bool,
+      id: (fields[5] as num?)?.toInt(),
+      ownerId: (fields[6] as num).toInt(),
+      tags: (fields[7] as num).toInt(),
+      className: fields[8] as String,
+      visibility: fields[9] as bool,
     );
   }
 
@@ -118,15 +112,15 @@ class WistiqClassAdapter extends TypeAdapter<WistiqClass> {
   void write(BinaryWriter writer, WistiqClass obj) {
     writer
       ..writeByte(5)
-      ..writeByte(0)
+      ..writeByte(5)
       ..write(obj.id)
-      ..writeByte(1)
+      ..writeByte(6)
       ..write(obj.ownerId)
-      ..writeByte(2)
+      ..writeByte(7)
       ..write(obj.tags)
-      ..writeByte(3)
+      ..writeByte(8)
       ..write(obj.className)
-      ..writeByte(4)
+      ..writeByte(9)
       ..write(obj.visibility);
   }
 

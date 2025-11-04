@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:wistiq_project/database/entities/class_enrollment/class_enrollment.dart';
@@ -29,12 +30,17 @@ class ClassEnrollmentRepository implements IClassEnrollmentRepository {
 
   @override
   Future<void> upsert(ClassEnrollment enrollment) async {
-    await _classEnrollmentBox.put(enrollment.id, enrollment);
+    await _classEnrollmentBox.put(enrollment.key, enrollment);
   }
 
   @override
   Future<void> deleteById(String enrollmentId) async {
     await _classEnrollmentBox.delete(enrollmentId);
+  }
+  
+  @override
+  Future<int> saveClassEnrollment(ClassEnrollment enrollment) {
+    return _classEnrollmentBox.add(enrollment);
   }
 }
 
@@ -42,5 +48,10 @@ class ClassEnrollmentRepository implements IClassEnrollmentRepository {
 final classEnrollmentRepositoryProvider =
     Provider<IClassEnrollmentRepository>((ref) {
   final box = Hive.box<ClassEnrollment>(HiveBox.classEnrollment);
+  debugPrint('keys: ${box.keys.toList()}');
+  for (final k in box.keys) {
+    final u = box.get(k);
+    debugPrint('[$k] ${(u)?.toJson()}');
+  }
   return ClassEnrollmentRepository(box);
 });

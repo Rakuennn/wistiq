@@ -16,12 +16,12 @@ class FindFirstUser {
   Future<User> call() async {
     User? user = _userRepository.getFirstUser();
     if (user == null) {
-      final temp = const User(id: 0, name: 'Guest', lastName: '', streak: 0);
+      final temp = User( name: 'Guest', lastName: '', streak: 0);
 
-      final int id = await _userRepository.saveUser(temp);
+      final int key = await _userRepository.saveUser(temp);
 
-      user = temp.copyWith(id: id, name: 'Guest$id');
-      await _userRepository.updateUser(id, user);
+      user = temp.copyWith( name: 'Guest$key');
+      await _userRepository.updateUser(key, user);
     }
 
     return user;
