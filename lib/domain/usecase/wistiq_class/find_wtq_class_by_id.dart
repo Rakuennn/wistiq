@@ -13,7 +13,7 @@ class FindWtqClassById {
 
   FindWtqClassById(this._wistiqClassRepository);
 
-  WistiqClass? call(int id) {
-    return _wistiqClassRepository.getWistiqClass(id);
+  WistiqClass? call(int key) {
+    return _wistiqClassRepository.getWistiqClass(key);
   }
 }

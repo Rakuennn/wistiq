@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
 
 class WistiqClassCard extends StatelessWidget {
-  final String title;
+  final String className;
+  final int cardCount;
+  final bool isFavorite;
+
   final void Function() onTap;
 
-  const WistiqClassCard({super.key, required this.title, required this.onTap});
+  const WistiqClassCard({
+    super.key,
+    required this.onTap,
+    required this.className,
+    this.cardCount = 0,
+    this.isFavorite = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -35,8 +44,11 @@ class WistiqClassCard extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(title, style: TextStyle(fontSize: 18)),
-                          Text('30  Cards', style: TextStyle(fontSize: 16)),
+                          Text(className, style: TextStyle(fontSize: 18)),
+                          Text(
+                            '$cardCount  Cards',
+                            style: TextStyle(fontSize: 16),
+                          ),
                         ],
                       ),
                     ],
@@ -46,7 +58,10 @@ class WistiqClassCard extends StatelessWidget {
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
-                    children: [SizedBox(height: 10), Icon(Icons.star_border)],
+                    children: [
+                      SizedBox(height: 10),
+                      isFavorite ? Icon(Icons.star) : Icon(Icons.star_border),
+                    ],
                   ),
                 ),
               ],

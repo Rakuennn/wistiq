@@ -11,8 +11,8 @@ class WistiqClassRepository implements IWistiqClassRepository{
   WistiqClassRepository(this._wistiqClassBox);
 
   @override
-  WistiqClass? getWistiqClass(int id) {
-    return _wistiqClassBox.get(id);
+  WistiqClass? getWistiqClass(int key) {
+    return _wistiqClassBox.get(key);
   }
 
   @override

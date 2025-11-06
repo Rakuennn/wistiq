@@ -9,7 +9,6 @@ abstract class WistiqClass with _$WistiqClass,HiveObjectMixin{
   WistiqClass._();
 
   factory WistiqClass({
-    int? id,
     required int ownerId,
     required int tags, //Todo change int to object
     required String className,

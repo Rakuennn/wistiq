@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/database/entities/_entities.dart';
 import 'package:wistiq_project/presentation/widgets/dashed_border.dart';
 import 'package:wistiq_project/presentation/view/deck/deck_page.dart';
-import 'package:wistiq_project/presentation/view/class/class_state.dart';
-import 'package:wistiq_project/presentation/view/class/widgets/status_card.dart';
-import 'package:wistiq_project/presentation/view/class/widgets/tag_card.dart';
+import 'package:wistiq_project/presentation/view/wistiq_class/class_state.dart';
+import 'package:wistiq_project/presentation/view/wistiq_class/widgets/status_card.dart';
+import 'package:wistiq_project/presentation/view/wistiq_class/widgets/tag_card.dart';
 import 'package:wistiq_project/presentation/view/home/widgets/wistiq_card.dart';
 
-class ClassPage extends ConsumerWidget {
-  const ClassPage({super.key});
+class WistiqClassPage extends ConsumerWidget {
+  const WistiqClassPage({super.key, required this.wtqClass});
 
+  final WistiqClass wtqClass;
   final double sizeBoxHeight = 20.0;
   final double classNameSize = 18.0;
   final double authorNameSize = 16.0;

@@ -3,12 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/database/entities/class_enrollment/class_enrollment.dart';
 import 'package:wistiq_project/domain/dto/create_wtq_class_request.dart';
 import 'package:wistiq_project/presentation/view/search/search_page.dart';
-import 'package:wistiq_project/presentation/view_model/class_enrollment_view_model.dart';
-import 'package:wistiq_project/presentation/view_model/user_view_model.dart';
-import 'package:wistiq_project/presentation/view_model/wistiq_class_view_model.dart';
+import 'package:wistiq_project/presentation/view_model/class_enrollment_vm.dart';
+import 'package:wistiq_project/presentation/view_model/user_vm.dart';
+import 'package:wistiq_project/presentation/view_model/wistiq_class_vm.dart';
 
-class FolderAppbar extends ConsumerStatefulWidget
-    implements PreferredSizeWidget {
+class FolderAppbar extends ConsumerStatefulWidget implements PreferredSizeWidget {
   const FolderAppbar({super.key});
 
   @override
@@ -35,9 +34,12 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
 
   @override
   Widget build(BuildContext context) {
-    final userAsync = ref.watch(userViewModelProvider);
+    final userAsync = ref.watch(UserVMProvider);
 
     return AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
       title: Row(
         children: [
           const Text("Class"),
@@ -76,21 +78,21 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
                         final name = _newClassNameCtrl.text.trim();
                         CreateWtqClassRequest request = CreateWtqClassRequest(
                           className: name,
-                          ownerId: userAsync.value!.id!,
+                          ownerId: userAsync.value!.key,
                           tags: 1,
                           visibility: false,
                         );
                         debugPrint('Creating class with name: $name');
-                        int newClassId = await ref
-                            .read(wistiqClassViewModelProvider.notifier)
+                        int newClassKey = await ref
+                            .read(wistiqClassVMProvider.notifier)
                             .saveWistiqClass(request);
                         ClassEnrollment enrollment = ClassEnrollment(
-                          userId: userAsync.value!.id!,
-                          classId: newClassId,
+                          userId: userAsync.value!.key,
+                          classId: newClassKey,
                           lastReviewedAt: DateTime.now(),
                           isFavorite: false,
                         );
-                        if (newClassId != -1) {
+                        if (newClassKey != -1) {
                           ref
                               .read(classEnrollmentVMProvider.notifier)
                               .addOrUpdateEnrollment(enrollment);

@@ -3,20 +3,20 @@ import 'package:wistiq_project/database/entities/class_enrollment/class_enrollme
 import 'package:wistiq_project/domain/usecase/class_enrollment/find_class_enrollment_by_user_id.dart';
 import 'package:wistiq_project/domain/usecase/class_enrollment/save_class_enrollment.dart';
 
-class ClassEnrollmentViewModel
+class ClassEnrollmentVM
     extends StateNotifier<AsyncValue<List<ClassEnrollment>>> {
   final FindClassEnrollmentByUserId _findClassEnrollmentByUserId;
   final SaveClassEnrollment _saveClassEnrollment;
 
-  ClassEnrollmentViewModel(
+  ClassEnrollmentVM(
     this._findClassEnrollmentByUserId,
     this._saveClassEnrollment,
   ) : super(const AsyncValue.loading());
 
-  Future<void> loadClassEnrollment(int userId) async {
-    state = const AsyncValue.loading();
+  Future<void> loadClassEnrollment(int userKey) async {
+    state = const AsyncLoading<List<ClassEnrollment>>().copyWithPrevious(state);
     try {
-      final classEnrollmentList = await _findClassEnrollmentByUserId(userId);
+      final classEnrollmentList = await _findClassEnrollmentByUserId(userKey);
       state = AsyncValue.data(classEnrollmentList);
     } catch (e, st) {
       state = AsyncValue.error(e, st);
@@ -32,7 +32,7 @@ class ClassEnrollmentViewModel
     state = AsyncValue.data(next);
 
     try {
-      await _saveClassEnrollment(enrollment); 
+      await _saveClassEnrollment(enrollment);
     } catch (e, st) {
       state = prev; // rollback
       state = AsyncValue.error(e, st);
@@ -40,17 +40,23 @@ class ClassEnrollmentViewModel
   }
 }
 
-List<ClassEnrollment> _upsert(List<ClassEnrollment> list,ClassEnrollment value) {
-  final i = list.indexWhere((e) => e.id == value.id);
+List<ClassEnrollment> _upsert(
+  List<ClassEnrollment> list,
+  ClassEnrollment value,
+) {
+  final i = list.indexWhere((e) => e.key == value.key);
   if (i == -1) return [...list, value];
   final copy = [...list];
   copy[i] = value;
   return copy;
 }
 
-final classEnrollmentVMProvider = StateNotifierProvider.autoDispose<
-  ClassEnrollmentViewModel, AsyncValue<List<ClassEnrollment>>>((ref) {
-    final find = ref.read(findClassEnrollmentByUserIdProvider);
-    final save = ref.read(saveClassEnrollmentProvider);
-    return ClassEnrollmentViewModel(find, save);
-  });
+final classEnrollmentVMProvider =
+    StateNotifierProvider.autoDispose<
+      ClassEnrollmentVM,
+      AsyncValue<List<ClassEnrollment>>
+    >((ref) {
+      final find = ref.read(findClassEnrollmentByUserIdProvider);
+      final save = ref.read(saveClassEnrollmentProvider);
+      return ClassEnrollmentVM(find, save);
+    });

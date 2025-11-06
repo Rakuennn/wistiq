@@ -100,7 +100,6 @@ class WistiqClassAdapter extends TypeAdapter<WistiqClass> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return WistiqClass(
-      id: (fields[5] as num?)?.toInt(),
       ownerId: (fields[6] as num).toInt(),
       tags: (fields[7] as num).toInt(),
       className: fields[8] as String,
@@ -111,9 +110,7 @@ class WistiqClassAdapter extends TypeAdapter<WistiqClass> {
   @override
   void write(BinaryWriter writer, WistiqClass obj) {
     writer
-      ..writeByte(5)
-      ..writeByte(5)
-      ..write(obj.id)
+      ..writeByte(4)
       ..writeByte(6)
       ..write(obj.ownerId)
       ..writeByte(7)

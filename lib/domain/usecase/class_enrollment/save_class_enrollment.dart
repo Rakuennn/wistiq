@@ -8,7 +8,7 @@ class SaveClassEnrollment {
   SaveClassEnrollment(this._classEnrollmentRepository);
 
   Future<void> call(ClassEnrollment classEnrollment) async {
-    await _classEnrollmentRepository.upsert(classEnrollment);
+    await _classEnrollmentRepository.saveClassEnrollment(classEnrollment);
   }
 }
 

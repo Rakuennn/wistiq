@@ -50,7 +50,7 @@ class HomePage extends StatelessWidget {
           slivers: [
             SectionTitle(title: "Daily Card"),
             SliverPadding(
-              padding: EdgeInsetsGeometry.all(10),
+              padding: EdgeInsets.all(10),
               sliver: SliverList.list(
                 children: [
                   WistiqCard(
@@ -68,7 +68,7 @@ class HomePage extends StatelessWidget {
             ),
             SectionTitle(title: "Learn & New Card"),
             SliverPadding(
-              padding: EdgeInsetsGeometry.all(10),
+              padding: EdgeInsets.all(10),
               sliver: SliverList.list(
                 children: [
                   WistiqCard(

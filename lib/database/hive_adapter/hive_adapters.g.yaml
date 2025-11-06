@@ -29,8 +29,6 @@ types:
     typeId: 2
     nextIndex: 10
     fields:
-      id:
-        index: 5
       ownerId:
         index: 6
       tags:

@@ -3,7 +3,7 @@
 // Check in to version control
 
 import 'package:hive_ce/hive.dart';
-import 'package:wistiq_project/database/hive_adapters/hive_adapters.dart';
+import 'package:wistiq_project/database/hive_adapter/hive_adapters.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
