@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/database/entities/wistiq_class/wistiq_class.dart';
+import 'package:wistiq_project/database/hive_models/wistiq_class/wistiq_class.dart';
 import 'package:wistiq_project/domain/dto/create_wtq_class_request.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/find_wtq_class_by_id.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/save_wtq_class.dart';

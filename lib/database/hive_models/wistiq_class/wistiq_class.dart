@@ -5,15 +5,15 @@ part 'wistiq_class.freezed.dart';
 part 'wistiq_class.g.dart';
 
 @freezed
-abstract class WistiqClass with _$WistiqClass,HiveObjectMixin{
-  WistiqClass._();
+abstract class WistiqClassHiveModel with _$WistiqClassHiveModel,HiveObjectMixin{
+  WistiqClassHiveModel._();
 
-  factory WistiqClass({
+  factory WistiqClassHiveModel({
     required int ownerId,
     required int tags, //Todo change int to object
     required String className,
     required bool visibility
-  }) = _WistiqClass;
+  }) = _WistiqClassHiveModel;
 
-  factory WistiqClass.fromJson(Map<String, dynamic> json) => _$WistiqClassFromJson(json);
+  factory WistiqClassHiveModel.fromJson(Map<String, dynamic> json) => _$WistiqClassHiveModelFromJson(json);
 }

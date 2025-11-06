@@ -1,15 +1,11 @@
-import 'package:wistiq_project/database/entities/class_enrollment/class_enrollment.dart';
+import 'package:wistiq_project/domain/models/class_enrollment_model.dart';
 
 abstract class IClassEnrollmentRepository {
-  Future<ClassEnrollment?> getById(String enrollmentId);
+  Future<String> saveClassEnrollment(ClassEnrollmentModel enrollment);
 
-  Future<ClassEnrollment?> getByUserAndClass(String userId, String classId);
+  Future<ClassEnrollmentModel?> getClassEnrollment(int userId, int classId);
 
-  Future<int> saveClassEnrollment(ClassEnrollment enrollment);
+  Future<void> deleteClassEnrollment(int userId, int classId);
 
-  Future<List<ClassEnrollment>> listByUser(int userId);
-
-  Future<void> upsert(ClassEnrollment enrollment);
-
-  Future<void> deleteById(String enrollmentId);
+  Future<List<ClassEnrollmentModel>> getClassEnrollmentList(int userId);
 }

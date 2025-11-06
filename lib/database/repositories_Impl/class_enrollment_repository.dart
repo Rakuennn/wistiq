@@ -1,53 +1,54 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:wistiq_project/database/entities/class_enrollment/class_enrollment.dart';
+import 'package:wistiq_project/database/hive_models/class_enrollment/class_enrollment.dart';
 import 'package:wistiq_project/database/hive/hive_box.dart';
+import 'package:wistiq_project/database/mapper/class_enrollment_mapper.dart';
+import 'package:wistiq_project/domain/models/class_enrollment_model.dart';
 import 'package:wistiq_project/domain/repositories/class_enrollment_repository.dart';
 
 class ClassEnrollmentRepository implements IClassEnrollmentRepository {
-  final Box<ClassEnrollment> _classEnrollmentBox;
+  final Box<ClassEnrollmentHiveModel> _classEnrollmentBox;
   
   ClassEnrollmentRepository(this._classEnrollmentBox);
 
-  String _compositeId(String userId, String classId) => '$userId:$classId';
-
-  @override
-  Future<ClassEnrollment?> getById(String enrollmentId) async {
-    return _classEnrollmentBox.get(enrollmentId);
-  }
-
-  @override
-  Future<ClassEnrollment?> getByUserAndClass(String userId,String classId,) async {
-    final id = _compositeId(userId, classId);
-    return _classEnrollmentBox.get(id);
-  }
-
-  @override
-  Future<List<ClassEnrollment>> listByUser(int userId) async {
-    return _classEnrollmentBox.values.where((e) => e.userId == userId).toList();
-  }
-
-  @override
-  Future<void> upsert(ClassEnrollment enrollment) async {
-    await _classEnrollmentBox.put(enrollment.key, enrollment);
-  }
-
-  @override
-  Future<void> deleteById(String enrollmentId) async {
-    await _classEnrollmentBox.delete(enrollmentId);
-  }
+  String _compositeId(int userId, int classId) => '$userId:$classId';
   
   @override
-  Future<int> saveClassEnrollment(ClassEnrollment enrollment) {
-    return _classEnrollmentBox.add(enrollment);
+  Future<String> saveClassEnrollment(ClassEnrollmentModel enrollment) {
+    final id = _compositeId(enrollment.userId, enrollment.classId);
+    _classEnrollmentBox.put(id, enrollment.toHiveModel());
+    return Future.value(id);
   }
+
+  @override
+  Future<ClassEnrollmentModel?> getClassEnrollment(int userId, int classId) async {
+    final id = _compositeId(userId, classId);
+    return _classEnrollmentBox.get(id)?.toDomainModel();
+  }
+
+  @override
+  Future<List<ClassEnrollmentModel>> getClassEnrollmentList(int userId) async {
+    final enrollments = _classEnrollmentBox.values
+        .where((e) => e.userId == userId)
+        .map((e) => e.toDomainModel())
+        .toList();
+    return enrollments;
+
+  }
+
+  @override
+  Future<void> deleteClassEnrollment(int userId, int classId) async {
+    final id = _compositeId(userId, classId);
+    await _classEnrollmentBox.delete(id);
+  }
+  
 }
 
 // Riverpod Dependency Injection
 final classEnrollmentRepositoryProvider =
     Provider<IClassEnrollmentRepository>((ref) {
-  final box = Hive.box<ClassEnrollment>(HiveBox.classEnrollment);
+  final box = Hive.box<ClassEnrollmentHiveModel>(HiveBox.classEnrollment);
   debugPrint('keys: ${box.keys.toList()}');
   for (final k in box.keys) {
     final u = box.get(k);

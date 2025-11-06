@@ -13,22 +13,22 @@ part of 'class_enrollment.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
-mixin _$ClassEnrollment {
+mixin _$ClassEnrollmentHiveModel {
 
  int get userId; int get classId; DateTime get lastReviewedAt; bool get isFavorite;
-/// Create a copy of ClassEnrollment
+/// Create a copy of ClassEnrollmentHiveModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$ClassEnrollmentCopyWith<ClassEnrollment> get copyWith => _$ClassEnrollmentCopyWithImpl<ClassEnrollment>(this as ClassEnrollment, _$identity);
+$ClassEnrollmentHiveModelCopyWith<ClassEnrollmentHiveModel> get copyWith => _$ClassEnrollmentHiveModelCopyWithImpl<ClassEnrollmentHiveModel>(this as ClassEnrollmentHiveModel, _$identity);
 
-  /// Serializes this ClassEnrollment to a JSON map.
+  /// Serializes this ClassEnrollmentHiveModel to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClassEnrollment&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.classId, classId) || other.classId == classId)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClassEnrollmentHiveModel&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.classId, classId) || other.classId == classId)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -37,15 +37,15 @@ int get hashCode => Object.hash(runtimeType,userId,classId,lastReviewedAt,isFavo
 
 @override
 String toString() {
-  return 'ClassEnrollment(userId: $userId, classId: $classId, lastReviewedAt: $lastReviewedAt, isFavorite: $isFavorite)';
+  return 'ClassEnrollmentHiveModel(userId: $userId, classId: $classId, lastReviewedAt: $lastReviewedAt, isFavorite: $isFavorite)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $ClassEnrollmentCopyWith<$Res>  {
-  factory $ClassEnrollmentCopyWith(ClassEnrollment value, $Res Function(ClassEnrollment) _then) = _$ClassEnrollmentCopyWithImpl;
+abstract mixin class $ClassEnrollmentHiveModelCopyWith<$Res>  {
+  factory $ClassEnrollmentHiveModelCopyWith(ClassEnrollmentHiveModel value, $Res Function(ClassEnrollmentHiveModel) _then) = _$ClassEnrollmentHiveModelCopyWithImpl;
 @useResult
 $Res call({
  int userId, int classId, DateTime lastReviewedAt, bool isFavorite
@@ -56,14 +56,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$ClassEnrollmentCopyWithImpl<$Res>
-    implements $ClassEnrollmentCopyWith<$Res> {
-  _$ClassEnrollmentCopyWithImpl(this._self, this._then);
+class _$ClassEnrollmentHiveModelCopyWithImpl<$Res>
+    implements $ClassEnrollmentHiveModelCopyWith<$Res> {
+  _$ClassEnrollmentHiveModelCopyWithImpl(this._self, this._then);
 
-  final ClassEnrollment _self;
-  final $Res Function(ClassEnrollment) _then;
+  final ClassEnrollmentHiveModel _self;
+  final $Res Function(ClassEnrollmentHiveModel) _then;
 
-/// Create a copy of ClassEnrollment
+/// Create a copy of ClassEnrollmentHiveModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? classId = null,Object? lastReviewedAt = null,Object? isFavorite = null,}) {
   return _then(_self.copyWith(
@@ -78,8 +78,8 @@ as bool,
 }
 
 
-/// Adds pattern-matching-related methods to [ClassEnrollment].
-extension ClassEnrollmentPatterns on ClassEnrollment {
+/// Adds pattern-matching-related methods to [ClassEnrollmentHiveModel].
+extension ClassEnrollmentHiveModelPatterns on ClassEnrollmentHiveModel {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -92,10 +92,10 @@ extension ClassEnrollmentPatterns on ClassEnrollment {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ClassEnrollment value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ClassEnrollmentHiveModel value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _ClassEnrollment() when $default != null:
+case _ClassEnrollmentHiveModel() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -114,10 +114,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ClassEnrollment value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ClassEnrollmentHiveModel value)  $default,){
 final _that = this;
 switch (_that) {
-case _ClassEnrollment():
+case _ClassEnrollmentHiveModel():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -135,10 +135,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ClassEnrollment value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ClassEnrollmentHiveModel value)?  $default,){
 final _that = this;
 switch (_that) {
-case _ClassEnrollment() when $default != null:
+case _ClassEnrollmentHiveModel() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -158,7 +158,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int userId,  int classId,  DateTime lastReviewedAt,  bool isFavorite)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _ClassEnrollment() when $default != null:
+case _ClassEnrollmentHiveModel() when $default != null:
 return $default(_that.userId,_that.classId,_that.lastReviewedAt,_that.isFavorite);case _:
   return orElse();
 
@@ -179,7 +179,7 @@ return $default(_that.userId,_that.classId,_that.lastReviewedAt,_that.isFavorite
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int userId,  int classId,  DateTime lastReviewedAt,  bool isFavorite)  $default,) {final _that = this;
 switch (_that) {
-case _ClassEnrollment():
+case _ClassEnrollmentHiveModel():
 return $default(_that.userId,_that.classId,_that.lastReviewedAt,_that.isFavorite);case _:
   throw StateError('Unexpected subclass');
 
@@ -199,7 +199,7 @@ return $default(_that.userId,_that.classId,_that.lastReviewedAt,_that.isFavorite
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int userId,  int classId,  DateTime lastReviewedAt,  bool isFavorite)?  $default,) {final _that = this;
 switch (_that) {
-case _ClassEnrollment() when $default != null:
+case _ClassEnrollmentHiveModel() when $default != null:
 return $default(_that.userId,_that.classId,_that.lastReviewedAt,_that.isFavorite);case _:
   return null;
 
@@ -211,29 +211,29 @@ return $default(_that.userId,_that.classId,_that.lastReviewedAt,_that.isFavorite
 /// @nodoc
 @JsonSerializable()
 
-class _ClassEnrollment extends ClassEnrollment {
-   _ClassEnrollment({required this.userId, required this.classId, required this.lastReviewedAt, required this.isFavorite}): super._();
-  factory _ClassEnrollment.fromJson(Map<String, dynamic> json) => _$ClassEnrollmentFromJson(json);
+class _ClassEnrollmentHiveModel extends ClassEnrollmentHiveModel {
+   _ClassEnrollmentHiveModel({required this.userId, required this.classId, required this.lastReviewedAt, required this.isFavorite}): super._();
+  factory _ClassEnrollmentHiveModel.fromJson(Map<String, dynamic> json) => _$ClassEnrollmentHiveModelFromJson(json);
 
 @override final  int userId;
 @override final  int classId;
 @override final  DateTime lastReviewedAt;
 @override final  bool isFavorite;
 
-/// Create a copy of ClassEnrollment
+/// Create a copy of ClassEnrollmentHiveModel
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$ClassEnrollmentCopyWith<_ClassEnrollment> get copyWith => __$ClassEnrollmentCopyWithImpl<_ClassEnrollment>(this, _$identity);
+_$ClassEnrollmentHiveModelCopyWith<_ClassEnrollmentHiveModel> get copyWith => __$ClassEnrollmentHiveModelCopyWithImpl<_ClassEnrollmentHiveModel>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$ClassEnrollmentToJson(this, );
+  return _$ClassEnrollmentHiveModelToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClassEnrollment&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.classId, classId) || other.classId == classId)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClassEnrollmentHiveModel&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.classId, classId) || other.classId == classId)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -242,15 +242,15 @@ int get hashCode => Object.hash(runtimeType,userId,classId,lastReviewedAt,isFavo
 
 @override
 String toString() {
-  return 'ClassEnrollment(userId: $userId, classId: $classId, lastReviewedAt: $lastReviewedAt, isFavorite: $isFavorite)';
+  return 'ClassEnrollmentHiveModel(userId: $userId, classId: $classId, lastReviewedAt: $lastReviewedAt, isFavorite: $isFavorite)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$ClassEnrollmentCopyWith<$Res> implements $ClassEnrollmentCopyWith<$Res> {
-  factory _$ClassEnrollmentCopyWith(_ClassEnrollment value, $Res Function(_ClassEnrollment) _then) = __$ClassEnrollmentCopyWithImpl;
+abstract mixin class _$ClassEnrollmentHiveModelCopyWith<$Res> implements $ClassEnrollmentHiveModelCopyWith<$Res> {
+  factory _$ClassEnrollmentHiveModelCopyWith(_ClassEnrollmentHiveModel value, $Res Function(_ClassEnrollmentHiveModel) _then) = __$ClassEnrollmentHiveModelCopyWithImpl;
 @override @useResult
 $Res call({
  int userId, int classId, DateTime lastReviewedAt, bool isFavorite
@@ -261,17 +261,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$ClassEnrollmentCopyWithImpl<$Res>
-    implements _$ClassEnrollmentCopyWith<$Res> {
-  __$ClassEnrollmentCopyWithImpl(this._self, this._then);
+class __$ClassEnrollmentHiveModelCopyWithImpl<$Res>
+    implements _$ClassEnrollmentHiveModelCopyWith<$Res> {
+  __$ClassEnrollmentHiveModelCopyWithImpl(this._self, this._then);
 
-  final _ClassEnrollment _self;
-  final $Res Function(_ClassEnrollment) _then;
+  final _ClassEnrollmentHiveModel _self;
+  final $Res Function(_ClassEnrollmentHiveModel) _then;
 
-/// Create a copy of ClassEnrollment
+/// Create a copy of ClassEnrollmentHiveModel
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? classId = null,Object? lastReviewedAt = null,Object? isFavorite = null,}) {
-  return _then(_ClassEnrollment(
+  return _then(_ClassEnrollmentHiveModel(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as int,classId: null == classId ? _self.classId : classId // ignore: cast_nullable_to_non_nullable
 as int,lastReviewedAt: null == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable

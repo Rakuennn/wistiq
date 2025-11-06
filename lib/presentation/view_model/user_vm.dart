@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/database/entities/user/user.dart';
+import 'package:wistiq_project/database/hive_models/user/user.dart';
 import 'package:wistiq_project/domain/usecase/user/find_first_user.dart';
 
 class UserVM extends StateNotifier<AsyncValue<User>> {

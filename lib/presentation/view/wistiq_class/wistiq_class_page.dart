@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/database/entities/_entities.dart';
+import 'package:wistiq_project/database/hive_models/_entities.dart';
 import 'package:wistiq_project/presentation/widgets/dashed_border.dart';
 import 'package:wistiq_project/presentation/view/deck/deck_page.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/class_state.dart';

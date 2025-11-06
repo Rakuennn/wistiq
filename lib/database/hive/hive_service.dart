@@ -1,5 +1,5 @@
 import 'package:hive_ce_flutter/adapters.dart';
-import 'package:wistiq_project/database/entities/_entities.dart';
+import 'package:wistiq_project/database/hive_models/_entities.dart';
 import 'package:wistiq_project/database/hive/hive_box.dart';
 import 'package:wistiq_project/database/hive_adapter/hive_registrar.g.dart';
 
@@ -14,9 +14,9 @@ class HiveService {
     Hive.registerAdapters();
 
     await Future.wait([
-      Hive.openBox<User>(HiveBox.user),
-      Hive.openBox<ClassEnrollment>(HiveBox.classEnrollment),
-      Hive.openBox<WistiqClass>(HiveBox.wistiqClass),
+      Hive.openBox<UserHiveModel>(HiveBox.user),
+      Hive.openBox<ClassEnrollmentHiveModel>(HiveBox.classEnrollment),
+      Hive.openBox<WistiqClassHiveModel>(HiveBox.wistiqClass),
     ]);
   }
 }

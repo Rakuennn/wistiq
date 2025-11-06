@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/database/entities/class_enrollment/class_enrollment.dart';
+import 'package:wistiq_project/database/hive_models/class_enrollment/class_enrollment.dart';
 import 'package:wistiq_project/domain/dto/create_wtq_class_request.dart';
 import 'package:wistiq_project/presentation/view/search/search_page.dart';
 import 'package:wistiq_project/presentation/view_model/class_enrollment_vm.dart';

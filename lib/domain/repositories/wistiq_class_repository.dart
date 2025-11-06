@@ -1,6 +1,6 @@
-import 'package:wistiq_project/database/entities/wistiq_class/wistiq_class.dart';
+import 'package:wistiq_project/domain/models/wistiq_class_model.dart';
 
 abstract class IWistiqClassRepository{
-  WistiqClass? getWistiqClass(int id);
-  Future<void> saveWistiqClass(WistiqClass wistiqClass);
+  WistiqClassModel? getWistiqClass(int id);
+  Future<void> saveWistiqClass(WistiqClassModel wistiqClass);
 }

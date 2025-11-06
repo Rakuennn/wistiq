@@ -1,13 +1,9 @@
-import 'package:wistiq_project/database/entities/user/user.dart';
+import 'package:wistiq_project/database/hive_models/user/user.dart';
 
 abstract class IUserRepository {
-  Future<int> saveUser(User user);
+  Future<int> saveUser(UserHiveModel user);
 
-  User? getUser(int id);
+  UserHiveModel? getFirstUser();
 
-  List<User> getAllUsers();
-
-  User? getFirstUser();
-
-  Future<void> updateUser(int id, User user);
+  Future<void> updateUser(int id, UserHiveModel user);
 }

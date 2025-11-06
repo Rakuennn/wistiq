@@ -13,23 +13,23 @@ part of 'wistiq_class.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
-mixin _$WistiqClass {
+mixin _$WistiqClassHiveModel {
 
  int get ownerId; int get tags;//Todo change int to object
  String get className; bool get visibility;
-/// Create a copy of WistiqClass
+/// Create a copy of WistiqClassHiveModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$WistiqClassCopyWith<WistiqClass> get copyWith => _$WistiqClassCopyWithImpl<WistiqClass>(this as WistiqClass, _$identity);
+$WistiqClassHiveModelCopyWith<WistiqClassHiveModel> get copyWith => _$WistiqClassHiveModelCopyWithImpl<WistiqClassHiveModel>(this as WistiqClassHiveModel, _$identity);
 
-  /// Serializes this WistiqClass to a JSON map.
+  /// Serializes this WistiqClassHiveModel to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WistiqClass&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.tags, tags) || other.tags == tags)&&(identical(other.className, className) || other.className == className)&&(identical(other.visibility, visibility) || other.visibility == visibility));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WistiqClassHiveModel&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.tags, tags) || other.tags == tags)&&(identical(other.className, className) || other.className == className)&&(identical(other.visibility, visibility) || other.visibility == visibility));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -38,15 +38,15 @@ int get hashCode => Object.hash(runtimeType,ownerId,tags,className,visibility);
 
 @override
 String toString() {
-  return 'WistiqClass(ownerId: $ownerId, tags: $tags, className: $className, visibility: $visibility)';
+  return 'WistiqClassHiveModel(ownerId: $ownerId, tags: $tags, className: $className, visibility: $visibility)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $WistiqClassCopyWith<$Res>  {
-  factory $WistiqClassCopyWith(WistiqClass value, $Res Function(WistiqClass) _then) = _$WistiqClassCopyWithImpl;
+abstract mixin class $WistiqClassHiveModelCopyWith<$Res>  {
+  factory $WistiqClassHiveModelCopyWith(WistiqClassHiveModel value, $Res Function(WistiqClassHiveModel) _then) = _$WistiqClassHiveModelCopyWithImpl;
 @useResult
 $Res call({
  int ownerId, int tags, String className, bool visibility
@@ -57,14 +57,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$WistiqClassCopyWithImpl<$Res>
-    implements $WistiqClassCopyWith<$Res> {
-  _$WistiqClassCopyWithImpl(this._self, this._then);
+class _$WistiqClassHiveModelCopyWithImpl<$Res>
+    implements $WistiqClassHiveModelCopyWith<$Res> {
+  _$WistiqClassHiveModelCopyWithImpl(this._self, this._then);
 
-  final WistiqClass _self;
-  final $Res Function(WistiqClass) _then;
+  final WistiqClassHiveModel _self;
+  final $Res Function(WistiqClassHiveModel) _then;
 
-/// Create a copy of WistiqClass
+/// Create a copy of WistiqClassHiveModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? ownerId = null,Object? tags = null,Object? className = null,Object? visibility = null,}) {
   return _then(_self.copyWith(
@@ -79,8 +79,8 @@ as bool,
 }
 
 
-/// Adds pattern-matching-related methods to [WistiqClass].
-extension WistiqClassPatterns on WistiqClass {
+/// Adds pattern-matching-related methods to [WistiqClassHiveModel].
+extension WistiqClassHiveModelPatterns on WistiqClassHiveModel {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -93,10 +93,10 @@ extension WistiqClassPatterns on WistiqClass {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _WistiqClass value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _WistiqClassHiveModel value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _WistiqClass() when $default != null:
+case _WistiqClassHiveModel() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -115,10 +115,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _WistiqClass value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _WistiqClassHiveModel value)  $default,){
 final _that = this;
 switch (_that) {
-case _WistiqClass():
+case _WistiqClassHiveModel():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -136,10 +136,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _WistiqClass value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _WistiqClassHiveModel value)?  $default,){
 final _that = this;
 switch (_that) {
-case _WistiqClass() when $default != null:
+case _WistiqClassHiveModel() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -159,7 +159,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int ownerId,  int tags,  String className,  bool visibility)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _WistiqClass() when $default != null:
+case _WistiqClassHiveModel() when $default != null:
 return $default(_that.ownerId,_that.tags,_that.className,_that.visibility);case _:
   return orElse();
 
@@ -180,7 +180,7 @@ return $default(_that.ownerId,_that.tags,_that.className,_that.visibility);case 
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int ownerId,  int tags,  String className,  bool visibility)  $default,) {final _that = this;
 switch (_that) {
-case _WistiqClass():
+case _WistiqClassHiveModel():
 return $default(_that.ownerId,_that.tags,_that.className,_that.visibility);case _:
   throw StateError('Unexpected subclass');
 
@@ -200,7 +200,7 @@ return $default(_that.ownerId,_that.tags,_that.className,_that.visibility);case 
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int ownerId,  int tags,  String className,  bool visibility)?  $default,) {final _that = this;
 switch (_that) {
-case _WistiqClass() when $default != null:
+case _WistiqClassHiveModel() when $default != null:
 return $default(_that.ownerId,_that.tags,_that.className,_that.visibility);case _:
   return null;
 
@@ -212,9 +212,9 @@ return $default(_that.ownerId,_that.tags,_that.className,_that.visibility);case 
 /// @nodoc
 @JsonSerializable()
 
-class _WistiqClass extends WistiqClass {
-   _WistiqClass({required this.ownerId, required this.tags, required this.className, required this.visibility}): super._();
-  factory _WistiqClass.fromJson(Map<String, dynamic> json) => _$WistiqClassFromJson(json);
+class _WistiqClassHiveModel extends WistiqClassHiveModel {
+   _WistiqClassHiveModel({required this.ownerId, required this.tags, required this.className, required this.visibility}): super._();
+  factory _WistiqClassHiveModel.fromJson(Map<String, dynamic> json) => _$WistiqClassHiveModelFromJson(json);
 
 @override final  int ownerId;
 @override final  int tags;
@@ -222,20 +222,20 @@ class _WistiqClass extends WistiqClass {
 @override final  String className;
 @override final  bool visibility;
 
-/// Create a copy of WistiqClass
+/// Create a copy of WistiqClassHiveModel
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$WistiqClassCopyWith<_WistiqClass> get copyWith => __$WistiqClassCopyWithImpl<_WistiqClass>(this, _$identity);
+_$WistiqClassHiveModelCopyWith<_WistiqClassHiveModel> get copyWith => __$WistiqClassHiveModelCopyWithImpl<_WistiqClassHiveModel>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$WistiqClassToJson(this, );
+  return _$WistiqClassHiveModelToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WistiqClass&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.tags, tags) || other.tags == tags)&&(identical(other.className, className) || other.className == className)&&(identical(other.visibility, visibility) || other.visibility == visibility));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WistiqClassHiveModel&&(identical(other.ownerId, ownerId) || other.ownerId == ownerId)&&(identical(other.tags, tags) || other.tags == tags)&&(identical(other.className, className) || other.className == className)&&(identical(other.visibility, visibility) || other.visibility == visibility));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -244,15 +244,15 @@ int get hashCode => Object.hash(runtimeType,ownerId,tags,className,visibility);
 
 @override
 String toString() {
-  return 'WistiqClass(ownerId: $ownerId, tags: $tags, className: $className, visibility: $visibility)';
+  return 'WistiqClassHiveModel(ownerId: $ownerId, tags: $tags, className: $className, visibility: $visibility)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$WistiqClassCopyWith<$Res> implements $WistiqClassCopyWith<$Res> {
-  factory _$WistiqClassCopyWith(_WistiqClass value, $Res Function(_WistiqClass) _then) = __$WistiqClassCopyWithImpl;
+abstract mixin class _$WistiqClassHiveModelCopyWith<$Res> implements $WistiqClassHiveModelCopyWith<$Res> {
+  factory _$WistiqClassHiveModelCopyWith(_WistiqClassHiveModel value, $Res Function(_WistiqClassHiveModel) _then) = __$WistiqClassHiveModelCopyWithImpl;
 @override @useResult
 $Res call({
  int ownerId, int tags, String className, bool visibility
@@ -263,17 +263,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$WistiqClassCopyWithImpl<$Res>
-    implements _$WistiqClassCopyWith<$Res> {
-  __$WistiqClassCopyWithImpl(this._self, this._then);
+class __$WistiqClassHiveModelCopyWithImpl<$Res>
+    implements _$WistiqClassHiveModelCopyWith<$Res> {
+  __$WistiqClassHiveModelCopyWithImpl(this._self, this._then);
 
-  final _WistiqClass _self;
-  final $Res Function(_WistiqClass) _then;
+  final _WistiqClassHiveModel _self;
+  final $Res Function(_WistiqClassHiveModel) _then;
 
-/// Create a copy of WistiqClass
+/// Create a copy of WistiqClassHiveModel
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? ownerId = null,Object? tags = null,Object? className = null,Object? visibility = null,}) {
-  return _then(_WistiqClass(
+  return _then(_WistiqClassHiveModel(
 ownerId: null == ownerId ? _self.ownerId : ownerId // ignore: cast_nullable_to_non_nullable
 as int,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
 as int,className: null == className ? _self.className : className // ignore: cast_nullable_to_non_nullable

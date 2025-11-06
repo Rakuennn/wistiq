@@ -1,17 +1,17 @@
 import 'package:hive_ce_flutter/adapters.dart';
 
-class User with HiveObjectMixin {
-  final String? name;
+class UserHiveModel with HiveObjectMixin {
+  final String name;
   final String? lastName;
   final int streak;
 
-  User({
-    this.name,
+  UserHiveModel({
+    required this.name,
     this.lastName,
     required this.streak
   });
 
-  factory User.fromJson(Map<String, dynamic> json) => User(
+  factory UserHiveModel.fromJson(Map<String, dynamic> json) => UserHiveModel(
     name: json['name'],
     lastName: json['lastName'],
     streak: json['streak']
@@ -23,12 +23,12 @@ class User with HiveObjectMixin {
     'streak':streak
   };
   
-  User copyWith({
+  UserHiveModel copyWith({
     String? name,
     String? lastName,
     int? streak,
   }) {
-    return User(
+    return UserHiveModel(
       name: name ?? this.name,
       lastName: lastName ?? this.lastName,
       streak: streak ?? this.streak,

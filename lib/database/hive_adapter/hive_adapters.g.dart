@@ -6,32 +6,32 @@ part of 'hive_adapters.dart';
 // AdaptersGenerator
 // **************************************************************************
 
-class UserAdapter extends TypeAdapter<User> {
+class UserHiveModelAdapter extends TypeAdapter<UserHiveModel> {
   @override
-  final typeId = 0;
+  final typeId = 3;
 
   @override
-  User read(BinaryReader reader) {
+  UserHiveModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return User(
-      name: fields[1] as String?,
-      lastName: fields[2] as String?,
-      streak: (fields[3] as num).toInt(),
+    return UserHiveModel(
+      name: fields[0] as String,
+      lastName: fields[1] as String?,
+      streak: (fields[2] as num).toInt(),
     );
   }
 
   @override
-  void write(BinaryWriter writer, User obj) {
+  void write(BinaryWriter writer, UserHiveModel obj) {
     writer
       ..writeByte(3)
-      ..writeByte(1)
+      ..writeByte(0)
       ..write(obj.name)
-      ..writeByte(2)
+      ..writeByte(1)
       ..write(obj.lastName)
-      ..writeByte(3)
+      ..writeByte(2)
       ..write(obj.streak);
   }
 
@@ -41,40 +41,41 @@ class UserAdapter extends TypeAdapter<User> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is UserAdapter &&
+      other is UserHiveModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
 
-class ClassEnrollmentAdapter extends TypeAdapter<ClassEnrollment> {
+class ClassEnrollmentHiveModelAdapter
+    extends TypeAdapter<ClassEnrollmentHiveModel> {
   @override
-  final typeId = 1;
+  final typeId = 4;
 
   @override
-  ClassEnrollment read(BinaryReader reader) {
+  ClassEnrollmentHiveModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return ClassEnrollment(
-      userId: (fields[5] as num).toInt(),
-      classId: (fields[6] as num).toInt(),
-      lastReviewedAt: fields[7] as DateTime,
-      isFavorite: fields[8] as bool,
+    return ClassEnrollmentHiveModel(
+      userId: (fields[0] as num).toInt(),
+      classId: (fields[1] as num).toInt(),
+      lastReviewedAt: fields[2] as DateTime,
+      isFavorite: fields[3] as bool,
     );
   }
 
   @override
-  void write(BinaryWriter writer, ClassEnrollment obj) {
+  void write(BinaryWriter writer, ClassEnrollmentHiveModel obj) {
     writer
       ..writeByte(4)
-      ..writeByte(5)
+      ..writeByte(0)
       ..write(obj.userId)
-      ..writeByte(6)
+      ..writeByte(1)
       ..write(obj.classId)
-      ..writeByte(7)
+      ..writeByte(2)
       ..write(obj.lastReviewedAt)
-      ..writeByte(8)
+      ..writeByte(3)
       ..write(obj.isFavorite);
   }
 
@@ -84,40 +85,40 @@ class ClassEnrollmentAdapter extends TypeAdapter<ClassEnrollment> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ClassEnrollmentAdapter &&
+      other is ClassEnrollmentHiveModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
 
-class WistiqClassAdapter extends TypeAdapter<WistiqClass> {
+class WistiqClassHiveModelAdapter extends TypeAdapter<WistiqClassHiveModel> {
   @override
-  final typeId = 2;
+  final typeId = 5;
 
   @override
-  WistiqClass read(BinaryReader reader) {
+  WistiqClassHiveModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return WistiqClass(
-      ownerId: (fields[6] as num).toInt(),
-      tags: (fields[7] as num).toInt(),
-      className: fields[8] as String,
-      visibility: fields[9] as bool,
+    return WistiqClassHiveModel(
+      ownerId: (fields[0] as num).toInt(),
+      tags: (fields[1] as num).toInt(),
+      className: fields[2] as String,
+      visibility: fields[3] as bool,
     );
   }
 
   @override
-  void write(BinaryWriter writer, WistiqClass obj) {
+  void write(BinaryWriter writer, WistiqClassHiveModel obj) {
     writer
       ..writeByte(4)
-      ..writeByte(6)
+      ..writeByte(0)
       ..write(obj.ownerId)
-      ..writeByte(7)
+      ..writeByte(1)
       ..write(obj.tags)
-      ..writeByte(8)
+      ..writeByte(2)
       ..write(obj.className)
-      ..writeByte(9)
+      ..writeByte(3)
       ..write(obj.visibility);
   }
 
@@ -127,7 +128,7 @@ class WistiqClassAdapter extends TypeAdapter<WistiqClass> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is WistiqClassAdapter &&
+      other is WistiqClassHiveModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
