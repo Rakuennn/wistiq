@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:wistiq_project/database/hive_models/class_enrollment/class_enrollment.dart';
+import 'package:wistiq_project/database/hive_models/class_enrollment.dart';
 import 'package:wistiq_project/database/hive/hive_box.dart';
 import 'package:wistiq_project/database/mapper/class_enrollment_mapper.dart';
 import 'package:wistiq_project/domain/models/class_enrollment_model.dart';

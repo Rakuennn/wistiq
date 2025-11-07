@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/database/hive_models/user/user.dart';
+import 'package:wistiq_project/domain/models/user_model.dart';
 import 'package:wistiq_project/domain/usecase/user/find_first_user.dart';
 
-class UserVM extends StateNotifier<AsyncValue<User>> {
+class UserVM extends StateNotifier<AsyncValue<UserModel>> {
   final FindFirstUser _findFirstUser;
   UserVM(this._findFirstUser) : super(const AsyncValue.loading()) {
     _bootstrap();
@@ -21,7 +21,7 @@ class UserVM extends StateNotifier<AsyncValue<User>> {
   }
 }
 
-final UserVMProvider = StateNotifierProvider<UserVM, AsyncValue<User>>((ref) {
+final userVMProvider = StateNotifierProvider<UserVM, AsyncValue<UserModel>>((ref) {
   final usecase = ref.read(findUserProvider);
   return UserVM(usecase);
 });

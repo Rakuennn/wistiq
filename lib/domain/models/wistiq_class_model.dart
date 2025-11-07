@@ -1,12 +1,14 @@
+import 'package:wistiq_project/domain/models/tag_model.dart';
+
 class WistiqClassModel {
-  final int? id;
+  final int id;
   final int ownerId;
-  final int tags;
+  final List<TagModel> tags;
   final String className;
   final bool visibility;
   
   WistiqClassModel({
-    this.id,
+    required this.id,
     required this.ownerId,
     required this.tags,
     required this.className,

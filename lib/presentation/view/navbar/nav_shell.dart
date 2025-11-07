@@ -12,7 +12,7 @@ class NavShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final userAsync = ref.watch(UserVMProvider);
+    final userAsync = ref.watch(userVMProvider);
     final index = ref.watch(navIndexProvider);
 
     return userAsync.when(

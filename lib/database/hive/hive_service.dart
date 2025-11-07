@@ -17,6 +17,9 @@ class HiveService {
       Hive.openBox<UserHiveModel>(HiveBox.user),
       Hive.openBox<ClassEnrollmentHiveModel>(HiveBox.classEnrollment),
       Hive.openBox<WistiqClassHiveModel>(HiveBox.wistiqClass),
+      Hive.openBox<DeckEnrollmentHiveModel>(HiveBox.deckEnrollment),
+      Hive.openBox<DeckHiveModel>(HiveBox.deck),
+      Hive.openBox<TagHiveModel>(HiveBox.tag),
     ]);
   }
 }

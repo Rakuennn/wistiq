@@ -20,101 +20,82 @@ class _FolderPageState extends ConsumerState<FolderPage> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final u = ref.read(UserVMProvider).valueOrNull;
+      final u = ref.read(userVMProvider).valueOrNull;
       if (u != null) {
-        ref.read(classEnrollmentVMProvider.notifier).loadClassEnrollment(u.key);
+        ref.read(classEnrollmentVMProvider.notifier).loadClassEnrollment(u.id);
       }
     });
   }
 
   Future<void> _refreshData() {
-    final u = ref.read(UserVMProvider).valueOrNull;
+    final u = ref.read(userVMProvider).valueOrNull;
     if (u != null) {
       return ref
           .read(classEnrollmentVMProvider.notifier)
-          .loadClassEnrollment(u.key);
+          .loadClassEnrollment(u.id);
     }
     return Future.value();
   }
 
   @override
   Widget build(BuildContext context) {
-    final userState = ref.watch(UserVMProvider);
     final enrollState = ref.watch(classEnrollmentVMProvider);
-    final wistiqClassVM = ref.watch(wistiqClassVMProvider.notifier);
+    final wistiqClassVM = ref.read(wistiqClassVMProvider.notifier);
 
     return Scaffold(
       appBar: const FolderAppbar(),
       body: SafeArea(
-        child: userState.when(
+        child: enrollState.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text('โหลดผู้ใช้ล้มเหลว: $e')),
-          data: (user) {
-            final userKey = user.key;
-            if (userKey == null) {
-              return const Center(child: Text('ไม่พบผู้ใช้'));
-            }
-            return enrollState.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(
+          error: (e, _) => Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Error: $e'),
+                const SizedBox(height: 8),
+              ],
+            ),
+          ),
+          data: (list) {
+            if (list.isEmpty) {
+              return Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('Error: $e'),
-                    const SizedBox(height: 8),
-                    ElevatedButton(
-                      onPressed: () => ref
-                          .read(classEnrollmentVMProvider.notifier)
-                          .loadClassEnrollment(userKey),
-                      child: const Text('ลองใหม่'),
-                    ),
-                  ],
+                  children: [const Text('ยังไม่มีการลงทะเบียน')],
                 ),
-              ),
-              data: (list) {
-                if (list.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [const Text('ยังไม่มีการลงทะเบียน')],
-                    ),
-                  );
-                }
+              );
+            }
 
-                return RefreshIndicator(
-                  onRefresh: _refreshData,
-                  child: ListView.builder(
-                    padding: EdgeInsets.all(10),
-                    itemCount: list.length,
-                    itemBuilder: (_, i) {
-                      final classEnrollment = list[i];
-                      final wtqClass = wistiqClassVM.loadWistiqClass(
-                        classEnrollment.classId,
-                      );
-                      if (wtqClass == null) {
-                        return ListTile(
-                          title: Text(
-                            'ไม่พบคลาส (ID: ${classEnrollment.classId})',
-                          ),
-                        );
-                      }
-                      return WistiqClassCard(
-                        className: wtqClass.className,
-                        cardCount: 20,//TODO: load actual card count
-                        isFavorite: false, //TODO: load actual favorite status
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute<void>(
-                              builder: (_) => WistiqClassPage(wtqClass: wtqClass),
-                            ),
-                          );
-                        },
+            return RefreshIndicator(
+              onRefresh: _refreshData,
+              child: ListView.builder(
+                padding: EdgeInsets.all(10),
+                itemCount: list.length,
+                itemBuilder: (_, i) {
+                  final classEnrollment = list[i];
+                  final wtqClass = wistiqClassVM.loadWistiqClass(
+                    classEnrollment.classId,
+                  );
+                  if (wtqClass == null) {
+                    return ListTile(
+                      title: Text('ไม่พบคลาส (ID: ${classEnrollment.classId})'),
+                    );
+                  }
+                  return WistiqClassCard(
+                    className: wtqClass.className,
+                    cardCount: 20, //TODO: load actual card count
+                    isFavorite: false, //TODO: load actual favorite status
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => WistiqClassPage(wtqClassId: wtqClass.id),
+                        ),
                       );
                     },
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             );
           },
         ),

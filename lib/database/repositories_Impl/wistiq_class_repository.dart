@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:wistiq_project/database/hive_models/wistiq_class/wistiq_class.dart';
+import 'package:wistiq_project/database/hive_models/wistiq_class.dart';
 import 'package:wistiq_project/database/hive/hive_box.dart';
 import 'package:wistiq_project/database/mapper/wistiq_class_mapper.dart';
 import 'package:wistiq_project/domain/models/wistiq_class_model.dart';
@@ -18,8 +18,8 @@ class WistiqClassRepository implements IWistiqClassRepository{
   }
 
   @override
-  Future<void> saveWistiqClass(WistiqClassModel wistiqClass) async {
-    await _wistiqClassBox.add(wistiqClass.toHiveModel());
+  Future<int> saveWistiqClass(WistiqClassModel wistiqClass) async {
+    return await _wistiqClassBox.add(wistiqClass.toHiveModel());
   }
 }
 

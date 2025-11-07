@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/database/hive_models/_entities.dart';
+import 'package:wistiq_project/presentation/view_model/wistiq_class_vm.dart';
 import 'package:wistiq_project/presentation/widgets/dashed_border.dart';
 import 'package:wistiq_project/presentation/view/deck/deck_page.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/class_state.dart';
@@ -9,9 +9,9 @@ import 'package:wistiq_project/presentation/view/wistiq_class/widgets/tag_card.d
 import 'package:wistiq_project/presentation/view/home/widgets/wistiq_card.dart';
 
 class WistiqClassPage extends ConsumerWidget {
-  const WistiqClassPage({super.key, required this.wtqClass});
+  const WistiqClassPage({super.key, required this.wtqClassId});
 
-  final WistiqClass wtqClass;
+  final int wtqClassId;
   final double sizeBoxHeight = 20.0;
   final double classNameSize = 18.0;
   final double authorNameSize = 16.0;
@@ -21,6 +21,7 @@ class WistiqClassPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final toggleStarIcon = ref.watch(starIconProvider);
+    final wistiqClass = ref.watch(wistiqClassVMProvider.notifier).loadWistiqClass(wtqClassId);
 
     return Scaffold(
       appBar: AppBar(
@@ -74,11 +75,11 @@ class WistiqClassPage extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Class Name",
+                          wistiqClass?.className ?? 'error',
                           style: TextStyle(fontSize: classNameSize),
                         ),
                         Text(
-                          "Author Name",
+                          "Author Name", //TODO: load actual author name
                           style: TextStyle(fontSize: authorNameSize),
                         ),
                       ],
@@ -95,6 +96,7 @@ class WistiqClassPage extends ConsumerWidget {
                 padding: const EdgeInsets.only(left: 10, right: 10),
                 child: Row(
                   children: [
+                    //ToDO: load actual tags
                     TagCard(text: "tag1"),
                     SizedBox(width: tagGap),
                     TagCard(text: "tag1"),
@@ -120,17 +122,17 @@ class WistiqClassPage extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   StatusCard(
-                    number: 100,
+                    number: 100, //TODO: load actual number
                     status: "New",
                     borderColor: Colors.white,
                   ),
                   StatusCard(
-                    number: 75,
+                    number: 75,//TODO: load actual number
                     status: "Learning",
                     borderColor: Color.fromARGB(197, 255, 247, 135),
                   ),
                   StatusCard(
-                    number: 25,
+                    number: 25, //TODO: load actual number
                     status: "Review",
                     borderColor: const Color.fromARGB(255, 132, 255, 138),
                   ),

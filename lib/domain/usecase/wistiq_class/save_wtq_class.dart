@@ -13,14 +13,14 @@ class SaveWtqClass {
   final IWistiqClassRepository _wistiqClassRepository;
   SaveWtqClass(this._wistiqClassRepository);
 
-  Future<WistiqClassModel> call(CreateWtqClassRequest request) async {
+  Future<int> call(CreateWtqClassRequest request) async {
     final wtqClass = WistiqClassModel(
+      id:-1,
       ownerId: request.ownerId,
       tags: request.tags,
       className: request.className,
       visibility: request.visibility,
     );
-    await _wistiqClassRepository.saveWistiqClass(wtqClass);
-    return wtqClass;
+    return await _wistiqClassRepository.saveWistiqClass(wtqClass);
   }
 }

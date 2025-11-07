@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/database/hive_models/class_enrollment/class_enrollment.dart';
 import 'package:wistiq_project/domain/dto/create_wtq_class_request.dart';
+import 'package:wistiq_project/domain/models/class_enrollment_model.dart';
 import 'package:wistiq_project/presentation/view/search/search_page.dart';
 import 'package:wistiq_project/presentation/view_model/class_enrollment_vm.dart';
 import 'package:wistiq_project/presentation/view_model/user_vm.dart';
 import 'package:wistiq_project/presentation/view_model/wistiq_class_vm.dart';
 
-class FolderAppbar extends ConsumerStatefulWidget implements PreferredSizeWidget {
+class FolderAppbar extends ConsumerStatefulWidget
+    implements PreferredSizeWidget {
   const FolderAppbar({super.key});
 
   @override
@@ -34,7 +35,7 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
 
   @override
   Widget build(BuildContext context) {
-    final userAsync = ref.watch(UserVMProvider);
+    final userAsync = ref.watch(userVMProvider);
 
     return AppBar(
       backgroundColor: Colors.transparent,
@@ -78,7 +79,7 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
                         final name = _newClassNameCtrl.text.trim();
                         CreateWtqClassRequest request = CreateWtqClassRequest(
                           className: name,
-                          ownerId: userAsync.value!.key,
+                          ownerId: userAsync.value!.id,
                           tags: 1,
                           visibility: false,
                         );
@@ -86,8 +87,8 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
                         int newClassKey = await ref
                             .read(wistiqClassVMProvider.notifier)
                             .saveWistiqClass(request);
-                        ClassEnrollment enrollment = ClassEnrollment(
-                          userId: userAsync.value!.key,
+                        ClassEnrollmentModel enrollment = ClassEnrollmentModel(
+                          userId: userAsync.value!.id,
                           classId: newClassKey,
                           lastReviewedAt: DateTime.now(),
                           isFavorite: false,

@@ -10,4 +10,17 @@ class UserModel {
     required this.lastName,
     required this.streak,
   });
+
+    UserModel copyWith({
+    String? name,
+    String? lastName,
+    int? streak,
+  }) {
+    return UserModel(
+      id: id,
+      name: name ?? this.name,
+      lastName: lastName ?? this.lastName,
+      streak: streak ?? this.streak,
+    );
+  }
 }

@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/database/hive_models/class_enrollment/class_enrollment.dart';
 import 'package:wistiq_project/domain/models/class_enrollment_model.dart';
 import 'package:wistiq_project/domain/usecase/class_enrollment/find_class_enrollment_by_user_id.dart';
 import 'package:wistiq_project/domain/usecase/class_enrollment/save_class_enrollment.dart';
@@ -41,11 +40,11 @@ class ClassEnrollmentVM
   }
 }
 
-List<ClassEnrollment> _upsert(
-  List<ClassEnrollment> list,
-  ClassEnrollment value,
+List<ClassEnrollmentModel> _upsert(
+  List<ClassEnrollmentModel> list,
+  ClassEnrollmentModel value,
 ) {
-  final i = list.indexWhere((e) => e.key == value.key);
+  final i = list.indexWhere((e) => e.id == value.id);
   if (i == -1) return [...list, value];
   final copy = [...list];
   copy[i] = value;
@@ -55,7 +54,7 @@ List<ClassEnrollment> _upsert(
 final classEnrollmentVMProvider =
     StateNotifierProvider.autoDispose<
       ClassEnrollmentVM,
-      AsyncValue<List<ClassEnrollment>>
+      AsyncValue<List<ClassEnrollmentModel>>
     >((ref) {
       final find = ref.read(findClassEnrollmentByUserIdProvider);
       final save = ref.read(saveClassEnrollmentProvider);

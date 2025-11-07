@@ -4,6 +4,7 @@ import 'package:wistiq_project/domain/models/class_enrollment_model.dart';
 extension ClassEnrollmentModelMapper on ClassEnrollmentHiveModel{
   ClassEnrollmentModel toDomainModel() {
     return ClassEnrollmentModel(
+      id: key,
       classId: classId,
       userId: userId,
       lastReviewedAt: lastReviewedAt,
