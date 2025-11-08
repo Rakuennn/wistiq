@@ -80,7 +80,6 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
                         CreateWtqClassRequest request = CreateWtqClassRequest(
                           className: name,
                           ownerId: userAsync.value!.id,
-                          tags: 1,
                           visibility: false,
                         );
                         debugPrint('Creating class with name: $name');

@@ -1,9 +1,9 @@
-import 'package:wistiq_project/database/hive_models/tag_hm.dart';
+import 'package:wistiq_project/domain/models/tag_model.dart';
 
 class DeckModel{
   final int id;
   final int ownerId;
-  final List<TagHiveModel> tags;
+  final List<TagModel> tags;
   final String deckName;
   final bool visibility;
   

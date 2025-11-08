@@ -7,7 +7,7 @@ extension WistiqClassModelMapper on WistiqClassHiveModel {
     return WistiqClassModel(
       id: key,
       ownerId: ownerId,
-      tags: tags.toDomainModel(),
+      tags: tags?.toDomainModel(),
       className: className,
       visibility: visibility,
     );
@@ -18,7 +18,7 @@ extension WistiqClassHiveModelMapper on WistiqClassModel {
   WistiqClassHiveModel toHiveModel() {
     return WistiqClassHiveModel(
       ownerId: ownerId,
-      tags: tags.toHiveModel(),
+      tags: tags?.toHiveModel(),
       className: className,
       visibility: visibility,
     );

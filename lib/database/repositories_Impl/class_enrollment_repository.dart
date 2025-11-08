@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:wistiq_project/database/hive_models/class_enrollment.dart';
@@ -49,10 +48,5 @@ class ClassEnrollmentRepository implements IClassEnrollmentRepository {
 final classEnrollmentRepositoryProvider =
     Provider<IClassEnrollmentRepository>((ref) {
   final box = Hive.box<ClassEnrollmentHiveModel>(HiveBox.classEnrollment);
-  debugPrint('keys: ${box.keys.toList()}');
-  for (final k in box.keys) {
-    final u = box.get(k);
-    debugPrint('[$k] ${(u)?.toJson()}');
-  }
   return ClassEnrollmentRepository(box);
 });

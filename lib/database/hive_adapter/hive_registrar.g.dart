@@ -8,6 +8,9 @@ import 'package:wistiq_project/database/hive_adapter/hive_adapters.dart';
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
     registerAdapter(ClassEnrollmentHiveModelAdapter());
+    registerAdapter(DeckEnrollmentHiveModelAdapter());
+    registerAdapter(DeckHiveModelAdapter());
+    registerAdapter(TagHiveModelAdapter());
     registerAdapter(UserHiveModelAdapter());
     registerAdapter(WistiqClassHiveModelAdapter());
   }
@@ -16,6 +19,9 @@ extension HiveRegistrar on HiveInterface {
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
     registerAdapter(ClassEnrollmentHiveModelAdapter());
+    registerAdapter(DeckEnrollmentHiveModelAdapter());
+    registerAdapter(DeckHiveModelAdapter());
+    registerAdapter(TagHiveModelAdapter());
     registerAdapter(UserHiveModelAdapter());
     registerAdapter(WistiqClassHiveModelAdapter());
   }
