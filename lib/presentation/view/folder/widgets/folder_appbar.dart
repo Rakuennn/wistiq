@@ -7,6 +7,7 @@ import 'package:wistiq_project/presentation/view_model/class_enrollment_vm.dart'
 import 'package:wistiq_project/presentation/view_model/user_vm.dart';
 import 'package:wistiq_project/presentation/view_model/wistiq_class_vm.dart';
 
+
 class FolderAppbar extends ConsumerStatefulWidget
     implements PreferredSizeWidget {
   const FolderAppbar({super.key});
@@ -82,17 +83,22 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
                           ownerId: userAsync.value!.id,
                           visibility: false,
                         );
+
                         debugPrint('Creating class with name: $name');
-                        int newClassKey = await ref
+
+                        int newClassId = await ref
                             .read(wistiqClassVMProvider.notifier)
                             .saveWistiqClass(request);
+
                         ClassEnrollmentModel enrollment = ClassEnrollmentModel(
+                          id: '${userAsync.value!.id}:$newClassId',
                           userId: userAsync.value!.id,
-                          classId: newClassKey,
+                          classId: newClassId,
                           lastReviewedAt: DateTime.now(),
                           isFavorite: false,
                         );
-                        if (newClassKey != -1) {
+                        
+                        if (newClassId != -1) {
                           ref
                               .read(classEnrollmentVMProvider.notifier)
                               .addOrUpdateEnrollment(enrollment);

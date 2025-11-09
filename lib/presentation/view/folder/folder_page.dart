@@ -20,10 +20,7 @@ class _FolderPageState extends ConsumerState<FolderPage> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final u = ref.read(userVMProvider).valueOrNull;
-      if (u != null) {
-        ref.read(classEnrollmentVMProvider.notifier).loadClassEnrollment(u.id);
-      }
+      _refreshData();
     });
   }
 
@@ -50,10 +47,7 @@ class _FolderPageState extends ConsumerState<FolderPage> {
           error: (e, _) => Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('Error: $e'),
-                const SizedBox(height: 8),
-              ],
+              children: [Text('Error: $e'), const SizedBox(height: 8)],
             ),
           ),
           data: (list) {
@@ -89,7 +83,8 @@ class _FolderPageState extends ConsumerState<FolderPage> {
                       Navigator.push(
                         context,
                         MaterialPageRoute<void>(
-                          builder: (_) => WistiqClassPage(wtqClassId: wtqClass.id),
+                          builder: (_) =>
+                              WistiqClassPage(wtqClassId: wtqClass.id),
                         ),
                       );
                     },

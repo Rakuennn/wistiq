@@ -15,7 +15,7 @@ class ClassEnrollmentVM
 
   Future<void> loadClassEnrollment(int userKey) async {
     state = const AsyncLoading<List<ClassEnrollmentModel>>().copyWithPrevious(state);
-    try {
+    try { 
       final classEnrollmentList = await _findClassEnrollmentByUserId(userKey);
       state = AsyncValue.data(classEnrollmentList);
     } catch (e, st) {
@@ -40,11 +40,14 @@ class ClassEnrollmentVM
   }
 }
 
+String _key(ClassEnrollmentModel e) => '${e.userId}:${e.classId}';
+
 List<ClassEnrollmentModel> _upsert(
   List<ClassEnrollmentModel> list,
   ClassEnrollmentModel value,
 ) {
-  final i = list.indexWhere((e) => e.id == value.id);
+  final key = _key(value);
+  final i = list.indexWhere((e) => _key(e) == key);
   if (i == -1) return [...list, value];
   final copy = [...list];
   copy[i] = value;

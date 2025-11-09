@@ -1,4 +1,4 @@
-import 'package:wistiq_project/database/hive_models/_entities.dart';
+import 'package:wistiq_project/database/hive_models/_hive_models.dart';
 import 'package:wistiq_project/database/mapper/tag_mapper.dart';
 import 'package:wistiq_project/domain/models/deck_model.dart';
 
