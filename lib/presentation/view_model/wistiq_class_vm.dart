@@ -8,8 +8,7 @@ class WistiqClassVM extends StateNotifier<AsyncValue<WistiqClassModel>> {
   final FindWtqClassById _findWtqClassById;
   final SaveWtqClass _saveWtqClass;
 
-  WistiqClassVM(this._findWtqClassById, this._saveWtqClass)
-    : super(const AsyncValue.loading());
+  WistiqClassVM(this._findWtqClassById, this._saveWtqClass) : super(const AsyncValue.loading());
 
   WistiqClassModel? loadWistiqClass(int key) {
     final wtsClass = _findWtqClassById(key);
@@ -36,9 +35,8 @@ class WistiqClassVM extends StateNotifier<AsyncValue<WistiqClassModel>> {
   }
 }
 
-final wistiqClassVMProvider =
-    StateNotifierProvider<WistiqClassVM, AsyncValue<WistiqClassModel>>((ref) {
-      final findUsecase = ref.watch(findWtqClassByIdProvider);
-      final saveUsecase = ref.watch(saveWtqClassProvider);
-      return WistiqClassVM(findUsecase, saveUsecase);
-    });
+final wistiqClassVMProvider = StateNotifierProvider<WistiqClassVM, AsyncValue<WistiqClassModel>>((ref) {
+  final findUsecase = ref.watch(findWtqClassByIdProvider);
+  final saveUsecase = ref.watch(saveWtqClassProvider);
+  return WistiqClassVM(findUsecase, saveUsecase);
+});

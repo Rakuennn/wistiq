@@ -3,19 +3,15 @@ import 'package:wistiq_project/domain/models/class_enrollment_model.dart';
 import 'package:wistiq_project/domain/usecase/class_enrollment/find_class_enrollment_by_user_id.dart';
 import 'package:wistiq_project/domain/usecase/class_enrollment/save_class_enrollment.dart';
 
-class ClassEnrollmentVM
-    extends StateNotifier<AsyncValue<List<ClassEnrollmentModel>>> {
+class ClassEnrollmentVM extends StateNotifier<AsyncValue<List<ClassEnrollmentModel>>> {
   final FindClassEnrollmentByUserId _findClassEnrollmentByUserId;
   final SaveClassEnrollment _saveClassEnrollment;
 
-  ClassEnrollmentVM(
-    this._findClassEnrollmentByUserId,
-    this._saveClassEnrollment,
-  ) : super(const AsyncValue.loading());
+  ClassEnrollmentVM(this._findClassEnrollmentByUserId, this._saveClassEnrollment) : super(const AsyncValue.loading());
 
   Future<void> loadClassEnrollment(int userKey) async {
     state = const AsyncLoading<List<ClassEnrollmentModel>>().copyWithPrevious(state);
-    try { 
+    try {
       final classEnrollmentList = await _findClassEnrollmentByUserId(userKey);
       state = AsyncValue.data(classEnrollmentList);
     } catch (e, st) {
@@ -42,10 +38,7 @@ class ClassEnrollmentVM
 
 String _key(ClassEnrollmentModel e) => '${e.userId}:${e.classId}';
 
-List<ClassEnrollmentModel> _upsert(
-  List<ClassEnrollmentModel> list,
-  ClassEnrollmentModel value,
-) {
+List<ClassEnrollmentModel> _upsert(List<ClassEnrollmentModel> list, ClassEnrollmentModel value) {
   final key = _key(value);
   final i = list.indexWhere((e) => _key(e) == key);
   if (i == -1) return [...list, value];
@@ -55,10 +48,7 @@ List<ClassEnrollmentModel> _upsert(
 }
 
 final classEnrollmentVMProvider =
-    StateNotifierProvider.autoDispose<
-      ClassEnrollmentVM,
-      AsyncValue<List<ClassEnrollmentModel>>
-    >((ref) {
+    StateNotifierProvider.autoDispose<ClassEnrollmentVM, AsyncValue<List<ClassEnrollmentModel>>>((ref) {
       final find = ref.read(findClassEnrollmentByUserIdProvider);
       final save = ref.read(saveClassEnrollmentProvider);
       return ClassEnrollmentVM(find, save);
