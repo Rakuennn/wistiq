@@ -12,7 +12,7 @@ class WistiqClassRepository implements IWistiqClassRepository{
   WistiqClassRepository(this._wistiqClassBox);
 
   @override
-  WistiqClassModel? getWistiqClass(int key) {
+  Future<WistiqClassModel?> getWistiqClass(int key) async {
     return _wistiqClassBox.get(key)?.toDomainModel();
   }
 

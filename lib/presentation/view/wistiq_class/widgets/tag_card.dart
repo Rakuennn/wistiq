@@ -1,28 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/presentation/view/wistiq_class/model/wtq_page_state.dart';
 
-class TagCard extends StatelessWidget {
-  TagCard({super.key});
+class TagCard extends ConsumerStatefulWidget {
+  const TagCard(this.wtqPageTag, {super.key});
+  final List<WtqPageTag> wtqPageTag;
 
-  final List<String> tags = ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8", "tag9", "tag10"];
+  @override
+  ConsumerState<TagCard> createState() => _TagCardState();
+}
+
+class _TagCardState extends ConsumerState<TagCard> {
   final TextEditingController _controller = TextEditingController();
 
   @override
+  void dispose() {
+    super.dispose();
+    _controller.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+
     return Padding(
       padding: const EdgeInsets.only(left: 10, right: 10),
       child: Wrap(
         spacing: 4,
         runSpacing: 6,
         children: [
-          ...tags.map(
-            (t) => Container(
+          ...widget.wtqPageTag.map(
+            (wtq) => Container(
               height: 28,
               padding: const EdgeInsets.only(left: 8.0, right: 8.0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
                 border: Border.all(color: Colors.white),
               ),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [Text(t)]),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [Text(wtq.tagName)]),
             ),
           ),
           GestureDetector(
@@ -66,7 +80,7 @@ class TagCard extends StatelessWidget {
                               child: Wrap(
                                 spacing: 12,
                                 runSpacing: 12,
-                                children: tags.map((t) {
+                                children: widget.wtqPageTag.map((t) {
                                   return FilterChip(
                                     label: Text(t),
                                     onSelected: (val) {},

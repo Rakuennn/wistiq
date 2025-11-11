@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/presentation/view_model/tag_card_vm.dart';
-import 'package:wistiq_project/presentation/view_model/wistiq_class_vm.dart';
+import 'package:wistiq_project/presentation/view/wistiq_class/view_model/wtq_page_vm.dart';
 import 'package:wistiq_project/presentation/widgets/dashed_border.dart';
 import 'package:wistiq_project/presentation/view/deck/deck_page.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/class_state.dart';
@@ -20,12 +19,13 @@ class WistiqClassPage extends ConsumerWidget {
   final double buttonFontSize = 18;
   final double tagGap = 4;
 
+  void initState() {
+    
+  }
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final toggleStarIcon = ref.watch(starIconProvider);
-    final wistiqClass = ref.watch(wistiqClassVMProvider.notifier).loadWistiqClass(wtqClassId);
-    final tagCardState = ref.watch(tagCardViewModelProvider);
-    final userState = ref.watch(wistiqClassVMProvider.notifier);
+    final wtqPageViewModel = ref.watch(wtqPageViewModelProvider(wtqClassId));
 
     return Scaffold(
       appBar: AppBar(
@@ -56,7 +56,10 @@ class WistiqClassPage extends ConsumerWidget {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 16, right: 16),
-          child: ListView(
+          child:wtqPageViewModel.when(
+            error:(e, s) => Scaffold(body: Center(child: Text('fail to fetch Wistiq Class: $e'))),
+            loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
+            data: (data)=> ListView(
             children: [
               Row(
                 children: [
@@ -68,21 +71,22 @@ class WistiqClassPage extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(wistiqClass?.className ?? 'error', style: TextStyle(fontSize: classNameSize)),
+                        Text(data.className, style: TextStyle(fontSize: classNameSize)),
                         Text(
-                          "Author Name", //TODO: load actual author name
+                          data.authorName,
                           style: TextStyle(fontSize: authorNameSize),
                         ),
                       ],
                     ),
                   ),
                   IconButton(
+                    //TODO : load actual star
                     onPressed: () => ref.read(starIconProvider.notifier).state = !toggleStarIcon,
                     icon: Icon(toggleStarIcon ? Icons.star : Icons.star_border),
                   ),
                 ],
               ),
-              TagCard(), //TODO: load actual tags
+              TagCard(data.tags), //TODO: load actual tags
               SizedBox(height: sizeBoxHeight),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -114,7 +118,7 @@ class WistiqClassPage extends ConsumerWidget {
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [Text("All (12) "), Text("Favorite (1)")],
+                  children: [Text("All (12) "), Text("Favorite (1)")], //TODO load actual data
                 ),
               ),
               SizedBox(
@@ -122,7 +126,7 @@ class WistiqClassPage extends ConsumerWidget {
                 height: 37,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
-                  children: [IconButton(icon: Icon(Icons.sort), onPressed: () {})],
+                  children: [IconButton(icon: Icon(Icons.sort), onPressed: () {})], //TODO load actual sort
                 ),
               ),
               Padding(
@@ -137,6 +141,8 @@ class WistiqClassPage extends ConsumerWidget {
                   ),
                 ),
               ),
+
+               //TODO load actual WistiqCard
               WistiqCard(
                 title: "title",
                 onTap: () {
@@ -149,6 +155,7 @@ class WistiqClassPage extends ConsumerWidget {
               SizedBox(height: 100),
             ],
           ),
+          ) 
         ),
       ),
     );

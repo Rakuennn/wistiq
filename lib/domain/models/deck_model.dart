@@ -1,9 +1,7 @@
-import 'package:wistiq_project/domain/models/tag_model.dart';
-
 class DeckModel{
   final int id;
   final int ownerId;
-  final List<TagModel> tags;
+  final List<int> tags;
   final String deckName;
   final bool visibility;
   

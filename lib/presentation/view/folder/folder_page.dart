@@ -27,9 +27,7 @@ class _FolderPageState extends ConsumerState<FolderPage> {
   Future<void> _refreshData() {
     final u = ref.read(userVMProvider).valueOrNull;
     if (u != null) {
-      return ref
-          .read(classEnrollmentVMProvider.notifier)
-          .loadClassEnrollment(u.id);
+      return ref.read(classEnrollmentVMProvider.notifier).loadClassEnrollment(u.id);
     }
     return Future.value();
   }
@@ -46,16 +44,16 @@ class _FolderPageState extends ConsumerState<FolderPage> {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Center(
             child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [Text('Error: $e'), const SizedBox(height: 8)],
+              mainAxisSize: MainAxisSize.min, 
+              children: [Text('Error: $e'), const SizedBox(height: 8)]
             ),
           ),
           data: (list) {
             if (list.isEmpty) {
               return Center(
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [const Text('ยังไม่มีการลงทะเบียน')],
+                  mainAxisSize: MainAxisSize.min, 
+                  children: [const Text('ยังไม่มีการลงทะเบียน')]
                 ),
               );
             }
@@ -67,14 +65,10 @@ class _FolderPageState extends ConsumerState<FolderPage> {
                 itemCount: list.length,
                 itemBuilder: (_, i) {
                   final classEnrollment = list[i];
-                  final wtqClass = wistiqClassVM.loadWistiqClass(
-                    classEnrollment.classId,
-                  );
-                  if (wtqClass == null) {
-                    return ListTile(
-                      title: Text('ไม่พบคลาส (ID: ${classEnrollment.classId})'),
-                    );
-                  }
+                  wistiqClassVM.loadWistiqClass(classEnrollment.classId);
+                  // if (wtqClass == null) {
+                  //   return ListTile(title: Text('ไม่พบคลาส (ID: ${classEnrollment.classId})'));
+                  // }
                   return WistiqClassCard(
                     className: wtqClass.className,
                     cardCount: 20, //TODO: load actual card count
@@ -82,10 +76,7 @@ class _FolderPageState extends ConsumerState<FolderPage> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute<void>(
-                          builder: (_) =>
-                              WistiqClassPage(wtqClassId: wtqClass.id),
-                        ),
+                        MaterialPageRoute<void>(builder: (_) => WistiqClassPage(wtqClassId: wtqClass.id)),
                       );
                     },
                   );

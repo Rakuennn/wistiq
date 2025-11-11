@@ -13,7 +13,7 @@ class FindWtqClassById {
 
   FindWtqClassById(this._wistiqClassRepository);
 
-  WistiqClassModel? call(int key) {
-    return _wistiqClassRepository.getWistiqClass(key);
+  Future<WistiqClassModel?> call(int key) async {
+    return await _wistiqClassRepository.getWistiqClass(key);
   }
 }

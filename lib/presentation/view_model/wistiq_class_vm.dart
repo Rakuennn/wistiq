@@ -10,22 +10,27 @@ class WistiqClassVM extends StateNotifier<AsyncValue<WistiqClassModel>> {
 
   WistiqClassVM(this._findWtqClassById, this._saveWtqClass) : super(const AsyncValue.loading());
 
-  WistiqClassModel? loadWistiqClass(int key) {
-    final wtsClass = _findWtqClassById(key);
-    if (wtsClass == null) {
-      return null;
+  Future<void> loadWistiqClass(int id) async {
+    state = const AsyncValue.loading();
+    
+    try {
+      final wistiqClass = await _findWtqClassById(id);
+      state = AsyncValue.data(wistiqClass!);
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+      return;
     }
-    return wtsClass;
   }
 
   Future<int> saveWistiqClass(CreateWtqClassRequest request) async {
     final previous = state;
     state = const AsyncValue.loading();
 
+    //Todo: handle error case
     try {
       final int newClassId = await _saveWtqClass(request);
-      final newClass = loadWistiqClass(newClassId)!;
-      state = AsyncValue.data(newClass);
+       final wistiqClass = await _findWtqClassById(newClassId);
+      state = AsyncValue.data(wistiqClass!);
       return newClassId;
     } catch (e, st) {
       state = previous;

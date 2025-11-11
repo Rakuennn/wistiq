@@ -82,6 +82,7 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
                           className: name,
                           ownerId: userAsync.value!.id,
                           visibility: false,
+                          tags: List.empty()
                         );
 
                         debugPrint('Creating class with name: $name');
