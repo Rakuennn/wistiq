@@ -19,9 +19,6 @@ class WistiqClassPage extends ConsumerWidget {
   final double buttonFontSize = 18;
   final double tagGap = 4;
 
-  void initState() {
-    
-  }
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final toggleStarIcon = ref.watch(starIconProvider);

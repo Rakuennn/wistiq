@@ -9,11 +9,14 @@ class FetchTagsByIds {
   FetchTagsByIds(this.tagRepository);
 
   Future<List<TagModel>> call(List<int> ids) async {
-    return await tagRepository.fetchTagsByIds(ids);
+    if (ids.isEmpty) return [];
+    final idsSet = ids.toSet();
+    final tags = await tagRepository.fetchTags();
+    return tags.where((t) => !idsSet.contains(t.id)).toList();
   }
 }
 
 final fetchTagsByIdsUseCaseProvider = Provider<FetchTagsByIds>((ref) {
-  final tagRepository = ref.watch(tagRepositoryProvider);
+  final tagRepository = ref.read(tagRepositoryProvider);
   return FetchTagsByIds(tagRepository);
 });
