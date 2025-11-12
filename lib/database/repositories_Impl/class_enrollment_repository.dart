@@ -42,6 +42,12 @@ class ClassEnrollmentRepository implements IClassEnrollmentRepository {
     await _classEnrollmentBox.delete(id);
   }
   
+  @override
+  Future<void> updateClassEnrollment(ClassEnrollmentModel enrollment) {
+    final id = _compositeId(enrollment.userId, enrollment.classId);
+    return _classEnrollmentBox.put(id, enrollment.toHiveModel());
+  }
+  
 }
 
 // Riverpod Dependency Injection

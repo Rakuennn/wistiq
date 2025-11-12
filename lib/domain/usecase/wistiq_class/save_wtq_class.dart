@@ -5,7 +5,7 @@ import 'package:wistiq_project/domain/models/wistiq_class_model.dart';
 import 'package:wistiq_project/domain/repositories/wistiq_class_repository.dart';
 
 final saveWtqClassProvider = Provider<SaveWtqClass>((ref) {
-  final repo = ref.read(wistiqClassProvider);
+  final repo = ref.read(wistiqClassRepositoryProvider);
   return SaveWtqClass(repo);
 });
 

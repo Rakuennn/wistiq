@@ -4,7 +4,7 @@ import 'package:wistiq_project/domain/models/wistiq_class_model.dart';
 import 'package:wistiq_project/domain/repositories/wistiq_class_repository.dart';
 
 final findWtqClassByIdProvider = Provider<FindWtqClassById>((ref) {
-  final wistiqClassRepository = ref.watch(wistiqClassProvider);
+  final wistiqClassRepository = ref.watch(wistiqClassRepositoryProvider);
   return FindWtqClassById(wistiqClassRepository);
 });
 

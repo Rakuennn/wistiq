@@ -20,6 +20,7 @@ class WtqPageViewModel extends AutoDisposeFamilyAsyncNotifier<WtqPageState, int>
     final authorName = user.name;
 
     final wtqEnroll = await findEnrollById(userId, wtaClassId);
+    
     if (wtqEnroll == null) {
       throw Exception('Enrollment record not found for user $userId and class ID $wtaClassId.'); //TODO Make Global Exception
     }

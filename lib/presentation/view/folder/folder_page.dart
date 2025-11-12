@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/presentation/view/folder/view_model/folder_page_vm.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/wistiq_class_page.dart';
-import 'package:wistiq_project/presentation/view_model/class_enrollment_vm.dart';
-import 'package:wistiq_project/presentation/view_model/user_vm.dart';
-import 'package:wistiq_project/presentation/view_model/wistiq_class_vm.dart';
 import 'package:wistiq_project/presentation/view/folder/widgets/wistiq_class_card.dart';
 import 'package:wistiq_project/presentation/view/folder/widgets/folder_appbar.dart';
 
@@ -25,36 +23,40 @@ class _FolderPageState extends ConsumerState<FolderPage> {
   }
 
   Future<void> _refreshData() {
-    final u = ref.read(userVMProvider).valueOrNull;
-    if (u != null) {
-      return ref.read(classEnrollmentVMProvider.notifier).loadClassEnrollment(u.id);
-    }
-    return Future.value();
+    return ref.refresh(folderPageViewModelProvider.future);
   }
 
   @override
   Widget build(BuildContext context) {
-    final enrollState = ref.watch(classEnrollmentVMProvider);
-    final wistiqClassVM = ref.read(wistiqClassVMProvider.notifier);
+    final folderState = ref.watch(folderPageViewModelProvider);
 
     return Scaffold(
       appBar: const FolderAppbar(),
       body: SafeArea(
-        child: enrollState.when(
+        child: folderState.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min, 
-              children: [Text('Error: $e'), const SizedBox(height: 8)]
+
+          error: (e, st) => Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Error occur when fetch data:', style: TextStyle(color: Colors.red)),
+                  const SizedBox(height: 8),
+                  Text(e.toString()),
+                  const SizedBox(height: 16),
+                  ElevatedButton(onPressed: _refreshData, child: const Text('Try again')),
+                ],
+              ),
             ),
           ),
+
           data: (list) {
+            
             if (list.isEmpty) {
               return Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min, 
-                  children: [const Text('ยังไม่มีการลงทะเบียน')]
-                ),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [const Text('ยังไม่มีการลงทะเบียน')]),
               );
             }
 
@@ -64,19 +66,15 @@ class _FolderPageState extends ConsumerState<FolderPage> {
                 padding: EdgeInsets.all(10),
                 itemCount: list.length,
                 itemBuilder: (_, i) {
-                  final classEnrollment = list[i];
-                  wistiqClassVM.loadWistiqClass(classEnrollment.classId);
-                  // if (wtqClass == null) {
-                  //   return ListTile(title: Text('ไม่พบคลาส (ID: ${classEnrollment.classId})'));
-                  // }
+                  final folderItem = list[i];
                   return WistiqClassCard(
-                    className: wtqClass.className,
-                    cardCount: 20, //TODO: load actual card count
-                    isFavorite: false, //TODO: load actual favorite status
+                    className: folderItem.wtqClassName,
+                    cardCount: folderItem.cardCount,
+                    isFavorite: folderItem.isFavorite,
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute<void>(builder: (_) => WistiqClassPage(wtqClassId: wtqClass.id)),
+                        MaterialPageRoute<void>(builder: (_) => WistiqClassPage(wtqClassId: folderItem.wtqClassId)),
                       );
                     },
                   );

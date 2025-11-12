@@ -20,10 +20,15 @@ class WistiqClassRepository implements IWistiqClassRepository{
   Future<int> saveWistiqClass(WistiqClassModel wistiqClass) async {
     return await _wistiqClassBox.add(wistiqClass.toHiveModel());
   }
+  
+  @override
+  Future<void> updateWistiqClass(WistiqClassModel wistiqClass) {
+    return _wistiqClassBox.put(wistiqClass.id, wistiqClass.toHiveModel());
+  }
 }
 
 // Riverpod Dependency Injection
-final wistiqClassProvider = Provider<IWistiqClassRepository>((ref) {
+final wistiqClassRepositoryProvider = Provider<IWistiqClassRepository>((ref) {
   final box = Hive.box<WistiqClassHiveModel>(HiveBox.wistiqClass);
   return WistiqClassRepository(box);
 });

@@ -12,4 +12,5 @@ class WistiqClassModel {
     required this.className,
     required this.visibility,
   });
+  
 }

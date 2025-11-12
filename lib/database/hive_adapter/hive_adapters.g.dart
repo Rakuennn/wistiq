@@ -102,7 +102,7 @@ class WistiqClassHiveModelAdapter extends TypeAdapter<WistiqClassHiveModel> {
     };
     return WistiqClassHiveModel(
       ownerId: (fields[0] as num).toInt(),
-      tags: (fields[1] as List?)?.cast<TagHiveModel>(),
+      tags: (fields[1] as List).cast<int>(),
       className: fields[2] as String,
       visibility: fields[3] as bool,
     );
@@ -195,7 +195,7 @@ class DeckHiveModelAdapter extends TypeAdapter<DeckHiveModel> {
     };
     return DeckHiveModel(
       ownerId: (fields[0] as num).toInt(),
-      tags: (fields[1] as List).cast<TagHiveModel>(),
+      tags: (fields[1] as List).cast<int>(),
       deckName: fields[2] as String,
       visibility: fields[3] as bool,
     );
