@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/presentation/view/wistiq_class/view_model/wtq_page_vm.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/model/wtq_page_state.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/view_model/wtq_class_tag_vm.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/view_model/wtq_class_write.dart';
 
 class TagCard extends ConsumerStatefulWidget {
-  const TagCard(this.wtqPageTagSelected, {super.key});
+  const TagCard(this.wtqPageTagSelected, this.wtqClassId, {super.key});
   final List<WtqPageTag> wtqPageTagSelected;
+  final int wtqClassId;
 
   @override
   ConsumerState<TagCard> createState() => _TagCardState();
@@ -37,7 +39,12 @@ class _TagCardState extends ConsumerState<TagCard> {
                 borderRadius: BorderRadius.all(Radius.circular(8)),
                 border: Border.all(color: Colors.white),
               ),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [Text(wtq.tagName)]),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(child: Text(wtq.tagName, maxLines: 1, overflow: TextOverflow.fade, softWrap: false)),
+                ],
+              ),
             ),
           ),
 
@@ -46,7 +53,14 @@ class _TagCardState extends ConsumerState<TagCard> {
               showModalBottomSheet(
                 context: context,
                 isScrollControlled: true,
-                builder: (context) => _buildBottomSheet(context),
+                builder: (context) {
+                  final pageStateAsync = ref.watch(wtqPageViewModelProvider(widget.wtqClassId));
+                  return pageStateAsync.when(
+                    data: (pageState) => _buildBottomSheet(context, pageState),
+                    error: (e, s) => const Center(child: Text("Error loading tags")),
+                    loading: () => const Center(child: CircularProgressIndicator()),
+                  );
+                },
               );
             },
             child: Container(
@@ -67,8 +81,13 @@ class _TagCardState extends ConsumerState<TagCard> {
   Widget _buildTagChip(WtqPageTag tag, bool isSelected) {
     return FilterChip(
       label: Text(tag.tagName),
-      // TODO: Implement logic to select/deselect the tag
-      onSelected: (val) {},
+      onSelected: (val) {
+        if (val) {
+          ref.read(wtqClassWriteProvider.notifier).addTag(widget.wtqClassId, tag.tagId);
+        } else {
+          ref.read(wtqClassWriteProvider.notifier).removeTag(widget.wtqClassId, tag.tagId);
+        }
+      },
       selected: isSelected,
       shape: const StadiumBorder(),
       backgroundColor: isSelected
@@ -79,13 +98,13 @@ class _TagCardState extends ConsumerState<TagCard> {
     );
   }
 
-  Widget _buildBottomSheet(BuildContext context) {
+  Widget _buildBottomSheet(BuildContext context, WtqPageState pageState) {
     return Consumer(
       builder: (context, ref, child) {
         final allTagsAsyncValue = ref.watch(wistiqClassTagsProvider);
         final wtqClassWriteNotifier = ref.read(wtqClassWriteProvider.notifier);
 
-        final selectedTagIds = widget.wtqPageTagSelected.map((e) => e.tagId).toSet();
+        final selectedTagIds = pageState.tags.map((e) => e.tagId).toSet();
 
         return FractionallySizedBox(
           heightFactor: 0.9,
@@ -136,7 +155,7 @@ class _TagCardState extends ConsumerState<TagCard> {
                 Wrap(
                   spacing: 12,
                   runSpacing: 12,
-                  children: widget.wtqPageTagSelected.map((tag) {
+                  children: pageState.tags.map((tag) {
                     return _buildTagChip(tag, true);
                   }).toList(),
                 ),
@@ -171,120 +190,4 @@ class _TagCardState extends ConsumerState<TagCard> {
       },
     );
   }
-
-  // @override
-  // Widget build(BuildContext context) {
-  //   final tags = ref.watch(wistiqClassTagsProvider(widget.wtqPageTagSelected.map((e) => e.tagId).toList()).notifier);
-
-  //   return Padding(
-  //     padding: const EdgeInsets.only(left: 10, right: 10),
-  //     child: Wrap(
-  //       spacing: 4,
-  //       runSpacing: 6,
-  //       children: [
-  //         ...widget.wtqPageTag.map(
-  //           (wtq) => Container(
-  //             height: 28,
-  //             padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-  //             decoration: BoxDecoration(
-  //               borderRadius: BorderRadius.all(Radius.circular(8)),
-  //               border: Border.all(color: Colors.white),
-  //             ),
-  //             child: Row(mainAxisSize: MainAxisSize.min, children: [Text(wtq.tagName)]),
-  //           ),
-  //         ),
-  //         GestureDetector(
-  //           onTap: () {
-  //             showModalBottomSheet(
-  //               context: context,
-  //               isScrollControlled: true,
-  //               builder: (BuildContext context) {
-  //                 return FractionallySizedBox(
-  //                   heightFactor: 0.9,
-  //                   child: Padding(
-  //                     padding: const EdgeInsets.only(left: 32, right: 32, top: 16),
-  //                     child: Column(
-  //                       crossAxisAlignment: CrossAxisAlignment.start,
-  //                       spacing: 12,
-  //                       children: [
-  //                         Center(
-  //                           child: Container(
-  //                             decoration: BoxDecoration(
-  //                               color: const Color.fromARGB(134, 158, 158, 158),
-  //                               borderRadius: BorderRadius.all(Radius.circular(6)),
-  //                             ),
-  //                             height: 4,
-  //                             width: 60,
-  //                           ),
-  //                         ),
-  //                         Center(child: Text("New Tag")),
-  //                         TextField(
-  //                           controller: _controller,
-  //                           decoration: InputDecoration(
-  //                             filled: true,
-  //                             fillColor: const Color.fromARGB(144, 66, 66, 66),
-  //                             suffixIcon: IconButton(icon: Icon(Icons.add), onPressed: () {}),
-  //                             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-  //                             hintText: 'Enter tag name',
-  //                           ),
-  //                         ),
-  //                         Text("Selected Tags"),
-  //                         Flexible(
-  //                           child: SingleChildScrollView(
-  //                             child: Wrap(
-  //                               spacing: 12,
-  //                               runSpacing: 12,
-  //                               children: widget.wtqPageTag.map((tag) {
-  //                                 return FilterChip(
-  //                                   label: Text(tag.tagName),
-  //                                   onSelected: (val) {},
-  //                                   shape: const StadiumBorder(),
-  //                                   backgroundColor: const Color.fromARGB(144, 66, 66, 66),
-  //                                   labelStyle: const TextStyle(fontSize: 16),
-  //                                   avatar: Icon(Icons.check, size: 20),
-  //                                 );
-  //                               }).toList(),
-  //                             ),
-  //                           ),
-  //                         ),
-  //                         Text("All Tags"),
-  //                         Expanded(
-  //                           child: SingleChildScrollView(
-  //                             child: Wrap(
-  //                               spacing: 12,
-  //                               runSpacing: 12,
-  //                               children: tags.map((t) {
-  //                                 return FilterChip(
-  //                                   label: Text(t),
-  //                                   onSelected: (val) {},
-  //                                   shape: const StadiumBorder(),
-  //                                   backgroundColor: const Color.fromARGB(144, 66, 66, 66),
-  //                                   labelStyle: const TextStyle(fontSize: 16),
-  //                                   avatar: Icon(Icons.add, size: 20),
-  //                                 );
-  //                               }).toList(),
-  //                             ),
-  //                           ),
-  //                         ),
-  //                       ],
-  //                     ),
-  //                   ),
-  //                 );
-  //               },
-  //             );
-  //           },
-  //           child: Container(
-  //             height: 28,
-  //             width: 48,
-  //             decoration: BoxDecoration(
-  //               borderRadius: BorderRadius.all(Radius.circular(8)),
-  //               border: Border.all(color: Colors.white),
-  //             ),
-  //             child: Center(child: Icon(Icons.add)),
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
 }

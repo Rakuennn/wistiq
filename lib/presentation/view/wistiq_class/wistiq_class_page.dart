@@ -83,7 +83,7 @@ class WistiqClassPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              TagCard(data.tags), //TODO: load actual tags
+              TagCard(data.tags,data.wtqClassId),
               SizedBox(height: sizeBoxHeight),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,

@@ -10,9 +10,7 @@ class FetchTagsByIds {
 
   Future<List<TagModel>> call(List<int> ids) async {
     if (ids.isEmpty) return [];
-    final idsSet = ids.toSet();
-    final tags = await tagRepository.fetchTags();
-    return tags.where((t) => !idsSet.contains(t.id)).toList();
+    return await tagRepository.fetchTagsByIds(ids);
   }
 }
 
