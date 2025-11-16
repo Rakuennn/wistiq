@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/presentation/view/navbar/nav_shell.dart';
-import 'package:wistiq_project/database/hive/hive_service.dart';
-import 'package:wistiq_project/presentation/view_model/user_vm.dart';
+import 'package:wistiq_project/presentation/bottom_navigator/nav_shell.dart';
+import 'package:wistiq_project/data/hive/hive_service.dart';
+import 'package:wistiq_project/core/view_models/user_vm.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,7 +18,7 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final userAsync = ref.watch(userVMProvider);
+    final userAsync = ref.watch(userProvider);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(

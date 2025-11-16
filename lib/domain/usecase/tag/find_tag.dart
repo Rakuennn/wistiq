@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/database/repositories_Impl/tag_repository.dart';
-import 'package:wistiq_project/domain/models/tag_model.dart';
+import 'package:wistiq_project/data/repositories_Impl/tag_repository.dart';
+import 'package:wistiq_project/domain/entities/tag_entity.dart';
 import 'package:wistiq_project/domain/repositories/tag_repository.dart';
 
 class FindTag {
@@ -8,7 +8,7 @@ class FindTag {
 
   FindTag({required this.tagRepository});
 
-  Future<TagModel> call(int id) async {
+  Future<TagEntity> call(int id) async {
     return await tagRepository.findTag(id);
   }
 }

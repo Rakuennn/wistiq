@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+import 'package:wistiq_project/core/models/class_enrollment_model.dart';
+
+@immutable
+class UserEntity {
+  final int id;
+  final String name;
+  final String? lastName;
+  final int streak;
+  final List<EnrolledClassesModel> enrolledClasses;
+
+  const UserEntity({
+    required this.id,
+    required this.name,
+    required this.lastName,
+    required this.streak,
+    required this.enrolledClasses,
+  });
+
+    UserEntity copyWith({
+    String? name,
+    String? lastName,
+    int? streak,
+    List<EnrolledClassesModel>? enrolledClasses,
+  }) {
+    return UserEntity(
+      id: id,
+      name: name ?? this.name,
+      lastName: lastName ?? this.lastName,
+      streak: streak ?? this.streak,
+      enrolledClasses: enrolledClasses ?? this.enrolledClasses,
+    );
+  }
+}

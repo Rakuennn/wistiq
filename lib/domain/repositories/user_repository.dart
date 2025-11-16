@@ -1,9 +1,7 @@
-import 'package:wistiq_project/domain/models/user_model.dart';
+import 'package:wistiq_project/domain/entities/user_entity.dart';
 
 abstract class IUserRepository {
-  Future<int> saveUser(UserModel user);
-
-  UserModel? getFirstUser();
-
-  Future<void> updateUser(int id, UserModel user);
+  Future<int> createUser(UserEntity user);
+  UserEntity? fetchFirstUser();
+  Future<void> updateUser(int id, UserEntity user);
 }

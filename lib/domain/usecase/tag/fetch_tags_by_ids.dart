@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/database/repositories_Impl/tag_repository.dart';
-import 'package:wistiq_project/domain/models/tag_model.dart';
+import 'package:wistiq_project/data/repositories_Impl/tag_repository.dart';
+import 'package:wistiq_project/domain/entities/tag_entity.dart';
 import 'package:wistiq_project/domain/repositories/tag_repository.dart';
 
 class FetchTagsByIds {
@@ -8,7 +8,7 @@ class FetchTagsByIds {
 
   FetchTagsByIds(this.tagRepository);
 
-  Future<List<TagModel>> call(List<int> ids) async {
+  Future<List<TagEntity>> call(List<int> ids) async {
     if (ids.isEmpty) return [];
     return await tagRepository.fetchTagsByIds(ids);
   }
