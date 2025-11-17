@@ -17,14 +17,19 @@ class UserRepository implements IUserRepository {
   }
 
   @override
-  UserEntity? fetchFirstUser() {
+  Future<UserEntity?> fetchFirstUser() async {
     if (_userBox.isEmpty) return null;
     return _userBox.getAt(0)?.toDomainModel();
   }
 
   @override
-  Future<void> updateUser(int id, UserEntity user) async {
-    await _userBox.put(id, user.toHiveModel());
+  Future<UserEntity?> fetchUserById(int id) async {
+    return _userBox.get(id)?.toDomainModel();
+  }
+
+  @override
+  Future<void> updateUser(UserEntity user) async {
+    await _userBox.put(user.id, user.toHiveModel());
   }
 }
 

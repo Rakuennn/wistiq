@@ -17,14 +17,15 @@ class UserEntity {
     required this.enrolledClasses,
   });
 
-    UserEntity copyWith({
+  UserEntity copyWith({
+    int? id,
     String? name,
     String? lastName,
     int? streak,
     List<EnrolledClassesModel>? enrolledClasses,
   }) {
     return UserEntity(
-      id: id,
+      id: id ?? this.id,
       name: name ?? this.name,
       lastName: lastName ?? this.lastName,
       streak: streak ?? this.streak,

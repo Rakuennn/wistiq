@@ -14,7 +14,7 @@ class FindFirstUser {
   FindFirstUser(this._userRepository);
 
   Future<UserEntity> call() async {
-    UserEntity? user = _userRepository.fetchFirstUser();
+    UserEntity? user = await _userRepository.fetchFirstUser();
     if (user == null) {
       final UserEntity temp = UserEntity(
         id: -1,
@@ -26,8 +26,8 @@ class FindFirstUser {
 
       final int id = await _userRepository.createUser(temp);
 
-      user = temp.copyWith(name: 'Guest#$id');
-      await _userRepository.updateUser(id, user);
+      user = temp.copyWith(id: id, name: 'Guest#$id');
+      await _userRepository.updateUser(user);
     }
 
     return Future.value(user);

@@ -6,6 +6,11 @@ import 'package:wistiq_project/data/mapper/wistiq_class_mapper.dart';
 import 'package:wistiq_project/domain/entities/wistiq_class_entity.dart';
 import 'package:wistiq_project/domain/repositories/wistiq_class_repository.dart';
 
+final wistiqClassRepositoryProvider = Provider<IWistiqClassRepository>((ref) {
+  final box = Hive.box<WistiqClassHiveBox>(HiveBox.wistiqClass);
+  return WistiqClassRepository(box);
+});
+
 class WistiqClassRepository implements IWistiqClassRepository{
   final Box<WistiqClassHiveBox> _wistiqClassBox;
 
@@ -27,8 +32,4 @@ class WistiqClassRepository implements IWistiqClassRepository{
   }
 }
 
-// Riverpod Dependency Injection
-final wistiqClassRepositoryProvider = Provider<IWistiqClassRepository>((ref) {
-  final box = Hive.box<WistiqClassHiveBox>(HiveBox.wistiqClass);
-  return WistiqClassRepository(box);
-});
+

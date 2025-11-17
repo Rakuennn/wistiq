@@ -9,7 +9,7 @@ class FindTag {
   FindTag({required this.tagRepository});
 
   Future<TagEntity> call(int id) async {
-    return await tagRepository.findTag(id);
+    return await tagRepository.fetchTagById(id);
   }
 }
 

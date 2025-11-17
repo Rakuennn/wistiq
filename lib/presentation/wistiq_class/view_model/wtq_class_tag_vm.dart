@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/domain/usecase/tag/fetch_tags.dart';
-import 'package:wistiq_project/domain/usecase/tag/add_tag.dart';
+import 'package:wistiq_project/domain/usecase/tag/create_tag.dart';
 import 'package:wistiq_project/presentation/wistiq_class/model/wtq_tag_state.dart';
 import 'package:wistiq_project/presentation/wistiq_class/view_model/wtq_page_vm.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/_wistiq_clss.dart';

@@ -1,27 +1,30 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/core/constants/Enum/visibility_level.dart';
+import 'package:wistiq_project/core/providers/user_provider.dart';
+import 'package:wistiq_project/domain/usecase/user/update_user_enrolled_class.dart';
+import 'package:wistiq_project/domain/usecase/wistiq_class/create_wtq_class.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/dto/create_wtq_class_request.dart';
-import 'package:wistiq_project/domain/usecase/user/find_first_user.dart';
-import 'package:wistiq_project/domain/usecase/wistiq_class/_wistiq_clss.dart';
+import 'package:wistiq_project/domain/usecase/wistiq_class/find_wtq_class_by_id.dart';
 import 'package:wistiq_project/presentation/folder/model/folder_page_sm.dart';
 
-final folderPageViewModelProvider = AsyncNotifierProvider.autoDispose<FolderPageViewModel, List<FolderPageStateModel>>(
-  FolderPageViewModel.new,
-);
+final folderPageViewModelProvider =
+    AsyncNotifierProvider.autoDispose<FolderPageViewModel, List<FolderPageStateModel>>(
+      FolderPageViewModel.new,
+    );
 
 class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
   @override
   FutureOr<List<FolderPageStateModel>> build() async {
-    final findFirstUser = ref.read(findUserProvider);
-    final findClassEnrollByUserId = ref.read(findClassEnrollmentByUserIdProvider);
+    final user = ref.read(userProvider).value;
     final findWtqClassById = ref.read(findWtqClassByIdProvider);
 
-    final user = await findFirstUser();
-    final userId = user.id;
-    final classEnrollList = await findClassEnrollByUserId(userId);
+    if (user == null) {
+      return [];
+    }
 
-    final futures = classEnrollList.map((classEnroll) async {
+    final futures = user.enrolledClasses.map((classEnroll) async {
       final wtqClass = await findWtqClassById(classEnroll.classId);
 
       if (wtqClass == null) {
@@ -42,30 +45,24 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
   }
 
   Future<void> createNewWTQClass(String className) async {
-    final saveWtqClass = ref.read(saveWtqClassProvider);
-    final saveClassEnroll = ref.read(saveClassEnrollmentProvider);
-    final findUser = ref.read(findUserProvider);
-    final user = await findUser();
+    final createWtqClass = ref.read(createWtqClassProvider);
+    final user = ref.read(userProvider).value;
+    final updateUserEnrolledClass = ref.read(updateUserEnrolledClassProvider);
 
-    try {
-      int newWTQClassId = await saveWtqClass(
-        CreateWtqClassRequest(className: className, tags: List.empty(), ownerId: user.id),
-      );
+    if (user == null) return Future.value();
 
-      await saveClassEnroll(
-        CreateWtqEnrollRequest(
-          userId: user.id,
-          classId: newWTQClassId,
-          lastReviewedAt: DateTime.now(), //TODO load actual data
-          isFavorite: false,
-        ),
-      );
-      ref.invalidate(folderPageViewModelProvider);
-    } catch (e) {
-      print('Error updating favorite status: $e');
-      rethrow;
-    }
+    int classId = await createWtqClass(
+      CreateWtqClassRequest(
+        className: className,
+        tags: [],
+        visibility: VisibilityLevel.PRIVATE,
+        ownerId: user.id,
+        enrolledDecks: [],
+      ),
+    );
+
+    await updateUserEnrolledClass(userId: user.id, enrolledClasses: [classId]);
+
+    ref.invalidate(folderPageViewModelProvider);
   }
 }
-
-
