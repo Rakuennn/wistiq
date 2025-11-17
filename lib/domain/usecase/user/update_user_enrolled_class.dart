@@ -13,9 +13,9 @@ class UpdateUserEnrolledClass {
     final user = await _userRepository.fetchUserById(userId);
     if (user == null) return Future.value();
 
-    List<EnrolledClassesModel> newEnrolledClasses = enrolledClasses
+    List<ClassEnrollmentModel> newEnrolledClasses = enrolledClasses
         .map(
-          (classId) => EnrolledClassesModel(
+          (classId) => ClassEnrollmentModel(
             classId: classId,
             lastReviewedAt: DateTime.now(),
             isFavorite: false,

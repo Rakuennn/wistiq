@@ -30,7 +30,7 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
 
   @override
   Widget build(BuildContext context) {
-    final folderWrite = ref.watch(folderPageViewModelProvider.notifier);
+    final folderWrite = ref.read(folderPageViewModelProvider.notifier);
 
     return AppBar(
       backgroundColor: Colors.transparent,

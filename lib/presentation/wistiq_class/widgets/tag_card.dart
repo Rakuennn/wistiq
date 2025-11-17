@@ -83,7 +83,7 @@ class _TagCardState extends ConsumerState<TagCard> {
       label: Text(tag.tagName),
       onSelected: (val) {
         if (val) {
-          ref.read(wistiqClassTagsProvider.notifier).createTag(widget.wtqClassId, tag.tagId);
+          ref.read(wistiqClassTagsProvider.notifier).addTagToWtqClass(widget.wtqClassId, tag.tagId);
         } else {
           ref.read(wistiqClassTagsProvider.notifier).removeTag(widget.wtqClassId, tag.tagId);
         }

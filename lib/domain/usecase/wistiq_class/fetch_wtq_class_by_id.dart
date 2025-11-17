@@ -3,17 +3,17 @@ import 'package:wistiq_project/data/repositories_Impl/wistiq_class_repository.da
 import 'package:wistiq_project/domain/entities/wistiq_class_entity.dart';
 import 'package:wistiq_project/domain/repositories/wistiq_class_repository.dart';
 
-final findWtqClassByIdProvider = Provider<FindWtqClassById>((ref) {
+final fetchWtqClassByIdProvider = Provider<FetchWtqClassById>((ref) {
   final wistiqClassRepository = ref.watch(wistiqClassRepositoryProvider);
-  return FindWtqClassById(wistiqClassRepository);
+  return FetchWtqClassById(wistiqClassRepository);
 });
 
-class FindWtqClassById {
+class FetchWtqClassById {
   final IWistiqClassRepository _wistiqClassRepository;
 
-  FindWtqClassById(this._wistiqClassRepository);
+  FetchWtqClassById(this._wistiqClassRepository);
 
-  Future<WistiqClassEntity?> call(int key) async {
-    return await _wistiqClassRepository.fetchWistiqClass(key);
+  Future<WistiqClassEntity?> call(int id) async {
+    return await _wistiqClassRepository.fetchWistiqClassById(id);
   }
 }

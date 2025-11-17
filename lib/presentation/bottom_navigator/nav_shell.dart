@@ -10,7 +10,7 @@ class NavShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final index = 2;
+    final index = 1;
     return Scaffold(
       body: SafeArea(
         child: IndexedStack(

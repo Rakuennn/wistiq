@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/domain/usecase/tag/fetch_tags.dart';
 import 'package:wistiq_project/domain/usecase/tag/create_tag.dart';
+import 'package:wistiq_project/domain/usecase/wistiq_class/fetch_wtq_class_by_id.dart';
 import 'package:wistiq_project/presentation/wistiq_class/model/wtq_tag_state.dart';
 import 'package:wistiq_project/presentation/wistiq_class/view_model/wtq_page_vm.dart';
-import 'package:wistiq_project/domain/usecase/wistiq_class/_wistiq_clss.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/update_wtq_class.dart';
 
 final wistiqClassTagsProvider = AsyncNotifierProvider<WistiqClassTagViewModel, List<WtqPageTagState>>(
@@ -33,9 +33,9 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
     }
   }
 
-  Future<void> createTag(int wtqClassId, int tagId) async {
+  Future<void> addTagToWtqClass(int wtqClassId, int tagId) async {
     final updateWtqClass = ref.read(updateWtqClassProvider);
-    final findWtqClass = ref.read(findWtqClassByIdProvider);
+    final findWtqClass = ref.read(fetchWtqClassByIdProvider);
 
     try {
       final wtqClass = await findWtqClass(wtqClassId);
@@ -53,7 +53,7 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
 
   Future<void> removeTag(int wtqClassId, int tagId) async {
     final updateWtqClass = ref.read(updateWtqClassProvider);
-    final findWtqClass = ref.read(findWtqClassByIdProvider);
+    final findWtqClass = ref.read(fetchWtqClassByIdProvider);
 
     try {
       final wtqClass = await findWtqClass(wtqClassId);

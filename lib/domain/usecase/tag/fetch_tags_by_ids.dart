@@ -14,7 +14,7 @@ class FetchTagsByIds {
   }
 }
 
-final fetchTagsByIdsUseCaseProvider = Provider<FetchTagsByIds>((ref) {
+final fetchTagsByIdsProvider = Provider<FetchTagsByIds>((ref) {
   final tagRepository = ref.read(tagRepositoryProvider);
   return FetchTagsByIds(tagRepository);
 });

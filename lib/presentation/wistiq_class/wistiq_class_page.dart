@@ -20,7 +20,7 @@ class WistiqClassPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final toggleStarIcon = true;
+    // final toggleStarIcon = true;
     final wtqPageViewModel = ref.watch(wtqPageViewModelProvider(wtqClassId));
 
     return Scaffold(
@@ -78,7 +78,8 @@ class WistiqClassPage extends ConsumerWidget {
                   IconButton(
                     //TODO : load actual star
                     onPressed: () => {},
-                    icon: Icon(toggleStarIcon ? Icons.star : Icons.star_border),
+                    // icon: Icon(toggleStarIcon ? Icons.star : Icons.star_border),
+                    icon: Icon(Icons.star),
                   ),
                 ],
               ),

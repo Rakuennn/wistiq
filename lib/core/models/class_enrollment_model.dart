@@ -1,9 +1,9 @@
-class EnrolledClassesModel {
+class ClassEnrollmentModel {
   int classId;
   DateTime lastReviewedAt;
   bool isFavorite;
 
-  EnrolledClassesModel({
+  ClassEnrollmentModel({
     required this.classId,
     required this.lastReviewedAt,
     required this.isFavorite,

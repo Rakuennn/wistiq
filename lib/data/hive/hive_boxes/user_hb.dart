@@ -5,7 +5,7 @@ class UserHiveBox with HiveObjectMixin {
   final String name;
   final String? lastName;
   final int streak;
-  final List<EnrolledClassesModel> enrolledClasses;
+  final List<ClassEnrollmentModel> enrolledClasses;
 
   UserHiveBox({
     required this.name,
@@ -18,7 +18,7 @@ class UserHiveBox with HiveObjectMixin {
     String? name,
     String? lastName,
     int? streak,
-    List<EnrolledClassesModel>? enrolledClasses,
+    List<ClassEnrollmentModel>? enrolledClasses,
   }) {
     return UserHiveBox(
       name: name ?? this.name,

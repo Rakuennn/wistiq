@@ -6,7 +6,7 @@ import 'package:wistiq_project/core/providers/user_provider.dart';
 import 'package:wistiq_project/domain/usecase/user/update_user_enrolled_class.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/create_wtq_class.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/dto/create_wtq_class_request.dart';
-import 'package:wistiq_project/domain/usecase/wistiq_class/find_wtq_class_by_id.dart';
+import 'package:wistiq_project/domain/usecase/wistiq_class/fetch_wtq_class_by_id.dart';
 import 'package:wistiq_project/presentation/folder/model/folder_page_sm.dart';
 
 final folderPageViewModelProvider =
@@ -18,7 +18,7 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
   @override
   FutureOr<List<FolderPageStateModel>> build() async {
     final user = ref.read(userProvider).value;
-    final findWtqClassById = ref.read(findWtqClassByIdProvider);
+    final findWtqClassById = ref.read(fetchWtqClassByIdProvider);
 
     if (user == null) {
       return [];
@@ -63,6 +63,17 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
 
     await updateUserEnrolledClass(userId: user.id, enrolledClasses: [classId]);
 
-    ref.invalidate(folderPageViewModelProvider);
+    final newSate = FolderPageStateModel(
+      cardCount: 0,
+      wtqClassId: classId,
+      wtqClassName: className,
+      isFavorite: false,
+    );
+    
+    state.whenOrNull(
+      data: (currentList) {
+        state = AsyncValue.data([...currentList, newSate]);
+      },
+    );
   }
 }

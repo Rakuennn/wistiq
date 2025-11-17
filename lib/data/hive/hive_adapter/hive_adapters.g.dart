@@ -20,7 +20,7 @@ class UserHiveBoxAdapter extends TypeAdapter<UserHiveBox> {
       name: fields[0] as String,
       lastName: fields[1] as String?,
       streak: (fields[2] as num).toInt(),
-      enrolledClasses: (fields[3] as List).cast<EnrolledClassesModel>(),
+      enrolledClasses: (fields[3] as List).cast<ClassEnrollmentModel>(),
     );
   }
 
@@ -209,6 +209,217 @@ class CardHiveBoxAdapter extends TypeAdapter<CardHiveBox> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is CardHiveBoxAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CardStatusAdapter extends TypeAdapter<CardStatus> {
+  @override
+  final typeId = 5;
+
+  @override
+  CardStatus read(BinaryReader reader) {
+    switch (reader.readByte()) {
+      case 0:
+        return CardStatus.NEW;
+      case 1:
+        return CardStatus.LEARNING;
+      case 2:
+        return CardStatus.REVIEWED;
+      default:
+        return CardStatus.NEW;
+    }
+  }
+
+  @override
+  void write(BinaryWriter writer, CardStatus obj) {
+    switch (obj) {
+      case CardStatus.NEW:
+        writer.writeByte(0);
+      case CardStatus.LEARNING:
+        writer.writeByte(1);
+      case CardStatus.REVIEWED:
+        writer.writeByte(2);
+    }
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CardStatusAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class VisibilityLevelAdapter extends TypeAdapter<VisibilityLevel> {
+  @override
+  final typeId = 6;
+
+  @override
+  VisibilityLevel read(BinaryReader reader) {
+    switch (reader.readByte()) {
+      case 0:
+        return VisibilityLevel.PUBLIC;
+      case 1:
+        return VisibilityLevel.PRIVATE;
+      case 2:
+        return VisibilityLevel.SHARE;
+      default:
+        return VisibilityLevel.PUBLIC;
+    }
+  }
+
+  @override
+  void write(BinaryWriter writer, VisibilityLevel obj) {
+    switch (obj) {
+      case VisibilityLevel.PUBLIC:
+        writer.writeByte(0);
+      case VisibilityLevel.PRIVATE:
+        writer.writeByte(1);
+      case VisibilityLevel.SHARE:
+        writer.writeByte(2);
+    }
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VisibilityLevelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class ClassEnrollmentModelAdapter extends TypeAdapter<ClassEnrollmentModel> {
+  @override
+  final typeId = 7;
+
+  @override
+  ClassEnrollmentModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return ClassEnrollmentModel(
+      classId: (fields[0] as num).toInt(),
+      lastReviewedAt: fields[1] as DateTime,
+      isFavorite: fields[2] as bool,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, ClassEnrollmentModel obj) {
+    writer
+      ..writeByte(3)
+      ..writeByte(0)
+      ..write(obj.classId)
+      ..writeByte(1)
+      ..write(obj.lastReviewedAt)
+      ..writeByte(2)
+      ..write(obj.isFavorite);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ClassEnrollmentModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class DeckEnrollmentModelAdapter extends TypeAdapter<DeckEnrollmentModel> {
+  @override
+  final typeId = 8;
+
+  @override
+  DeckEnrollmentModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return DeckEnrollmentModel(
+      deckId: (fields[0] as num).toInt(),
+      progress: (fields[1] as num).toInt(),
+      lastReviewedAt: fields[2] as DateTime,
+      isFavorite: fields[3] as bool,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, DeckEnrollmentModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.deckId)
+      ..writeByte(1)
+      ..write(obj.progress)
+      ..writeByte(2)
+      ..write(obj.lastReviewedAt)
+      ..writeByte(3)
+      ..write(obj.isFavorite);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is DeckEnrollmentModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class DeckCardModelAdapter extends TypeAdapter<DeckCardModel> {
+  @override
+  final typeId = 9;
+
+  @override
+  DeckCardModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return DeckCardModel(
+      cardId: (fields[0] as num).toInt(),
+      cardStatus: fields[1] as CardStatus,
+      lastReviewedAt: fields[2] as DateTime,
+      nextReviewedAt: fields[3] as DateTime,
+      isFavorite: fields[4] as bool,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, DeckCardModel obj) {
+    writer
+      ..writeByte(5)
+      ..writeByte(0)
+      ..write(obj.cardId)
+      ..writeByte(1)
+      ..write(obj.cardStatus)
+      ..writeByte(2)
+      ..write(obj.lastReviewedAt)
+      ..writeByte(3)
+      ..write(obj.nextReviewedAt)
+      ..writeByte(4)
+      ..write(obj.isFavorite);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is DeckCardModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }

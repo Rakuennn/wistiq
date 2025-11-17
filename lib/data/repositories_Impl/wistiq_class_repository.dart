@@ -17,8 +17,8 @@ class WistiqClassRepository implements IWistiqClassRepository{
   WistiqClassRepository(this._wistiqClassBox);
 
   @override
-  Future<WistiqClassEntity?> fetchWistiqClass(int key) async {
-    return _wistiqClassBox.get(key)?.toDomainModel();
+  Future<WistiqClassEntity?> fetchWistiqClassById(int id) async {
+    return _wistiqClassBox.get(id)?.toDomainModel();
   }
 
   @override

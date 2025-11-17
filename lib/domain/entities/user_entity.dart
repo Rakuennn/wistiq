@@ -7,7 +7,7 @@ class UserEntity {
   final String name;
   final String? lastName;
   final int streak;
-  final List<EnrolledClassesModel> enrolledClasses;
+  final List<ClassEnrollmentModel> enrolledClasses;
 
   const UserEntity({
     required this.id,
@@ -22,7 +22,7 @@ class UserEntity {
     String? name,
     String? lastName,
     int? streak,
-    List<EnrolledClassesModel>? enrolledClasses,
+    List<ClassEnrollmentModel>? enrolledClasses,
   }) {
     return UserEntity(
       id: id ?? this.id,

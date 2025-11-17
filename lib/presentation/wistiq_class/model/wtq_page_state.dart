@@ -1,3 +1,4 @@
+import 'package:wistiq_project/core/constants/Enum/visibility_level.dart';
 import 'package:wistiq_project/presentation/wistiq_class/model/wtq_tag_state.dart';
 
 class WtqPageState {
@@ -6,7 +7,7 @@ class WtqPageState {
   final String authorName;
   final List<WtqPageTagState> tags;
   final bool isFavorite;
-  final bool visibility;
+  final VisibilityLevel visibilityLevel;
 
   WtqPageState({
     required this.wtqClassId,
@@ -14,6 +15,6 @@ class WtqPageState {
     required this.authorName,
     required this.tags,
     required this.isFavorite,
-    required this.visibility,
+    required this.visibilityLevel,
   });
 }
