@@ -45,7 +45,7 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
 
       wtqClass.tags.add(tagId);
       await updateWtqClass(wtqClass);
-      ref.invalidate(wtqPageViewModelProvider(wtqClassId));
+      // ref.invalidate(wtqPageViewModelProvider(wtqClassId));
     } catch (e) {
       print('error adding tag: $e');
     }
@@ -63,7 +63,7 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
 
       wtqClass.tags.remove(tagId);
       await updateWtqClass(wtqClass);
-      ref.invalidate(wtqPageViewModelProvider(wtqClassId));
+      // ref.invalidate(wtqPageViewModelProvider(wtqClassId));
     } catch (e) {
       print('error removing tag: $e');
     }

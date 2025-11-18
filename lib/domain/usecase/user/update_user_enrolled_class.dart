@@ -23,7 +23,9 @@ class UpdateUserEnrolledClass {
         )
         .toList();
 
-    UserEntity userEntity = user.copyWith(enrolledClasses: user.enrolledClasses + newEnrolledClasses);
+    UserEntity userEntity = user.copyWith(
+      enrolledClasses: user.enrolledClasses + newEnrolledClasses,
+    );
 
     _userRepository.updateUser(userEntity);
     return Future.value();

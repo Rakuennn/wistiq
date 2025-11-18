@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/constants/Enum/visibility_level.dart';
-import 'package:wistiq_project/core/providers/user_provider.dart';
+import 'package:wistiq_project/presentation/%E0%B8%B5user/view_model/user_provider.dart';
 import 'package:wistiq_project/domain/usecase/user/update_user_enrolled_class.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/create_wtq_class.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/dto/create_wtq_class_request.dart';
@@ -69,7 +69,7 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
       wtqClassName: className,
       isFavorite: false,
     );
-    
+
     state.whenOrNull(
       data: (currentList) {
         state = AsyncValue.data([...currentList, newSate]);
