@@ -1,12 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/domain/usecase/tag/fetch_tag_by_id.dart';
 import 'package:wistiq_project/domain/usecase/tag/fetch_tags.dart';
 import 'package:wistiq_project/domain/usecase/tag/create_tag.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/fetch_wtq_class_by_id.dart';
 import 'package:wistiq_project/presentation/wistiq_class/model/wtq_tag_state.dart';
-import 'package:wistiq_project/presentation/wistiq_class/view_model/wtq_page_vm.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/update_wtq_class.dart';
+import 'package:wistiq_project/presentation/wistiq_class/view_model/wtq_page_vm.dart';
 
 final wistiqClassTagsProvider = AsyncNotifierProvider<WistiqClassTagViewModel, List<WtqPageTagState>>(
   WistiqClassTagViewModel.new,
@@ -26,11 +27,16 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
     final createTag = ref.read(createTagProvier);
 
     try {
-      await createTag(name);
-      refreshTags();
-    } catch (e) {
-      print('Error creating new tag: $e');
-    }
+    final newTagId = await createTag(name);
+    final fetchtag = await ref.read(fetchTagByIdProvider)(newTagId);
+    final newTagState = WtqPageTagState(fetchtag.id, fetchtag.tagName);
+
+    final currentState = await future;
+    state = AsyncData([...currentState, newTagState]);
+
+  } catch (e, st) {
+    state = AsyncError(e, st); 
+  }
   }
 
   Future<void> addTagToWtqClass(int wtqClassId, int tagId) async {
@@ -42,10 +48,9 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
       if (wtqClass == null) {
         throw Exception('Class not found');
       }
-
-      wtqClass.tags.add(tagId);
-      await updateWtqClass(wtqClass);
-      // ref.invalidate(wtqPageViewModelProvider(wtqClassId));
+      final newWtqClass = wtqClass.copyWith(tags: [...wtqClass.tags, tagId]);
+      await updateWtqClass(newWtqClass);
+      ref.invalidate(wtqPageViewModelProvider(wtqClassId));
     } catch (e) {
       print('error adding tag: $e');
     }
@@ -61,9 +66,9 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
         throw Exception('Class not found');
       }
 
-      wtqClass.tags.remove(tagId);
-      await updateWtqClass(wtqClass);
-      // ref.invalidate(wtqPageViewModelProvider(wtqClassId));
+      final newWtqClass = wtqClass.copyWith(tags: wtqClass.tags.where((id) => id != tagId).toList());
+      await updateWtqClass(newWtqClass);
+      ref.invalidate(wtqPageViewModelProvider(wtqClassId));
     } catch (e) {
       print('error removing tag: $e');
     }

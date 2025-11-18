@@ -21,4 +21,22 @@ class WistiqClassEntity {
     required this.visibilityLevel,
   });
   
+  WistiqClassEntity copyWith({
+    int? id,
+    int? ownerId,
+    String? className,
+    List<DeckEnrollmentModel>? enrolledDecks,
+    List<int>? tags,
+    VisibilityLevel? visibilityLevel,
+  }) {
+    return WistiqClassEntity(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      className: className ?? this.className,
+      enrolledDecks: enrolledDecks ?? this.enrolledDecks,
+      tags: tags ?? this.tags,
+      visibilityLevel: visibilityLevel ?? this.visibilityLevel,
+    );
+  }
+  
 }

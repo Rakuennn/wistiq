@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/constants/Enum/visibility_level.dart';
 import 'package:wistiq_project/presentation/%E0%B8%B5user/view_model/user_provider.dart';
-import 'package:wistiq_project/domain/usecase/user/update_user_enrolled_class.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/create_wtq_class.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/dto/create_wtq_class_request.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/fetch_wtq_class_by_id.dart';
@@ -47,7 +46,7 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
   Future<void> createNewWTQClass(String className) async {
     final createWtqClass = ref.read(createWtqClassProvider);
     final user = ref.read(userProvider).value;
-    final updateUserEnrolledClass = ref.read(updateUserEnrolledClassProvider);
+    final updateUserEnrolledClass = ref.read(userProvider.notifier);
 
     if (user == null) return Future.value();
 
@@ -61,7 +60,7 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
       ),
     );
 
-    await updateUserEnrolledClass(userId: user.id, enrolledClasses: [classId]);
+    await updateUserEnrolledClass.updateUserEnrollmentClass(userId: user.id, enrolledClasses: [classId]);
 
     final newSate = FolderPageStateModel(
       cardCount: 0,
