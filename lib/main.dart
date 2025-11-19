@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/presentation/bottom_navigator/nav_shell.dart';
 import 'package:wistiq_project/data/hive/hive_service.dart';
-import 'package:wistiq_project/presentation/%E0%B8%B5user/view_model/user_provider.dart';
+import 'package:wistiq_project/domain/notifier/user_notifier.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,7 +18,7 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final userAsync = ref.watch(userProvider);
+    final userAsync = ref.watch(userNotifierProvider);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(

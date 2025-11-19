@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/constants/Enum/visibility_level.dart';
-import 'package:wistiq_project/presentation/%E0%B8%B5user/view_model/user_provider.dart';
+import 'package:wistiq_project/domain/notifier/user_notifier.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/create_wtq_class.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/dto/create_wtq_class_request.dart';
 import 'package:wistiq_project/domain/usecase/wistiq_class/fetch_wtq_class_by_id.dart';
@@ -16,7 +16,7 @@ final folderPageViewModelProvider =
 class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
   @override
   FutureOr<List<FolderPageStateModel>> build() async {
-    final user = ref.read(userProvider).value;
+    final user = ref.read(userNotifierProvider).value;
     final findWtqClassById = ref.read(fetchWtqClassByIdProvider);
 
     if (user == null) {
@@ -25,10 +25,6 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
 
     final futures = user.enrolledClasses.map((classEnroll) async {
       final wtqClass = await findWtqClassById(classEnroll.classId);
-
-      if (wtqClass == null) {
-        return null;
-      }
 
       return FolderPageStateModel(
         cardCount: 20, //TODO load actual data
@@ -45,8 +41,8 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
 
   Future<void> createNewWTQClass(String className) async {
     final createWtqClass = ref.read(createWtqClassProvider);
-    final user = ref.read(userProvider).value;
-    final updateUserEnrolledClass = ref.read(userProvider.notifier);
+    final user = ref.read(userNotifierProvider).value;
+    final updateUserEnrolledClass = ref.read(userNotifierProvider.notifier);
 
     if (user == null) return Future.value();
 
@@ -60,7 +56,10 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
       ),
     );
 
-    await updateUserEnrolledClass.updateUserEnrollmentClass(userId: user.id, enrolledClasses: [classId]);
+    await updateUserEnrolledClass.updateUserEnrollmentClass(
+      userId: user.id,
+      enrolledClasses: [classId],
+    );
 
     final newSate = FolderPageStateModel(
       cardCount: 0,

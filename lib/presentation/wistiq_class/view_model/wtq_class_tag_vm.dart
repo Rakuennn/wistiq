@@ -1,81 +1,81 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/domain/usecase/tag/fetch_tag_by_id.dart';
-import 'package:wistiq_project/domain/usecase/tag/fetch_tags.dart';
-import 'package:wistiq_project/domain/usecase/tag/create_tag.dart';
-import 'package:wistiq_project/domain/usecase/wistiq_class/fetch_wtq_class_by_id.dart';
+import 'package:wistiq_project/domain/notifier/tag_notifier.dart';
+import 'package:wistiq_project/domain/notifier/wistiq_class_notifier.dart';
 import 'package:wistiq_project/presentation/wistiq_class/model/wtq_tag_state.dart';
-import 'package:wistiq_project/domain/usecase/wistiq_class/update_wtq_class.dart';
-import 'package:wistiq_project/presentation/wistiq_class/view_model/wtq_page_vm.dart';
-
-final wistiqClassTagsProvider = AsyncNotifierProvider<WistiqClassTagViewModel, List<WtqPageTagState>>(
-  WistiqClassTagViewModel.new,
-  isAutoDispose: true
-);
 
 class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
+  final int wtqClassId;
+
+  WistiqClassTagViewModel(this.wtqClassId);
+
   @override
   Future<List<WtqPageTagState>> build() async {
-    final fetchTags = ref.read(fetchTagsProvider);
-    final tags = await fetchTags();
+    final wistiqClass = ref.watch(wistiqClassNotifierProvider(wtqClassId));
+    final allTagsAsync = ref.watch(tagNotiTagNotifierProvider);
 
-    return tags.map((tag) => WtqPageTagState(tag.id, tag.tagName)).toList();
+    final wistiqClassAsync = wistiqClass.when(
+      data: (data) => data,
+      loading: () => throw Exception("Loading wistiq class"),
+      error: (e, s) => throw Exception("Error loading wistiq class:$e"),
+    );
+    final allTags = allTagsAsync.when(
+      data: (data) => data,
+      loading: () => throw Exception("Loading tags"),
+      error: (e, s) => throw Exception("Error loading tags:$e"),
+    );
+
+    final filteredTags = allTags
+        .where((t) {
+          return wistiqClassAsync.tags.any((wtqTagId) => wtqTagId == t.id);
+        })
+        .map((tag) => WtqPageTagState(tag.id, tag.tagName))
+        .toList();
+
+    return filteredTags;
   }
 
   Future<void> createNewTag(String name) async {
-    final createTag = ref.read(createTagProvier);
-
-    try {
-    final newTagId = await createTag(name);
-    final fetchtag = await ref.read(fetchTagByIdProvider)(newTagId);
-    final newTagState = WtqPageTagState(fetchtag.id, fetchtag.tagName);
-
-    final currentState = await future;
-    state = AsyncData([...currentState, newTagState]);
-
-  } catch (e, st) {
-    state = AsyncError(e, st); 
-  }
+    final tagNotifier = ref.read(tagNotiTagNotifierProvider.notifier);
+    await tagNotifier.createTag(name: name);
   }
 
-  Future<void> addTagToWtqClass(int wtqClassId, int tagId) async {
-    final updateWtqClass = ref.read(updateWtqClassProvider);
-    final findWtqClass = ref.read(fetchWtqClassByIdProvider);
+  Future<void> addTagToWtqClass(int tagId) async {
+    final wtqClassNotifier = ref.read(wistiqClassNotifierProvider(wtqClassId).notifier);
+    final wtqClass = ref.read(wistiqClassNotifierProvider(wtqClassId));
 
-    try {
-      final wtqClass = await findWtqClass(wtqClassId);
-      if (wtqClass == null) {
-        throw Exception('Class not found');
-      }
-      final newWtqClass = wtqClass.copyWith(tags: [...wtqClass.tags, tagId]);
-      await updateWtqClass(newWtqClass);
-      ref.invalidate(wtqPageViewModelProvider(wtqClassId));
-    } catch (e) {
-      print('error adding tag: $e');
-    }
+    wtqClass.when(
+      data: (data) {
+        final newTags = [...data.tags, tagId];
+        wtqClassNotifier.updateWistiqClass(data.copyWith(tags: newTags));
+      },
+      error: (e, s) => throw Exception("Error loading wistiq class:$e"),
+      loading: () => throw Exception("Loading wistiq class"),
+    );
   }
 
   Future<void> removeTag(int wtqClassId, int tagId) async {
-    final updateWtqClass = ref.read(updateWtqClassProvider);
-    final findWtqClass = ref.read(fetchWtqClassByIdProvider);
+    final wtqClassNotifier = ref.read(wistiqClassNotifierProvider(wtqClassId).notifier);
+    final wtqClass = ref.read(wistiqClassNotifierProvider(wtqClassId));
 
-    try {
-      final wtqClass = await findWtqClass(wtqClassId);
-      if (wtqClass == null) {
-        throw Exception('Class not found');
-      }
-
-      final newWtqClass = wtqClass.copyWith(tags: wtqClass.tags.where((id) => id != tagId).toList());
-      await updateWtqClass(newWtqClass);
-      ref.invalidate(wtqPageViewModelProvider(wtqClassId));
-    } catch (e) {
-      print('error removing tag: $e');
-    }
+    wtqClass.when(
+      data: (data) {
+        final newTags = data.tags.where((element) => element != tagId).toList();
+        wtqClassNotifier.updateWistiqClass(data.copyWith(tags: newTags));
+      },
+      error: (e, s) => throw Exception("Error loading wistiq class:$e"),
+      loading: () => throw Exception("Loading wistiq class"),
+    );
   }
 
   Future<void> refreshTags() async {
     ref.invalidateSelf();
-    await future;
   }
 }
+
+final wistiqClassTagsProvider =
+    AsyncNotifierProvider.family<WistiqClassTagViewModel, List<WtqPageTagState>, int>(
+      WistiqClassTagViewModel.new,
+      isAutoDispose: true,
+    );

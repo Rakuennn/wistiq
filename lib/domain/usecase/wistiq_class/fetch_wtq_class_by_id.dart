@@ -13,7 +13,11 @@ class FetchWtqClassById {
 
   FetchWtqClassById(this._wistiqClassRepository);
 
-  Future<WistiqClassEntity?> call(int id) async {
-    return await _wistiqClassRepository.fetchWistiqClassById(id);
+  Future<WistiqClassEntity> call(int id) async {
+    final result = await _wistiqClassRepository.fetchWistiqClassById(id);
+    if (result == null) {
+      throw Exception('Class not found');
+    }
+    return result;
   }
 }

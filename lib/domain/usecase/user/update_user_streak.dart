@@ -8,12 +8,12 @@ class UpdateUserStreak {
 
   final IUserRepository _userRepository;
 
-  Future<void> call({required int id, required int streak}) async {
-    final user = await _userRepository.fetchUserById(id);
+  Future<void> call({required int userId, required int streak}) async {
+    final user = await _userRepository.fetchUserById(userId);
 
     if (user == null) return Future.value();
 
-    UserEntity userEntity = user.copyWith(id: id,streak: streak);
+    UserEntity userEntity = user.copyWith(id: userId,streak: streak);
 
     _userRepository.updateUser(userEntity);
     return Future.value();

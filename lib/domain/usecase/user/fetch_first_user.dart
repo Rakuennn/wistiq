@@ -3,15 +3,15 @@ import 'package:wistiq_project/data/repositories_Impl/user_repository.dart';
 import 'package:wistiq_project/domain/entities/user_entity.dart';
 import 'package:wistiq_project/domain/repositories/user_repository.dart';
 
-final findUserProvider = Provider<FindFirstUser>((ref) {
+final fetchUserProvider = Provider<FetchFirstUser>((ref) {
   final userRepository = ref.watch(userRepositoryProvider);
-  return FindFirstUser(userRepository);
+  return FetchFirstUser(userRepository);
 });
 
-class FindFirstUser {
+class FetchFirstUser {
   final IUserRepository _userRepository;
 
-  FindFirstUser(this._userRepository);
+  FetchFirstUser(this._userRepository);
 
   Future<UserEntity> call() async {
     UserEntity? user = await _userRepository.fetchFirstUser();

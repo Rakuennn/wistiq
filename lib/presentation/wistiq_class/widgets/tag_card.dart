@@ -6,8 +6,7 @@ import 'package:wistiq_project/presentation/wistiq_class/model/wtq_page_state.da
 import 'package:wistiq_project/presentation/wistiq_class/view_model/wtq_class_tag_vm.dart';
 
 class TagCard extends ConsumerStatefulWidget {
-  const TagCard(this.wtqPageTagSelected, this.wtqClassId, {super.key});
-  final List<WtqPageTagState> wtqPageTagSelected;
+  const TagCard(this.wtqClassId, {super.key});
   final int wtqClassId;
 
   @override
