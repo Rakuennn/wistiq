@@ -25,6 +25,4 @@ class TagNotifier extends AsyncNotifier<List<TagEntity>> {
   }
 }
 
-final tagNotiTagNotifierProvider = AsyncNotifierProvider<TagNotifier, List<TagEntity>>(
-  TagNotifier.new,
-);
+final tagNotifierProvider = AsyncNotifierProvider<TagNotifier, List<TagEntity>>(TagNotifier.new);

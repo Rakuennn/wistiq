@@ -4,8 +4,8 @@ import 'package:wistiq_project/data/repositories_Impl/user_repository.dart';
 import 'package:wistiq_project/domain/entities/user_entity.dart';
 import 'package:wistiq_project/domain/repositories/user_repository.dart';
 
-class UpdateUserEnrolledClass {
-  UpdateUserEnrolledClass(this._userRepository);
+class AddUserEnrolledClass {
+  AddUserEnrolledClass(this._userRepository);
 
   final IUserRepository _userRepository;
 
@@ -32,6 +32,6 @@ class UpdateUserEnrolledClass {
   }
 }
 
-final updateUserEnrolledClassProvider = Provider<UpdateUserEnrolledClass>((ref) {
-  return UpdateUserEnrolledClass(ref.read(userRepositoryProvider));
+final addUserEnrolledClassProvider = Provider<AddUserEnrolledClass>((ref) {
+  return AddUserEnrolledClass(ref.read(userRepositoryProvider));
 });

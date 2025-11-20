@@ -4,9 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/domain/entities/user_entity.dart';
 import 'package:wistiq_project/domain/usecase/user/fetch_first_user.dart';
 import 'package:wistiq_project/domain/usecase/user/update_user.dart';
-import 'package:wistiq_project/domain/usecase/user/update_user_enrolled_class.dart';
+import 'package:wistiq_project/domain/usecase/user/add_user_enrolled_class.dart';
 import 'package:wistiq_project/domain/usecase/user/update_user_streak.dart';
 
+// Single Source of Truth
 class UserNotifier extends AsyncNotifier<UserEntity> {
   @override
   FutureOr<UserEntity> build() async {
@@ -14,14 +15,11 @@ class UserNotifier extends AsyncNotifier<UserEntity> {
     return await findFirstUser();
   }
 
-  FutureOr<void> updateUserEnrollmentClass({
+  FutureOr<void> addUserEnrollmentClass({
     required int userId,
     required List<int> enrolledClasses,
   }) async {
-    await ref.read(updateUserEnrolledClassProvider)(
-      userId: userId,
-      enrolledClasses: enrolledClasses,
-    );
+    await ref.read(addUserEnrolledClassProvider)(userId: userId, enrolledClasses: enrolledClasses);
     await refetchUser();
   }
 

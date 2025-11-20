@@ -29,9 +29,4 @@ class WtqPageViewModel extends AsyncNotifier<WtqPageState> {
       visibilityLevel: wistiqClass.visibilityLevel,
     );
   }
-
-  Future<void> refreshPage() async {
-    ref.invalidateSelf();
-    await future;
-  }
 }

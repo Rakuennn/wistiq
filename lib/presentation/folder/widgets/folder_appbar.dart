@@ -30,7 +30,7 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
 
   @override
   Widget build(BuildContext context) {
-    final folderWrite = ref.read(folderPageViewModelProvider.notifier);
+    final folderNotifier = ref.read(folderPageProvider.notifier);
 
     return AppBar(
       backgroundColor: Colors.transparent,
@@ -64,7 +64,7 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
                     TextButton(
                       onPressed: () async {
                         final name = _newClassNameCtrl.text.trim();
-                        await folderWrite.createNewWTQClass(name);
+                        await folderNotifier.createNewWTQClass(name);
                         if (context.mounted) {
                           Navigator.of(context).pop();
                         }

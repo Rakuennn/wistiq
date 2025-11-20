@@ -11,7 +11,7 @@ final wistiqClassRepositoryProvider = Provider<IWistiqClassRepository>((ref) {
   return WistiqClassRepository(box);
 });
 
-class WistiqClassRepository implements IWistiqClassRepository{
+class WistiqClassRepository implements IWistiqClassRepository {
   final Box<WistiqClassHiveBox> _wistiqClassBox;
 
   WistiqClassRepository(this._wistiqClassBox);
@@ -25,11 +25,14 @@ class WistiqClassRepository implements IWistiqClassRepository{
   Future<int> createWistiqClass(WistiqClassEntity wistiqClass) async {
     return await _wistiqClassBox.add(wistiqClass.toHiveModel());
   }
-  
+
   @override
-  Future<void> updateWistiqClass(WistiqClassEntity wistiqClass) {
+  Future<void> updateWistiqClass(WistiqClassEntity wistiqClass) async {
     return _wistiqClassBox.put(wistiqClass.id, wistiqClass.toHiveModel());
   }
+
+  @override
+  Future<List<WistiqClassEntity>> fetchWistiqClasses() async {
+    return _wistiqClassBox.values.map((e) => e.toDomainModel()).toList();
+  }
 }
-
-

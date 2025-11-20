@@ -1,30 +1,18 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/core/constants/Enum/visibility_level.dart';
+import 'package:wistiq_project/domain/notifier/folder_notifier.dart';
 import 'package:wistiq_project/domain/notifier/user_notifier.dart';
-import 'package:wistiq_project/domain/usecase/wistiq_class/create_wtq_class.dart';
-import 'package:wistiq_project/domain/usecase/wistiq_class/dto/create_wtq_class_request.dart';
-import 'package:wistiq_project/domain/usecase/wistiq_class/fetch_wtq_class_by_id.dart';
 import 'package:wistiq_project/presentation/folder/model/folder_page_sm.dart';
-
-final folderPageViewModelProvider =
-    AsyncNotifierProvider.autoDispose<FolderPageViewModel, List<FolderPageStateModel>>(
-      FolderPageViewModel.new,
-    );
 
 class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
   @override
   FutureOr<List<FolderPageStateModel>> build() async {
-    final user = ref.read(userNotifierProvider).value;
-    final findWtqClassById = ref.read(fetchWtqClassByIdProvider);
+    final userData = await ref.watch(userNotifierProvider.future);
+    final folderData = await ref.watch(folderNotifierProvider.future);
 
-    if (user == null) {
-      return [];
-    }
-
-    final futures = user.enrolledClasses.map((classEnroll) async {
-      final wtqClass = await findWtqClassById(classEnroll.classId);
+    final result = userData.enrolledClasses.map((classEnroll) {
+      final wtqClass = folderData.firstWhere((element) => element.id == classEnroll.classId);
 
       return FolderPageStateModel(
         cardCount: 20, //TODO load actual data
@@ -34,44 +22,43 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
       );
     }).toList();
 
-    final resolvedList = await Future.wait(futures);
-
-    return resolvedList.whereType<FolderPageStateModel>().toList();
+    return result;
   }
 
   Future<void> createNewWTQClass(String className) async {
-    final createWtqClass = ref.read(createWtqClassProvider);
-    final user = ref.read(userNotifierProvider).value;
-    final updateUserEnrolledClass = ref.read(userNotifierProvider.notifier);
+    final userNotifier = ref.read(userNotifierProvider.notifier);
+    final userData = await ref.watch(userNotifierProvider.future);
+    final folderNotifier = ref.read(folderNotifierProvider.notifier);
 
-    if (user == null) return Future.value();
-
-    int classId = await createWtqClass(
-      CreateWtqClassRequest(
-        className: className,
-        tags: [],
-        visibility: VisibilityLevel.PRIVATE,
-        ownerId: user.id,
-        enrolledDecks: [],
-      ),
+    final int newClassId = await folderNotifier.createWistiqClass(
+      className: className,
+      ownerId: userData.id,
     );
 
-    await updateUserEnrolledClass.updateUserEnrollmentClass(
-      userId: user.id,
-      enrolledClasses: [classId],
-    );
-
-    final newSate = FolderPageStateModel(
+    final newState = FolderPageStateModel(
       cardCount: 0,
-      wtqClassId: classId,
+      wtqClassId: newClassId,
       wtqClassName: className,
       isFavorite: false,
     );
 
+    userNotifier.addUserEnrollmentClass(
+      userId: userData.id,
+      enrolledClasses: [
+        ...userData.enrolledClasses.map((enrolledClass) => enrolledClass.classId),
+        newState.wtqClassId,
+      ],
+    );
+
     state.whenOrNull(
       data: (currentList) {
-        state = AsyncValue.data([...currentList, newSate]);
+        state = AsyncValue.data([...currentList, newState]);
       },
     );
   }
 }
+
+final folderPageProvider =
+    AsyncNotifierProvider.autoDispose<FolderPageViewModel, List<FolderPageStateModel>>(
+      FolderPageViewModel.new,
+    );

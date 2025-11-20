@@ -4,4 +4,5 @@ abstract class IWistiqClassRepository{
   Future<WistiqClassEntity?> fetchWistiqClassById(int id);
   Future<int> createWistiqClass(WistiqClassEntity wistiqClass);
   Future<void> updateWistiqClass(WistiqClassEntity wistiqClass);
+  Future<List<WistiqClassEntity>> fetchWistiqClasses();
 }

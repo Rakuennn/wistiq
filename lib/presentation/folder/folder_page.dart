@@ -23,19 +23,18 @@ class _FolderPageState extends ConsumerState<FolderPage> {
   }
 
   Future<void> _refreshData() {
-    return ref.refresh(folderPageViewModelProvider.future);
+    return ref.refresh(folderPageProvider.future);
   }
 
   @override
   Widget build(BuildContext context) {
-    final folderState = ref.watch(folderPageViewModelProvider);
+    final folderState = ref.watch(folderPageProvider);
 
     return Scaffold(
       appBar: const FolderAppbar(),
       body: SafeArea(
         child: folderState.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-
           error: (e, st) => Center(
             child: Padding(
               padding: const EdgeInsets.all(24.0),
@@ -53,10 +52,12 @@ class _FolderPageState extends ConsumerState<FolderPage> {
           ),
 
           data: (list) {
-            
             if (list.isEmpty) {
               return Center(
-                child: Column(mainAxisSize: MainAxisSize.min, children: [const Text('ยังไม่มีการลงทะเบียน')]),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [const Text('ยังไม่มีการลงทะเบียน')],
+                ),
               );
             }
 
@@ -74,7 +75,9 @@ class _FolderPageState extends ConsumerState<FolderPage> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute<void>(builder: (_) => WistiqClassPage(wtqClassId: folderItem.wtqClassId)),
+                        MaterialPageRoute<void>(
+                          builder: (_) => WistiqClassPage(wtqClassId: folderItem.wtqClassId),
+                        ),
                       );
                     },
                   );
