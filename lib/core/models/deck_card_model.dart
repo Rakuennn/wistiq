@@ -1,4 +1,4 @@
-import 'package:wistiq_project/core/constants/Enum/card_status.dart';
+import 'package:wistiq_project/core/Enum/card_status.dart';
 
 class DeckCardModel {
   final int cardId;

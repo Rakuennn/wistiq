@@ -32,18 +32,42 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
 
   Future<void> addTagToWtqClass(int tagId) async {
     final wtqClassNotifier = ref.read(wistiqClassNotifierProvider(wtqClassId).notifier);
-    final wistiqClass = await ref.read(wistiqClassNotifierProvider(wtqClassId).future);
+    final currentWtqClass = await ref.read(wistiqClassNotifierProvider(wtqClassId).future);
 
-    final newTags = [...wistiqClass.tags, tagId];
-    await wtqClassNotifier.updateWistiqClass(wistiqClass.copyWith(tags: newTags));
+    final prevWtqClassAsync = ref.read(wistiqClassNotifierProvider(wtqClassId));
+
+    final newTags = [...currentWtqClass.tags, tagId];
+    final optimisticWtqClass = currentWtqClass.copyWith(tags: newTags);
+
+    wtqClassNotifier.updateState(optimisticWtqClass);
+
+    try {
+      await wtqClassNotifier.updateWistiqClass(optimisticWtqClass);
+    } catch (e) {
+      wtqClassNotifier.rollbackState(prevWtqClassAsync);
+
+      rethrow;
+    }
   }
 
-  Future<void> removeTag(int tagId) async {
+  Future<void> removeWtqClassTag(int tagId) async {
     final wtqClassNotifier = ref.read(wistiqClassNotifierProvider(wtqClassId).notifier);
-    final wistiqClass = await ref.read(wistiqClassNotifierProvider(wtqClassId).future);
+    final wtqClass = await ref.read(wistiqClassNotifierProvider(wtqClassId).future);
 
-    final newTags = wistiqClass.tags.where((element) => element != tagId).toList();
-    await wtqClassNotifier.updateWistiqClass(wistiqClass.copyWith(tags: newTags));
+    final prevWtqClassAsync = ref.read(wistiqClassNotifierProvider(wtqClassId));
+
+    final newTags = wtqClass.tags.where((element) => element != tagId).toList();
+    final optimisticWtqClass = wtqClass.copyWith(tags: newTags);
+
+    wtqClassNotifier.updateState(optimisticWtqClass);
+
+    try {
+      await wtqClassNotifier.updateWistiqClass(optimisticWtqClass);
+    } catch (e) {
+      wtqClassNotifier.rollbackState(prevWtqClassAsync);
+
+      rethrow;
+    }
   }
 }
 
@@ -53,11 +77,20 @@ final wistiqClassTagsProvider =
       isAutoDispose: true,
     );
 
-final availableTagsProvider = FutureProvider.family<List<WtqPageTagState>, Set<int>>((
+final selectedTagIdsSetProvider = Provider.family<Set<int>, int>((ref, wtqClassId) {
+  final selectedTagsAsync = ref.watch(wistiqClassTagsProvider(wtqClassId));
+  final tagIdList = selectedTagsAsync.value?.map((tag) => tag.tagId).toSet() ?? {};
+
+  return tagIdList;
+});
+
+final availableTagsProvider = FutureProvider.family<List<WtqPageTagState>, int>((
   ref,
-  selectedTagIds,
+  wtqClassId,
 ) async {
+  final selectedTagIds = ref.watch(selectedTagIdsSetProvider(wtqClassId));
   final allTags = await ref.watch(tagNotifierProvider.future);
+
   return allTags
       .map((tag) => WtqPageTagState(tag.id, tag.tagName))
       .where((tag) => !selectedTagIds.contains(tag.tagId))

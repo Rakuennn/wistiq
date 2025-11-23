@@ -29,4 +29,21 @@ class WtqPageViewModel extends AsyncNotifier<WtqPageState> {
       visibilityLevel: wistiqClass.visibilityLevel,
     );
   }
+
+  Future<void> toggleFavorite() async {
+    final user = await ref.read(userNotifierProvider.future);
+
+    await ref
+        .read(userNotifierProvider.notifier)
+        .updateUserEnrollClass(
+          userId: user.id,
+          enrolledClassesId: wtqClassId,
+          isFavorite: !user.enrolledClasses
+              .firstWhere((enroll) => enroll.classId == wtqClassId)
+              .isFavorite,
+          lastReviewedAt: user.enrolledClasses
+              .firstWhere((enroll) => enroll.classId == wtqClassId)
+              .lastReviewedAt,
+        );
+  }
 }

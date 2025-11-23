@@ -55,16 +55,19 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
                 context: context,
                 builder: (BuildContext context) => AlertDialog(
                   title: const Text('New Class'),
-                  content: TextField(
+                  content: TextField( 
                     controller: _newClassNameCtrl,
                     decoration: const InputDecoration(hintText: "Enter class name"),
                   ),
                   actions: <Widget>[
-                    TextButton(onPressed: () => Navigator.pop(context, 'Cancel'), child: const Text('Cancel')),
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancel'),
+                    ),
                     TextButton(
                       onPressed: () async {
                         final name = _newClassNameCtrl.text.trim();
-                        await folderNotifier.createNewWTQClass(name);
+                        await folderNotifier.createNewWTQClass(name,);
                         if (context.mounted) {
                           Navigator.of(context).pop();
                         }

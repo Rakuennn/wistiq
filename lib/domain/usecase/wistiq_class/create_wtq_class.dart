@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/core/constants/Enum/visibility_level.dart';
+import 'package:wistiq_project/core/Enum/visibility_level.dart';
 import 'package:wistiq_project/data/repositories_Impl/wistiq_class_repository.dart';
 import 'package:wistiq_project/domain/entities/wistiq_class_entity.dart';
 import 'package:wistiq_project/domain/repositories/wistiq_class_repository.dart';
@@ -13,7 +13,7 @@ class CreateWtqClass {
   final IWistiqClassRepository _wistiqClassRepository;
   CreateWtqClass(this._wistiqClassRepository);
 
-  Future<int> call({required String className , required int ownerId}) async {
+  Future<int> call({required String className, required int ownerId}) async {
     final wtqClass = WistiqClassEntity(
       id: -1,
       ownerId: ownerId,

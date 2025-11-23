@@ -35,4 +35,9 @@ class WistiqClassRepository implements IWistiqClassRepository {
   Future<List<WistiqClassEntity>> fetchWistiqClasses() async {
     return _wistiqClassBox.values.map((e) => e.toDomainModel()).toList();
   }
+
+  @override
+  Future<void> deleteWistiqClass(int classId) async {
+    return _wistiqClassBox.delete(classId);
+  }
 }

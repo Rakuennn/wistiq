@@ -69,6 +69,7 @@ class _FolderPageState extends ConsumerState<FolderPage> {
                 itemBuilder: (_, i) {
                   final folderItem = list[i];
                   return WistiqClassCard(
+                    classId: folderItem.wtqClassId,
                     className: folderItem.wtqClassName,
                     cardCount: folderItem.cardCount,
                     isFavorite: folderItem.isFavorite,

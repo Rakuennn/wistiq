@@ -44,15 +44,30 @@ class FolderPageViewModel extends AsyncNotifier<List<FolderPageStateModel>> {
 
     userNotifier.addUserEnrollmentClass(
       userId: userData.id,
-      enrolledClasses: [
-        ...userData.enrolledClasses.map((enrolledClass) => enrolledClass.classId),
-        newState.wtqClassId,
-      ],
+      newEnrolledClassesId: newState.wtqClassId,
     );
 
     state.whenOrNull(
       data: (currentList) {
         state = AsyncValue.data([...currentList, newState]);
+      },
+    );
+  }
+
+  Future<void> deleteWTQClass(int classId) async {
+    final userNotifier = ref.read(userNotifierProvider.notifier);
+    final userData = await ref.watch(userNotifierProvider.future);
+    final folderNotifier = ref.read(folderNotifierProvider.notifier);
+
+    await folderNotifier.deleteWistiqClass(classId: classId);
+
+    userNotifier.removeUserEnrollmentClass(userId: userData.id, enrolledClassesId: classId);
+
+    state.whenOrNull(
+      data: (currentList) {
+        state = AsyncValue.data(
+          currentList.where((element) => element.wtqClassId != classId).toList(),
+        );
       },
     );
   }

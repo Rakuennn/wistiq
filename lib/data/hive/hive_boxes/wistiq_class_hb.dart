@@ -1,5 +1,5 @@
 import 'package:hive_ce/hive.dart';
-import 'package:wistiq_project/core/constants/Enum/visibility_level.dart';
+import 'package:wistiq_project/core/Enum/visibility_level.dart';
 import 'package:wistiq_project/core/models/deck_enrollment_model.dart';
 
 class WistiqClassHiveBox with HiveObjectMixin {

@@ -1,10 +1,21 @@
+import 'package:flutter/material.dart';
+
 class WtqDeckEnrollState {
+  final int deckId;
   final String deckName;
   final bool isFavorite;
   final int progressCards;
   final int totalCards;
+  final Widget profileIcon;
 
-  WtqDeckEnrollState(this.deckName, this.isFavorite, this.progressCards, this.totalCards);
+  WtqDeckEnrollState({
+    required this.deckName,
+    required this.isFavorite,
+    required this.progressCards,
+    required this.totalCards,
+    required this.profileIcon,
+    required this.deckId,
+  });
 }
 
 class WtqDeckEnrollListState {

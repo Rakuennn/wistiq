@@ -9,22 +9,18 @@ class AddUserEnrolledClass {
 
   final IUserRepository _userRepository;
 
-  Future<void> call({required int userId, required List<int> enrolledClasses}) async {
+  Future<void> call({required int userId, required int newEnrolledClassesId}) async {
     final user = await _userRepository.fetchUserById(userId);
     if (user == null) return Future.value();
 
-    List<ClassEnrollmentModel> newEnrolledClasses = enrolledClasses
-        .map(
-          (classId) => ClassEnrollmentModel(
-            classId: classId,
-            lastReviewedAt: DateTime.now(),
-            isFavorite: false,
-          ),
-        )
-        .toList();
+    ClassEnrollmentModel newEnrolledClasses = ClassEnrollmentModel(
+      classId: newEnrolledClassesId,
+      lastReviewedAt: DateTime.now(),
+      isFavorite: false,
+    );
 
     UserEntity userEntity = user.copyWith(
-      enrolledClasses: user.enrolledClasses + newEnrolledClasses,
+      enrolledClasses: [...user.enrolledClasses,newEnrolledClasses],
     );
 
     _userRepository.updateUser(userEntity);

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:wistiq_project/core/constants/Enum/visibility_level.dart';
+import 'package:wistiq_project/core/Enum/visibility_level.dart';
 import 'package:wistiq_project/core/models/deck_enrollment_model.dart';
 
 @immutable

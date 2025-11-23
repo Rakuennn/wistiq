@@ -27,6 +27,7 @@ class _TagCardState extends ConsumerState<TagCard> {
     return Padding(
       padding: const EdgeInsets.only(left: 10, right: 10),
       child: wtqPageTagSelectedAsync.when(
+        skipLoadingOnReload: true,
         data: (tagSelectedList) => Wrap(
           spacing: 4,
           runSpacing: 6,
@@ -60,10 +61,8 @@ class _TagCardState extends ConsumerState<TagCard> {
                 showModalBottomSheet(
                   context: context,
                   isScrollControlled: true,
-                  builder: (context) => _TagCreationAndSelectionContent(
-                    wtqClassId: widget.wtqClassId,
-                    tagSelectedList: tagSelectedList,
-                  ),
+                  builder: (context) =>
+                      _TagCreationAndSelectionContent(wtqClassId: widget.wtqClassId),
                 );
               },
               child: Container(
@@ -87,9 +86,8 @@ class _TagCardState extends ConsumerState<TagCard> {
 
 class _TagCreationAndSelectionContent extends ConsumerStatefulWidget {
   final int wtqClassId;
-  final List<WtqPageTagState> tagSelectedList;
 
-  const _TagCreationAndSelectionContent({required this.wtqClassId, required this.tagSelectedList});
+  const _TagCreationAndSelectionContent({required this.wtqClassId});
 
   @override
   ConsumerState<_TagCreationAndSelectionContent> createState() =>
@@ -99,28 +97,6 @@ class _TagCreationAndSelectionContent extends ConsumerStatefulWidget {
 class __TagCreationAndSelectionContentState extends ConsumerState<_TagCreationAndSelectionContent> {
   final TextEditingController _controller = TextEditingController();
 
-  late Set<int> _currentSelectedTagIds; 
-
-  @override
-  void initState() {
-    super.initState();
-    _currentSelectedTagIds = widget.tagSelectedList.map((tag) => tag.tagId).toSet();
-  }
-  
-  @override
-  void didUpdateWidget(covariant _TagCreationAndSelectionContent oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    
-    final newSelectedIds = widget.tagSelectedList.map((tag) => tag.tagId).toSet();
-    
-    if (_currentSelectedTagIds.length != newSelectedIds.length ||
-        !_currentSelectedTagIds.containsAll(newSelectedIds)) {
-      setState(() {
-        _currentSelectedTagIds = newSelectedIds;
-      });
-    }
-  }
-
   @override
   void dispose() {
     _controller.dispose();
@@ -129,109 +105,125 @@ class __TagCreationAndSelectionContentState extends ConsumerState<_TagCreationAn
 
   @override
   Widget build(BuildContext context) {
-    final availableTagsAsync = ref.watch(availableTagsProvider(_currentSelectedTagIds));
     final tagViewModel = ref.read(wistiqClassTagsProvider(widget.wtqClassId).notifier);
+    final wtqPageTagSelectedAsync = ref.watch(wistiqClassTagsProvider(widget.wtqClassId));
+    final availableTagsAsync = ref.watch(availableTagsProvider(widget.wtqClassId));
 
-    return FractionallySizedBox(
-      heightFactor: 0.9,
-      child: Padding(
-        padding: const EdgeInsets.only(left: 32, right: 32, top: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                decoration: const BoxDecoration(
-                  color: Color.fromARGB(134, 158, 158, 158),
-                  borderRadius: BorderRadius.all(Radius.circular(6)),
-                ),
-                height: 4,
-                width: 60,
-              ),
-            ),
-            const SizedBox(height: 12),
-            const Center(
-              child: Text("New Tag", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            ),
-            const SizedBox(height: 16),
-
-            TextField(
-              controller: _controller,
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: const Color.fromARGB(144, 66, 66, 66),
-                suffixIcon: IconButton(
-                  icon: const Icon(Icons.add, color: Colors.white),
-                  onPressed: () {
-                    final newTagName = _controller.text.trim();
-                    if (newTagName.isNotEmpty) {
-                      ref
-                          .read(wistiqClassTagsProvider(widget.wtqClassId).notifier)
-                          .createNewTag(newTagName);
-                      _controller.clear();
-                    }
-                  },
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-                hintText: 'Enter tag name',
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            const Text(
-              "Selected Tags",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: widget.tagSelectedList.map((tag) {
-                return _buildTagChip(tag, true, tagViewModel);
-              }).toList(),
-            ),
-            const SizedBox(height: 24),
-
-            const Text(
-              "Available Tags",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 12),
-
-            Expanded(
-              child: SingleChildScrollView(
-                child: availableTagsAsync.when(
-                  loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (err, stack) => Text('Error loading tags: $err'),
-                  data: (availableTags) {
-                    return Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: availableTags.map((tag) {
-                        return _buildTagChip(tag, false, tagViewModel);
-                      }).toList(),
-                    );
-                  },
+    return SafeArea(
+      child: FractionallySizedBox(
+        heightFactor: 0.9,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 32, right: 32, top: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  decoration: const BoxDecoration(
+                    color: Color.fromARGB(134, 158, 158, 158),
+                    borderRadius: BorderRadius.all(Radius.circular(6)),
+                  ),
+                  height: 4,
+                  width: 60,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+              const Center(
+                child: Text("New Tag", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              ),
+              const SizedBox(height: 16),
+
+              TextField(
+                controller: _controller,
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: const Color.fromARGB(144, 66, 66, 66),
+                  suffixIcon: IconButton(
+                    icon: const Icon(Icons.add, color: Colors.white),
+                    onPressed: () {
+                      final newTagName = _controller.text.trim();
+                      if (newTagName.isNotEmpty) {
+                        ref
+                            .read(wistiqClassTagsProvider(widget.wtqClassId).notifier)
+                            .createNewTag(newTagName);
+                        _controller.clear();
+                      }
+                    },
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  hintText: 'Enter tag name',
+                ),
+              ),
+              const SizedBox(height: 24),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        "Selected Tags",
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(height: 12),
+
+                      wtqPageTagSelectedAsync.when(
+                        skipLoadingOnReload: true,
+                        error: (e, s) => const Center(child: Text("Error loading tags")),
+                        loading: () => const Center(child: CircularProgressIndicator()),
+                        data: (tagSelectedList) {
+                          return Wrap(
+                            spacing: 12,
+                            runSpacing: 12,
+                            children: tagSelectedList.map((tag) {
+                              return _buildTagChip(tag, true, tagViewModel);
+                            }).toList(),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 24),
+
+                      const Text(
+                        "Available Tags",
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(height: 12),
+
+                      availableTagsAsync.when(
+                        skipLoadingOnReload: true,
+                        loading: () => const Center(child: CircularProgressIndicator()),
+                        error: (err, stack) => Text('Error loading tags: $err'),
+                        data: (availableTags) {
+                          return Wrap(
+                            spacing: 12,
+                            runSpacing: 12,
+                            children: availableTags.map((tag) {
+                              return _buildTagChip(tag, false, tagViewModel);
+                            }).toList(),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildTagChip(WtqPageTagState tag, bool isSelected,WistiqClassTagViewModel tagViewModel) {
+  Widget _buildTagChip(WtqPageTagState tag, bool isSelected, WistiqClassTagViewModel tagViewModel) {
     return FilterChip(
       label: Text(tag.tagName),
       onSelected: (val) {
         if (val) {
           tagViewModel.addTagToWtqClass(tag.tagId);
         } else {
-          tagViewModel.removeTag(tag.tagId);
+          tagViewModel.removeWtqClassTag(tag.tagId);
         }
       },
       selected: isSelected,
