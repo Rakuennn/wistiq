@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/presentation/bottom_navigator/nav_shell.dart';
+import 'package:wistiq_project/presentation/view/bottom_navigator/nav_shell.dart';
 import 'package:wistiq_project/data/hive/hive_service.dart';
-import 'package:wistiq_project/domain/notifier/user_notifier.dart';
+import 'package:wistiq_project/presentation/state_controller/user_notifier.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
