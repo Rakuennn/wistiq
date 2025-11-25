@@ -32,6 +32,7 @@ class DeckService {
   Future<void> updateDeck(DeckEntity deck) async {
     return _deckRepository.updateDeck(deck);
   }
+
 }
 
 final deckServiceProvider = Provider<DeckService>((ref) {

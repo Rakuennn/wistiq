@@ -74,6 +74,20 @@ class WistiqClassService {
     );
     await _wistiqClassRepository.updateWistiqClass(updatedWistiqClass);
   }
+
+  Future<void> toggleFavorite({required int deckId, required int wtqId}) async {
+    final wistiqClass = await _wistiqClassRepository.fetchWistiqClassById(wtqId);
+    if (wistiqClass == null) {
+      throw Exception('Wistiq class not found');
+    }
+    final updatedWistiqClass = wistiqClass.copyWith(
+      enrolledDecks: wistiqClass.enrolledDecks
+          .where((element) => element.deckId == deckId)
+          .map((element) => element.copyWith(isFavorite: !element.isFavorite))
+          .toList(),
+    );
+    await _wistiqClassRepository.updateWistiqClass(updatedWistiqClass);
+  }
 }
 
 final wistiqClassServiceProvider = Provider<WistiqClassService>((ref) {

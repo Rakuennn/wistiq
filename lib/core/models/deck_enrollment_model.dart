@@ -10,4 +10,18 @@ class DeckEnrollmentModel {
     required this.lastReviewedAt,
     required this.isFavorite,
   });
+
+  DeckEnrollmentModel copyWith({
+    int? deckId,
+    int? progress,
+    DateTime? lastReviewedAt,
+    bool? isFavorite,
+  }) {
+    return DeckEnrollmentModel(
+      deckId: deckId ?? this.deckId,
+      progress: progress ?? this.progress,
+      lastReviewedAt: lastReviewedAt ?? this.lastReviewedAt,
+      isFavorite: isFavorite ?? this.isFavorite,
+    );
+  }
 }
