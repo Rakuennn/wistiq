@@ -9,9 +9,10 @@ import 'package:wistiq_project/presentation/view/deck/widgets/tag_card.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/word_card.dart';
 
 class DeckPage extends ConsumerWidget {
-  const DeckPage({super.key, required this.deckId});
+  const DeckPage({super.key, required this.deckId, required this.wtqClassId});
 
   final int deckId;
+  final int wtqClassId;
 
   final double sizeBoxHeight = 20.0;
   final double deckNameSize = 18.0;
@@ -21,7 +22,7 @@ class DeckPage extends ConsumerWidget {
   final double tagGap = 4;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final deckState = ref.watch(deckControllerProvider(deckId));
+    final deckState = ref.watch(deckControllerProvider((deckId: deckId, wtqClassId: wtqClassId)));
 
     return Scaffold(
       appBar: DeckAppbar(),

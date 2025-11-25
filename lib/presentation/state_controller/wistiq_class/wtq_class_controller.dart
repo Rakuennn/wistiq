@@ -15,7 +15,6 @@ class WistiqClassController extends AsyncNotifier<WistiqClassEntity> {
   FutureOr<WistiqClassEntity> build() async {
     final wistiqClassService = ref.watch(wistiqClassServiceProvider);
     final fetchWistiqClasses = await wistiqClassService.fetchWistiqClassById(wtqId);
-    ref.read(wtqClassIdProvider.notifier).setId(wtqId);
     return fetchWistiqClasses;
   }
 
@@ -50,6 +49,48 @@ class WistiqClassController extends AsyncNotifier<WistiqClassEntity> {
     ref.invalidateSelf();
   }
 
+  FutureOr<void> addTagToWtqClass(int tagId) async {
+    final wistiqClassService = ref.read(wistiqClassServiceProvider);
+    final currentWtqClass = state.value!;
+
+    if (currentWtqClass.tags.contains(tagId)) return;
+
+    final newTags = [...currentWtqClass.tags, tagId];
+    final updatedWtqClass = currentWtqClass.copyWith(tags: newTags);
+
+    // Optimistic update
+    state = AsyncValue.data(updatedWtqClass);
+
+    try {
+      await wistiqClassService.updateWistiqClass(updatedWtqClass);
+    } catch (e) {
+      // Rollback
+      state = AsyncValue.data(currentWtqClass);
+      rethrow;
+    }
+  }
+
+  FutureOr<void> removeWtqClassTag(int tagId) async {
+    final wistiqClassService = ref.read(wistiqClassServiceProvider);
+    final currentWtqClass = state.value!;
+
+    if (!currentWtqClass.tags.contains(tagId)) return;
+
+    final newTags = currentWtqClass.tags.where((id) => id != tagId).toList();
+    final updatedWtqClass = currentWtqClass.copyWith(tags: newTags);
+
+    // Optimistic update
+    state = AsyncValue.data(updatedWtqClass);
+
+    try {
+      await wistiqClassService.updateWistiqClass(updatedWtqClass);
+    } catch (e) {
+      // Rollback
+      state = AsyncValue.data(currentWtqClass);
+      rethrow;
+    }
+  }
+
   void updateState(WistiqClassEntity newState) {
     state = AsyncValue.data(newState);
   }
@@ -63,16 +104,3 @@ final wistiqClassControllerProvider =
     AsyncNotifierProvider.family<WistiqClassController, WistiqClassEntity, int>(
       WistiqClassController.new,
     );
-
-class WtqClassId extends Notifier<int> {
-  @override
-  int build() {
-    return 0;
-  }
-
-  void setId(int id) {
-    state = id;
-  }
-}
-
-final wtqClassIdProvider = NotifierProvider<WtqClassId, int>(WtqClassId.new);

@@ -208,8 +208,13 @@ class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
                   error: (e, s) =>
                       Scaffold(body: Center(child: Text('fail to fetch Wistiq Deck: $e'))),
                   loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
-                  data: (data) =>
-                      Column(children: [...data.map((e) => WistiqDeckCard(deckData: e))]),
+                  data: (data) => Column(
+                    children: [
+                      ...data.map(
+                        (e) => WistiqDeckCard(deckData: e, wtqClassId: widget.wtqClassId),
+                      ),
+                    ],
+                  ),
                 ),
 
                 SizedBox(height: 100),

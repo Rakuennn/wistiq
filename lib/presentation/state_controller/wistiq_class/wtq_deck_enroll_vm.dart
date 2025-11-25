@@ -12,15 +12,15 @@ class WtqDeckEnrollViewModel extends AsyncNotifier<List<WtqDeckEnrollState>> {
 
   @override
   FutureOr<List<WtqDeckEnrollState>> build() async {
-    final wtqClassData = await ref.watch(wistiqClassControllerProvider(wtqClassId).future);
-    final wtqClassDecksIds = wtqClassData.enrolledDecks.map((e) => e.deckId).toList();
+    final enrolledDecks = await ref.watch(
+      wistiqClassControllerProvider(wtqClassId).selectAsync((data) => data.enrolledDecks),
+    );
+    final wtqClassDecksIds = enrolledDecks.map((e) => e.deckId).toList();
 
     final fetchDecks = await ref.read(deckServiceProvider).fetchDecksByIds(wtqClassDecksIds);
 
     final decks = fetchDecks.map((e) {
-      final wtqClassDeckData = wtqClassData.enrolledDecks.firstWhere(
-        (element) => element.deckId == e.id,
-      );
+      final wtqClassDeckData = enrolledDecks.firstWhere((element) => element.deckId == e.id);
 
       return WtqDeckEnrollState(
         deckId: e.id,

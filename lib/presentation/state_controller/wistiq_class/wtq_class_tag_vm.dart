@@ -12,12 +12,14 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
 
   @override
   Future<List<WtqPageTagState>> build() async {
-    final wistiqClass = await ref.watch(wistiqClassControllerProvider(wtqClassId).future);
+    final wistiqClassTags = await ref.watch(
+      wistiqClassControllerProvider(wtqClassId).selectAsync((data) => data.tags),
+    );
     final allTags = await ref.watch(tagNotifierProvider.future);
 
     final filteredTags = allTags
         .where((t) {
-          return wistiqClass.tags.any((wtqTagId) => wtqTagId == t.id);
+          return wistiqClassTags.any((wtqTagId) => wtqTagId == t.id);
         })
         .map((tag) => WtqPageTagState(tag.id, tag.tagName))
         .toList();
@@ -32,42 +34,12 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
 
   Future<void> addTagToWtqClass(int tagId) async {
     final wtqClassNotifier = ref.read(wistiqClassControllerProvider(wtqClassId).notifier);
-    final currentWtqClass = await ref.read(wistiqClassControllerProvider(wtqClassId).future);
-
-    final prevWtqClassAsync = ref.read(wistiqClassControllerProvider(wtqClassId));
-
-    final newTags = [...currentWtqClass.tags, tagId];
-    final optimisticWtqClass = currentWtqClass.copyWith(tags: newTags);
-
-    wtqClassNotifier.updateState(optimisticWtqClass);
-
-    try {
-      await wtqClassNotifier.updateWistiqClass(optimisticWtqClass);
-    } catch (e) {
-      wtqClassNotifier.rollbackState(prevWtqClassAsync);
-
-      rethrow;
-    }
+    await wtqClassNotifier.addTagToWtqClass(tagId);
   }
 
   Future<void> removeWtqClassTag(int tagId) async {
     final wtqClassNotifier = ref.read(wistiqClassControllerProvider(wtqClassId).notifier);
-    final wtqClass = await ref.read(wistiqClassControllerProvider(wtqClassId).future);
-
-    final prevWtqClassAsync = ref.read(wistiqClassControllerProvider(wtqClassId));
-
-    final newTags = wtqClass.tags.where((element) => element != tagId).toList();
-    final optimisticWtqClass = wtqClass.copyWith(tags: newTags);
-
-    wtqClassNotifier.updateState(optimisticWtqClass);
-
-    try {
-      await wtqClassNotifier.updateWistiqClass(optimisticWtqClass);
-    } catch (e) {
-      wtqClassNotifier.rollbackState(prevWtqClassAsync);
-
-      rethrow;
-    }
+    await wtqClassNotifier.removeWtqClassTag(tagId);
   }
 }
 

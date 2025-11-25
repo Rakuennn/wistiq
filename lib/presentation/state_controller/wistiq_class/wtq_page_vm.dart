@@ -14,7 +14,11 @@ class WtqPageViewModel extends AsyncNotifier<WtqPageState> {
   @override
   Future<WtqPageState> build() async {
     final user = await ref.watch(userControllerProvider.future);
-    final wistiqClassData = await ref.watch(wistiqClassControllerProvider(wtqClassId).future);
+    final wistiqClassData = await ref.watch(
+      wistiqClassControllerProvider(wtqClassId).selectAsync(
+        (data) => (id: data.id, className: data.className, visibilityLevel: data.visibilityLevel),
+      ),
+    );
 
     final wtqEnroll = user.enrolledClasses.firstWhere(
       (enroll) => enroll.classId == wistiqClassData.id,

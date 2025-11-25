@@ -4,8 +4,9 @@ import 'package:wistiq_project/presentation/state_controller/wistiq_class/model/
 
 class WistiqDeckCard extends StatelessWidget {
   final WtqDeckEnrollState deckData;
+  final int wtqClassId;
 
-  const WistiqDeckCard({super.key, required this.deckData});
+  const WistiqDeckCard({super.key, required this.deckData, required this.wtqClassId});
 
   double getProgress() {
     if (deckData.totalCards == 0) {
@@ -23,7 +24,9 @@ class WistiqDeckCard extends StatelessWidget {
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => DeckPage(deckId: deckData.deckId)),
+              MaterialPageRoute(
+                builder: (context) => DeckPage(deckId: deckData.deckId, wtqClassId: wtqClassId),
+              ),
             );
           },
           splashFactory: InkRipple.splashFactory,

@@ -8,20 +8,23 @@ import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_cl
 
 class DeckController extends AsyncNotifier<DeckControllerModel> {
   final int deckId;
+  final int wtqClassId;
 
-  DeckController(this.deckId);
+  DeckController(({int deckId, int wtqClassId}) args)
+    : deckId = args.deckId,
+      wtqClassId = args.wtqClassId;
 
   @override
   FutureOr<DeckControllerModel> build() async {
     final deckService = ref.watch(deckServiceProvider);
-    final wtqClassId = ref.read(wtqClassIdProvider);
-    final wtqControllerData = await ref.read(wistiqClassControllerProvider(wtqClassId).future);
+    final enrollData = await ref.watch(
+      wistiqClassControllerProvider(
+        wtqClassId,
+      ).selectAsync((data) => data.enrolledDecks.firstWhere((element) => element.deckId == deckId)),
+    );
 
     final deckData = await deckService.fetchDeckById(deckId);
     final userData = await ref.read(userControllerProvider.future);
-    final enrollData = wtqControllerData.enrolledDecks.firstWhere(
-      (element) => element.deckId == deckId,
-    );
 
     return DeckControllerModel(
       deckId: deckId,
@@ -42,5 +45,8 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
 }
 
 final deckControllerProvider =
-    AsyncNotifierProvider.family<DeckController, DeckControllerModel, int>(DeckController.new);
-
+    AsyncNotifierProvider.family<
+      DeckController,
+      DeckControllerModel,
+      ({int deckId, int wtqClassId})
+    >(DeckController.new);
