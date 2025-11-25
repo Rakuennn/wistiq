@@ -9,7 +9,9 @@ import 'package:wistiq_project/presentation/view/deck/widgets/tag_card.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/word_card.dart';
 
 class DeckPage extends ConsumerWidget {
-  const DeckPage({super.key});
+  const DeckPage({super.key, required this.deckId});
+
+  final int deckId;
 
   final double sizeBoxHeight = 20.0;
   final double deckNameSize = 18.0;
@@ -19,7 +21,7 @@ class DeckPage extends ConsumerWidget {
   final double tagGap = 4;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final toggleStarIcon = ref.watch(starIconProvider);
+    final deckState = ref.watch(deckControllerProvider(deckId));
 
     return Scaffold(
       appBar: DeckAppbar(),
@@ -32,10 +34,7 @@ class DeckPage extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: Assets.icons.navButtomIcons.decksOutlineIcon.svg(
-                      colorFilter: const ColorFilter.mode(
-                        Colors.white,
-                        BlendMode.srcIn,
-                      ),
+                      colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
                       width: deckIconSize,
                       height: deckIconSize,
                     ),
@@ -45,21 +44,15 @@ class DeckPage extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          "Deck Name",
-                          style: TextStyle(fontSize: deckNameSize),
-                        ),
-                        Text(
-                          "Author Name",
-                          style: TextStyle(fontSize: authorNameSize),
-                        ),
+                        Text("Deck Name", style: TextStyle(fontSize: deckNameSize)),
+                        Text("Author Name", style: TextStyle(fontSize: authorNameSize)),
                       ],
                     ),
                   ),
-                  IconButton(
-                    onPressed: () => ref.read(starIconProvider), //TODO load actual data
-                    icon: Icon(toggleStarIcon ? Icons.star : Icons.star_border),
-                  ),
+                  // IconButton(
+                  //   onPressed: () => ref.read(starIconProvider), //TODO load actual data
+                  //   icon: Icon(toggleStarIcon ? Icons.star : Icons.star_border),
+                  // ),
                 ],
               ),
               SizedBox(height: sizeBoxHeight),
@@ -91,11 +84,7 @@ class DeckPage extends ConsumerWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  StatusCard(
-                    number: 100,
-                    status: "New",
-                    borderColor: Colors.white,
-                  ),
+                  StatusCard(number: 100, status: "New", borderColor: Colors.white),
                   StatusCard(
                     number: 75,
                     status: "Learning",
@@ -126,9 +115,7 @@ class DeckPage extends ConsumerWidget {
                 height: 37,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    IconButton(icon: Icon(Icons.sort), onPressed: () {}),
-                  ],
+                  children: [IconButton(icon: Icon(Icons.sort), onPressed: () {})],
                 ),
               ),
               Padding(
@@ -145,7 +132,7 @@ class DeckPage extends ConsumerWidget {
                   ),
                 ),
               ),
-              WordCard(word: '', meaning: '', cardColor: Colors.white,),
+              WordCard(word: '', meaning: '', cardColor: Colors.white),
             ],
           ),
         ),

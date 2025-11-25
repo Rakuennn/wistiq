@@ -21,7 +21,10 @@ class WistiqDeckCard extends StatelessWidget {
       child: Material(
         child: InkWell(
           onTap: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const DeckPage()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => DeckPage(deckId: deckData.deckId)),
+            );
           },
           splashFactory: InkRipple.splashFactory,
           borderRadius: BorderRadius.all(Radius.circular(25)),

@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/domain/service/wistiq_class_service.dart';
 import 'package:wistiq_project/presentation/state_controller/tag/tag_controller.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/model/wtq_tag_state.dart';
+import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_class_controller.dart';
 
 class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
   final int wtqClassId;
@@ -12,10 +12,8 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
 
   @override
   Future<List<WtqPageTagState>> build() async {
-    final wistiqClassService = ref.watch(wistiqClassServiceProvider);
+    final wistiqClass = await ref.watch(wistiqClassControllerProvider(wtqClassId).future);
     final allTags = await ref.watch(tagNotifierProvider.future);
-
-    final wistiqClass = await wistiqClassService.fetchWistiqClassById(wtqClassId);
 
     final filteredTags = allTags
         .where((t) {
@@ -33,29 +31,43 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
   }
 
   Future<void> addTagToWtqClass(int tagId) async {
-    final wistiqClassService = ref.read(wistiqClassServiceProvider);
-    final currentWtqClass = await wistiqClassService.fetchWistiqClassById(wtqClassId);
+    final wtqClassNotifier = ref.read(wistiqClassControllerProvider(wtqClassId).notifier);
+    final currentWtqClass = await ref.read(wistiqClassControllerProvider(wtqClassId).future);
 
-    if (currentWtqClass.tags.contains(tagId)) return;
+    final prevWtqClassAsync = ref.read(wistiqClassControllerProvider(wtqClassId));
 
     final newTags = [...currentWtqClass.tags, tagId];
-    final updatedWtqClass = currentWtqClass.copyWith(tags: newTags);
+    final optimisticWtqClass = currentWtqClass.copyWith(tags: newTags);
 
-    await wistiqClassService.updateWistiqClass(updatedWtqClass);
-    ref.invalidateSelf();
+    wtqClassNotifier.updateState(optimisticWtqClass);
+
+    try {
+      await wtqClassNotifier.updateWistiqClass(optimisticWtqClass);
+    } catch (e) {
+      wtqClassNotifier.rollbackState(prevWtqClassAsync);
+
+      rethrow;
+    }
   }
 
   Future<void> removeWtqClassTag(int tagId) async {
-    final wistiqClassService = ref.read(wistiqClassServiceProvider);
-    final currentWtqClass = await wistiqClassService.fetchWistiqClassById(wtqClassId);
+    final wtqClassNotifier = ref.read(wistiqClassControllerProvider(wtqClassId).notifier);
+    final wtqClass = await ref.read(wistiqClassControllerProvider(wtqClassId).future);
 
-    if (!currentWtqClass.tags.contains(tagId)) return;
+    final prevWtqClassAsync = ref.read(wistiqClassControllerProvider(wtqClassId));
 
-    final newTags = currentWtqClass.tags.where((id) => id != tagId).toList();
-    final updatedWtqClass = currentWtqClass.copyWith(tags: newTags);
+    final newTags = wtqClass.tags.where((element) => element != tagId).toList();
+    final optimisticWtqClass = wtqClass.copyWith(tags: newTags);
 
-    await wistiqClassService.updateWistiqClass(updatedWtqClass);
-    ref.invalidateSelf();
+    wtqClassNotifier.updateState(optimisticWtqClass);
+
+    try {
+      await wtqClassNotifier.updateWistiqClass(optimisticWtqClass);
+    } catch (e) {
+      wtqClassNotifier.rollbackState(prevWtqClassAsync);
+
+      rethrow;
+    }
   }
 }
 

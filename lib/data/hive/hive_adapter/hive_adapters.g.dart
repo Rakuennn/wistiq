@@ -110,7 +110,7 @@ class DeckHiveBoxAdapter extends TypeAdapter<DeckHiveBox> {
       deckName: fields[1] as String,
       deckCards: (fields[2] as List).cast<DeckCardModel>(),
       tags: (fields[3] as List).cast<int>(),
-      visibility: fields[4] as VisibilityLevel,
+      visibilityLevel: fields[5] as VisibilityLevel,
     );
   }
 
@@ -126,8 +126,8 @@ class DeckHiveBoxAdapter extends TypeAdapter<DeckHiveBox> {
       ..write(obj.deckCards)
       ..writeByte(3)
       ..write(obj.tags)
-      ..writeByte(4)
-      ..write(obj.visibility);
+      ..writeByte(5)
+      ..write(obj.visibilityLevel);
   }
 
   @override

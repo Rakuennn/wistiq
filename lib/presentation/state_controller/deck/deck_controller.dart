@@ -1,34 +1,46 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/domain/entities/deck_entity.dart';
 import 'package:wistiq_project/domain/service/deck_service.dart';
+import 'package:wistiq_project/presentation/state_controller/deck/model/deck_controller_model.dart';
+import 'package:wistiq_project/presentation/state_controller/user_controller.dart';
+import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_class_controller.dart';
 
-class DeckNotifier extends AsyncNotifier<DeckEntity> {
+class DeckController extends AsyncNotifier<DeckControllerModel> {
   final int deckId;
-  DeckNotifier(this.deckId);
+
+  DeckController(this.deckId);
 
   @override
-  FutureOr<DeckEntity> build() async {
+  FutureOr<DeckControllerModel> build() async {
     final deckService = ref.watch(deckServiceProvider);
-    return await deckService.fetchDeckById(deckId);
+    final wtqClassId = ref.read(wtqClassIdProvider);
+    final wtqControllerData = await ref.read(wistiqClassControllerProvider(wtqClassId).future);
+
+    final deckData = await deckService.fetchDeckById(deckId);
+    final userData = await ref.read(userControllerProvider.future);
+    final enrollData = wtqControllerData.enrolledDecks.firstWhere(
+      (element) => element.deckId == deckId,
+    );
+
+    return DeckControllerModel(
+      deckId: deckId,
+      deckName: deckData.deckName,
+      isFavorite: enrollData.isFavorite,
+      authorName: userData.name,
+      visibilityLevel: deckData.visibilityLevel,
+    );
   }
 
-  FutureOr<void> updateDeck(DeckEntity deck) async {
-    await ref.read(deckServiceProvider).updateDeck(deck);
-  }
-
-  void updateState(DeckEntity newState) {
+  void updateState(DeckControllerModel newState) {
     state = AsyncValue.data(newState);
   }
 
-  void rollbackState(AsyncValue<DeckEntity> prevState) {
+  void rollbackState(AsyncValue<DeckControllerModel> prevState) {
     state = prevState;
   }
 }
 
-final deckNotifierProvider = AsyncNotifierProvider.family<DeckNotifier, DeckEntity, int>(
-  DeckNotifier.new,
-);
+final deckControllerProvider =
+    AsyncNotifierProvider.family<DeckController, DeckControllerModel, int>(DeckController.new);
 
-final Provider<bool> starIconProvider = Provider<bool>((ref) => false);

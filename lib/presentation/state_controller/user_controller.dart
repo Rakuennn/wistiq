@@ -5,7 +5,7 @@ import 'package:wistiq_project/domain/entities/user_entity.dart';
 import 'package:wistiq_project/domain/service/user_service.dart';
 
 // Single Source of Truth
-class UserNotifier extends AsyncNotifier<UserEntity> {
+class UserController extends AsyncNotifier<UserEntity> {
   @override
   FutureOr<UserEntity> build() async {
     final userService = ref.watch(userServiceProvider);
@@ -64,4 +64,6 @@ class UserNotifier extends AsyncNotifier<UserEntity> {
   }
 }
 
-final userNotifierProvider = AsyncNotifierProvider<UserNotifier, UserEntity>(UserNotifier.new);
+final userControllerProvider = AsyncNotifierProvider<UserController, UserEntity>(
+  UserController.new,
+);

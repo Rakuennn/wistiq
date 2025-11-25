@@ -9,7 +9,7 @@ class DeckEntity {
   final String deckName;
   final List<DeckCardModel> deckCards;
   final List<int> tags;
-  final VisibilityLevel visibility;
+  final VisibilityLevel visibilityLevel;
 
   const DeckEntity({
     required this.id,
@@ -17,6 +17,6 @@ class DeckEntity {
     required this.deckName,
     required this.deckCards,
     required this.tags,
-    required this.visibility,
+    required this.visibilityLevel,
   });
 }

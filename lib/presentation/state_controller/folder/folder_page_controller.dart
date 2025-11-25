@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/domain/service/wistiq_class_service.dart';
-import 'package:wistiq_project/presentation/state_controller/user_notifier.dart';
+import 'package:wistiq_project/presentation/state_controller/user_controller.dart';
 import 'package:wistiq_project/presentation/state_controller/folder/model/folder_page_sm.dart';
 
 class FolderPageController extends AsyncNotifier<List<FolderPageStateModel>> {
   @override
   FutureOr<List<FolderPageStateModel>> build() async {
-    final userData = await ref.watch(userNotifierProvider.future);
+    final userData = await ref.watch(userControllerProvider.future);
     final wistiqClassService = ref.read(wistiqClassServiceProvider);
     final folderData = await wistiqClassService.fetchWistiqClasses();
 
@@ -27,8 +27,8 @@ class FolderPageController extends AsyncNotifier<List<FolderPageStateModel>> {
   }
 
   Future<void> createNewWTQClass(String className) async {
-    final userNotifier = ref.read(userNotifierProvider.notifier);
-    final userData = await ref.read(userNotifierProvider.future);
+    final userNotifier = ref.read(userControllerProvider.notifier);
+    final userData = await ref.read(userControllerProvider.future);
     final wistiqClassService = ref.read(wistiqClassServiceProvider);
 
     final int newClassId = await wistiqClassService.createWistiqClass(
@@ -56,8 +56,8 @@ class FolderPageController extends AsyncNotifier<List<FolderPageStateModel>> {
   }
 
   Future<void> deleteWTQClass(int classId) async {
-    final userNotifier = ref.read(userNotifierProvider.notifier);
-    final userData = await ref.read(userNotifierProvider.future);
+    final userNotifier = ref.read(userControllerProvider.notifier);
+    final userData = await ref.read(userControllerProvider.future);
     final wistiqClassService = ref.read(wistiqClassServiceProvider);
 
     await wistiqClassService.deleteWistiqClass(classId: classId);

@@ -7,7 +7,7 @@ extension DeckMapper on DeckEntity {
       ownerId: ownerId,
       tags: tags,
       deckName: deckName,
-      visibility: visibility,
+      visibilityLevel: visibilityLevel,
       deckCards: deckCards,
     );
   }
@@ -20,7 +20,7 @@ extension HiveDeckMapper on DeckHiveBox {
       ownerId: ownerId,
       tags: tags,
       deckName: deckName,
-      visibility: visibility,
+      visibilityLevel: visibilityLevel,
       deckCards: deckCards,
     );
   }

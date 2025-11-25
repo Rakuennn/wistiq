@@ -9,14 +9,14 @@ class DeckService {
 
   DeckService(this._deckRepository);
 
-  Future<int> createDeck(String newDeckName, int ownerId) async {
+  Future<int> createDeck({required String newDeckName, required int ownerId}) async {
     DeckEntity newDeck = DeckEntity(
       id: -1,
       ownerId: ownerId,
       deckName: newDeckName,
       deckCards: [],
       tags: [],
-      visibility: VisibilityLevel.PRIVATE,
+      visibilityLevel: VisibilityLevel.PRIVATE,
     );
     return _deckRepository.createDeck(newDeck);
   }

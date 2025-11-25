@@ -7,13 +7,13 @@ class DeckHiveBox with HiveObjectMixin{
   final String deckName;
   final List<DeckCardModel> deckCards;
   final List<int> tags;
-  final VisibilityLevel visibility;
+  final VisibilityLevel visibilityLevel;
   
   DeckHiveBox({
     required this.ownerId,
     required this.deckName,
     required this.deckCards,
     required this.tags,
-    required this.visibility,
+    required this.visibilityLevel,
   });
 }

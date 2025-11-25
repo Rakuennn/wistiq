@@ -31,7 +31,7 @@ types:
         index: 4
   DeckHiveBox:
     typeId: 2
-    nextIndex: 5
+    nextIndex: 6
     fields:
       ownerId:
         index: 0
@@ -41,8 +41,8 @@ types:
         index: 2
       tags:
         index: 3
-      visibility:
-        index: 4
+      visibilityLevel:
+        index: 5
   TagHiveBox:
     typeId: 3
     nextIndex: 1
