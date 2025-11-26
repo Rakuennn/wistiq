@@ -38,15 +38,18 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
 
   FutureOr<void> toggleFavorite() async {
     final wtqClassService = ref.read(wistiqClassServiceProvider);
-    await wtqClassService.toggleFavorite(deckId: deckId, wtqId: wtqClassId);
-  }
-
-  void updateState(DeckControllerModel newState) {
+    final enrollData = await wtqClassService.toggleFavorite(deckId: deckId, wtqId: wtqClassId);
+    final deckData = await ref.read(deckServiceProvider).fetchDeckById(deckId);
+    final userData  = await ref.read(userControllerProvider.future);
+    
+    final newState = DeckControllerModel(
+      deckId: deckId,
+      deckName: deckData.deckName,
+      isFavorite: enrollData.isFavorite,
+      authorName: userData.name,
+      visibilityLevel: deckData.visibilityLevel,
+    );
     state = AsyncValue.data(newState);
-  }
-
-  void rollbackState(AsyncValue<DeckControllerModel> prevState) {
-    state = prevState;
   }
 }
 

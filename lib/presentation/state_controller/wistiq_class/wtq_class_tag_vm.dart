@@ -15,7 +15,7 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
     final wistiqClassTags = await ref.watch(
       wistiqClassControllerProvider(wtqClassId).selectAsync((data) => data.tags),
     );
-    final allTags = await ref.watch(tagNotifierProvider.future);
+    final allTags = await ref.watch(tagControllerProvider.future);
 
     final filteredTags = allTags
         .where((t) {
@@ -28,7 +28,7 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
   }
 
   Future<void> createNewTag(String name) async {
-    final tagNotifier = ref.read(tagNotifierProvider.notifier);
+    final tagNotifier = ref.read(tagControllerProvider.notifier);
     await tagNotifier.createTag(name: name);
   }
 
@@ -61,7 +61,7 @@ final availableTagsProvider = FutureProvider.family<List<WtqPageTagState>, int>(
   wtqClassId,
 ) async {
   final selectedTagIds = ref.watch(selectedTagIdsSetProvider(wtqClassId));
-  final allTags = await ref.watch(tagNotifierProvider.future);
+  final allTags = await ref.watch(tagControllerProvider.future);
 
   return allTags
       .map((tag) => WtqPageTagState(tag.id, tag.tagName))

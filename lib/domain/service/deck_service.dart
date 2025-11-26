@@ -33,6 +33,19 @@ class DeckService {
     return _deckRepository.updateDeck(deck);
   }
 
+  Future<DeckEntity> addTagToDeck(int deckId, int tagId) async {
+    DeckEntity deck = await fetchDeckById(deckId);
+    deck.tags.add(tagId);
+    await _deckRepository.updateDeck(deck);
+    return deck;
+  }
+
+  Future<DeckEntity> removeTagFromDeck(int deckId, int tagId) async {
+    DeckEntity deck = await fetchDeckById(deckId);
+    deck.tags.remove(tagId);
+    await _deckRepository.updateDeck(deck);
+    return deck;
+  }
 }
 
 final deckServiceProvider = Provider<DeckService>((ref) {

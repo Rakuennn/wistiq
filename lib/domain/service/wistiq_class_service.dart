@@ -75,7 +75,7 @@ class WistiqClassService {
     await _wistiqClassRepository.updateWistiqClass(updatedWistiqClass);
   }
 
-  Future<void> toggleFavorite({required int deckId, required int wtqId}) async {
+  Future<DeckEnrollmentModel> toggleFavorite({required int deckId, required int wtqId}) async {
     final wistiqClass = await _wistiqClassRepository.fetchWistiqClassById(wtqId);
     if (wistiqClass == null) {
       throw Exception('Wistiq class not found');
@@ -87,6 +87,7 @@ class WistiqClassService {
           .toList(),
     );
     await _wistiqClassRepository.updateWistiqClass(updatedWistiqClass);
+    return updatedWistiqClass.enrolledDecks.firstWhere((element) => element.deckId == deckId);
   }
 }
 

@@ -1,0 +1,14 @@
+class CardEntity {
+  final int id;
+  final String font;
+  final String back;
+  final String hint;
+
+  CardEntity({
+    required this.id,
+    required this.font,
+    required this.back,
+    required this.hint,
+  });
+  
+}

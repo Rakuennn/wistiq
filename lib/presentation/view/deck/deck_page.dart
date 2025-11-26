@@ -67,30 +67,9 @@ class DeckPage extends ConsumerWidget {
                   ],
                 ),
                 SizedBox(height: sizeBoxHeight),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10, right: 10),
-                  child: Row(
-                    children: [
-                      TagCard(text: "tag1"),
-                      SizedBox(width: tagGap),
-                      TagCard(text: "tag1"),
-                      SizedBox(width: tagGap),
-                      TagCard(text: "tag1"),
-                      SizedBox(width: tagGap),
-                      GestureDetector(
-                        child: Container(
-                          height: 28,
-                          width: 48,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(8)),
-                            border: Border.all(color: Colors.white),
-                          ),
-                          child: Center(child: Icon(Icons.add)),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+
+                TagCard(deckId: deckId),
+
                 SizedBox(height: sizeBoxHeight),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -143,7 +122,7 @@ class DeckPage extends ConsumerWidget {
                     ),
                   ),
                 ),
-                WordCard(word: '', meaning: '', cardColor: Colors.white),
+                WordCard(word: 'word', meaning: 'meaning', cardColor: Colors.white),
               ],
             ),
           ),
