@@ -99,7 +99,32 @@ class WistiqClassController extends AsyncNotifier<WistiqClassEntity> {
     state = prevState;
   }
 
-  void refetch(){
+  FutureOr<void> toggleDeckFavorite({required int deckId}) async {
+    final wistiqClassService = ref.read(wistiqClassServiceProvider);
+    final currentWtqClass = state.value!;
+
+    final updatedEnrolledDecks = currentWtqClass.enrolledDecks.map((deck) {
+      if (deck.deckId == deckId) {
+        return deck.copyWith(isFavorite: !deck.isFavorite);
+      }
+      return deck;
+    }).toList();
+
+    final updatedWtqClass = currentWtqClass.copyWith(enrolledDecks: updatedEnrolledDecks);
+
+    // Optimistic update
+    state = AsyncValue.data(updatedWtqClass);
+
+    try {
+      await wistiqClassService.toggleFavorite(deckId: deckId, wtqId: wtqId);
+    } catch (e) {
+      // Rollback
+      state = AsyncValue.data(currentWtqClass);
+      rethrow;
+    }
+  }
+
+  void refetch() {
     ref.invalidateSelf();
   }
 }

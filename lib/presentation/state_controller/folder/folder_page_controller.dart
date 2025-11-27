@@ -33,25 +33,21 @@ class FolderPageController extends AsyncNotifier<List<FolderPageStateModel>> {
   }
 
   Future<void> createNewWTQClass(String className) async {
-    final userNotifier = ref.read(userControllerProvider.notifier);
     final userData = await ref.read(userControllerProvider.future);
     final wistiqClassService = ref.read(wistiqClassServiceProvider);
 
-    final int newClassId = await wistiqClassService.createWistiqClass(
+    final int newClassId = await wistiqClassService.createWistiqClassAndEnroll(
       className: className,
       ownerId: userData.id,
     );
+
+    ref.invalidate(userControllerProvider);
 
     final newState = FolderPageStateModel(
       cardCount: 0,
       wtqClassId: newClassId,
       wtqClassName: className,
       isFavorite: false,
-    );
-
-    userNotifier.addUserEnrollmentClass(
-      userId: userData.id,
-      newEnrolledClassesId: newState.wtqClassId,
     );
 
     state.whenOrNull(
@@ -62,13 +58,12 @@ class FolderPageController extends AsyncNotifier<List<FolderPageStateModel>> {
   }
 
   Future<void> deleteWTQClass(int classId) async {
-    final userNotifier = ref.read(userControllerProvider.notifier);
     final userData = await ref.read(userControllerProvider.future);
     final wistiqClassService = ref.read(wistiqClassServiceProvider);
 
-    await wistiqClassService.deleteWistiqClass(classId: classId);
+    await wistiqClassService.deleteWistiqClassAndUnenroll(classId: classId, userId: userData.id);
 
-    userNotifier.removeUserEnrollmentClass(userId: userData.id, enrolledClassesId: classId);
+    ref.invalidate(userControllerProvider);
 
     state.whenOrNull(
       data: (currentList) {
