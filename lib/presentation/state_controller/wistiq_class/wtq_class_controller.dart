@@ -98,9 +98,14 @@ class WistiqClassController extends AsyncNotifier<WistiqClassEntity> {
   void rollbackState(AsyncValue<WistiqClassEntity> prevState) {
     state = prevState;
   }
+
+  void refetch(){
+    ref.invalidateSelf();
+  }
 }
 
 final wistiqClassControllerProvider =
     AsyncNotifierProvider.family<WistiqClassController, WistiqClassEntity, int>(
+      isAutoDispose: true,
       WistiqClassController.new,
     );

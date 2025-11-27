@@ -12,8 +12,8 @@ class CardRepository extends ICardRepository {
   CardRepository({required this.cardBox});
 
   @override
-  Future<void> createCard(CardEntity card) async {
-    await cardBox.add(card.toHiveModel());
+  Future<int> createCard(CardEntity card) async {
+    return await cardBox.add(card.toHiveModel());
   }
 
   @override

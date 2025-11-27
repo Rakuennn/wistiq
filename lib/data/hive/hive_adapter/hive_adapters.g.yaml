@@ -51,14 +51,14 @@ types:
         index: 0
   CardHiveBox:
     typeId: 4
-    nextIndex: 3
+    nextIndex: 4
     fields:
-      front:
-        index: 0
       back:
         index: 1
       hint:
         index: 2
+      font:
+        index: 3
   CardStatus:
     typeId: 5
     nextIndex: 3

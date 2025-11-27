@@ -16,9 +16,8 @@ class CardService {
     return await cardRepository.fetchCardByIds(ids);
   }
 
-  Future<CardEntity> createCard(CardEntity card) async {
-    await cardRepository.createCard(card);
-    return card;
+  Future<int> createCard({required String font, required String back, required String hint}) async {
+    return await cardRepository.createCard(CardEntity(id: -1, font: font, back: back, hint: hint));
   }
 }
 

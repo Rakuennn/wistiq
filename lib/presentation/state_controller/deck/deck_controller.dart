@@ -40,8 +40,8 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
     final wtqClassService = ref.read(wistiqClassServiceProvider);
     final enrollData = await wtqClassService.toggleFavorite(deckId: deckId, wtqId: wtqClassId);
     final deckData = await ref.read(deckServiceProvider).fetchDeckById(deckId);
-    final userData  = await ref.read(userControllerProvider.future);
-    
+    final userData = await ref.read(userControllerProvider.future);
+
     final newState = DeckControllerModel(
       deckId: deckId,
       deckName: deckData.deckName,
@@ -58,4 +58,4 @@ final deckControllerProvider =
       DeckController,
       DeckControllerModel,
       ({int deckId, int wtqClassId})
-    >(DeckController.new);
+    >(isAutoDispose: true, DeckController.new);

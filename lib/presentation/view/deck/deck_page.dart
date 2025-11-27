@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/resources/gen/assets.gen.dart';
+import 'package:wistiq_project/presentation/state_controller/deck/deck_card_state.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/deck_appbar.dart';
 import 'package:wistiq_project/core/widgets/dashed_border.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/deck_controller.dart';
@@ -8,7 +9,7 @@ import 'package:wistiq_project/presentation/view/deck/widgets/status_card.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/tag_card.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/word_card.dart';
 
-class DeckPage extends ConsumerWidget {
+class DeckPage extends ConsumerStatefulWidget {
   const DeckPage({super.key, required this.deckId, required this.wtqClassId});
 
   final int deckId;
@@ -21,8 +22,33 @@ class DeckPage extends ConsumerWidget {
   final double buttonFontSize = 18;
   final double tagGap = 4;
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final deckState = ref.watch(deckControllerProvider((deckId: deckId, wtqClassId: wtqClassId)));
+  ConsumerState<DeckPage> createState() => _DeckPageState();
+}
+
+class _DeckPageState extends ConsumerState<DeckPage> {
+  late final TextEditingController _fontCardCtrl;
+  late final TextEditingController _backCardCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _fontCardCtrl = TextEditingController();
+    _backCardCtrl = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _fontCardCtrl.dispose();
+    _backCardCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final deckState = ref.watch(
+      deckControllerProvider((deckId: widget.deckId, wtqClassId: widget.wtqClassId)),
+    );
+    final deckCardState = ref.watch(deckCardStateProvider(widget.deckId));
 
     return Scaffold(
       appBar: DeckAppbar(),
@@ -39,8 +65,8 @@ class DeckPage extends ConsumerWidget {
                     Expanded(
                       child: Assets.icons.navButtomIcons.decksOutlineIcon.svg(
                         colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-                        width: deckIconSize,
-                        height: deckIconSize,
+                        width: widget.deckIconSize,
+                        height: widget.deckIconSize,
                       ),
                     ),
                     Expanded(
@@ -48,8 +74,11 @@ class DeckPage extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(deckData.deckName, style: TextStyle(fontSize: deckNameSize)),
-                          Text(deckData.authorName, style: TextStyle(fontSize: authorNameSize)),
+                          Text(deckData.deckName, style: TextStyle(fontSize: widget.deckNameSize)),
+                          Text(
+                            deckData.authorName,
+                            style: TextStyle(fontSize: widget.authorNameSize),
+                          ),
                         ],
                       ),
                     ),
@@ -57,8 +86,8 @@ class DeckPage extends ConsumerWidget {
                       onPressed: () => ref
                           .read(
                             deckControllerProvider((
-                              deckId: deckId,
-                              wtqClassId: wtqClassId,
+                              deckId: widget.deckId,
+                              wtqClassId: widget.wtqClassId,
                             )).notifier,
                           )
                           .toggleFavorite(),
@@ -66,11 +95,11 @@ class DeckPage extends ConsumerWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: sizeBoxHeight),
+                SizedBox(height: widget.sizeBoxHeight),
 
-                TagCard(deckId: deckId),
+                TagCard(deckId: widget.deckId),
 
-                SizedBox(height: sizeBoxHeight),
+                SizedBox(height: widget.sizeBoxHeight),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -87,7 +116,7 @@ class DeckPage extends ConsumerWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: sizeBoxHeight),
+                SizedBox(height: widget.sizeBoxHeight),
                 Container(
                   width: 319,
                   height: 36.99,
@@ -110,19 +139,85 @@ class DeckPage extends ConsumerWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.all(8),
-                  child: Container(
-                    decoration: const BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(25)),
-                    ),
-                    width: 336,
-                    height: 71,
-                    child: DashedBorder(
-                      dashArray: const [8, 4],
-                      child: Center(child: Icon(Icons.add)),
+                  child: GestureDetector(
+                    onTap: () {
+                      _backCardCtrl.clear();
+                      _fontCardCtrl.clear();
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            title: const Text("Create card"),
+                            content: Column(
+                              children: [
+                                TextField(
+                                  controller: _fontCardCtrl,
+                                  decoration: const InputDecoration(
+                                    border: OutlineInputBorder(),
+                                    labelText: "font",
+                                  ),
+                                ),
+                                TextField(
+                                  controller: _backCardCtrl,
+                                  decoration: const InputDecoration(
+                                    border: OutlineInputBorder(),
+                                    labelText: "back",
+                                  ),
+                                ),
+                              ],
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: const Text("Cancel"),
+                              ),
+                              TextButton(
+                                onPressed: () {
+                                  final font = _fontCardCtrl.text.trim();
+                                  final back = _backCardCtrl.text.trim();
+
+                                  ref
+                                      .read(deckCardStateProvider(widget.deckId).notifier)
+                                      .createCard(font: font, back: back);
+                                  Navigator.pop(context);
+                                },
+                                child: const Text("Create"),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(25)),
+                      ),
+                      width: 336,
+                      height: 71,
+                      child: DashedBorder(
+                        dashArray: const [8, 4],
+                        child: Center(child: Icon(Icons.add)),
+                      ),
                     ),
                   ),
                 ),
-                WordCard(word: 'word', meaning: 'meaning', cardColor: Colors.white),
+                deckCardState.when(
+                  skipLoadingOnReload: true,
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (error, stackTrace) => Center(child: Text(error.toString())),
+                  data: (data) => Column(
+                    children: [
+                      ...data.map(
+                        (e) => WordCard(
+                          font: e.font,
+                          back: e.back,
+                          cardColor: Colors.white,
+                          isFavorite: e.isFavorite,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

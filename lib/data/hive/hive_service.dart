@@ -18,6 +18,7 @@ class HiveService {
       Hive.openBox<WistiqClassHiveBox>(HiveBox.wistiqClass),
       Hive.openBox<DeckHiveBox>(HiveBox.deck),
       Hive.openBox<TagHiveBox>(HiveBox.tag),
+      Hive.openBox<CardHiveBox>(HiveBox.card)
     ]);
   }
 }

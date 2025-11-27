@@ -11,7 +11,6 @@ class WistiqClassEntity {
   final List<int> tags;
   final VisibilityLevel visibilityLevel;
 
-  
   const WistiqClassEntity({
     required this.id,
     required this.ownerId,
@@ -20,7 +19,7 @@ class WistiqClassEntity {
     required this.tags,
     required this.visibilityLevel,
   });
-  
+
   WistiqClassEntity copyWith({
     int? id,
     int? ownerId,
@@ -38,5 +37,4 @@ class WistiqClassEntity {
       visibilityLevel: visibilityLevel ?? this.visibilityLevel,
     );
   }
-  
 }

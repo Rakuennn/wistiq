@@ -184,7 +184,7 @@ class CardHiveBoxAdapter extends TypeAdapter<CardHiveBox> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return CardHiveBox(
-      front: fields[0] as String,
+      font: fields[3] as String,
       back: fields[1] as String,
       hint: fields[2] as String,
     );
@@ -194,12 +194,12 @@ class CardHiveBoxAdapter extends TypeAdapter<CardHiveBox> {
   void write(BinaryWriter writer, CardHiveBox obj) {
     writer
       ..writeByte(3)
-      ..writeByte(0)
-      ..write(obj.front)
       ..writeByte(1)
       ..write(obj.back)
       ..writeByte(2)
-      ..write(obj.hint);
+      ..write(obj.hint)
+      ..writeByte(3)
+      ..write(obj.font);
   }
 
   @override
