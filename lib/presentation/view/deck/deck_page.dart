@@ -56,6 +56,7 @@ class _DeckPageState extends ConsumerState<DeckPage> {
         child: Padding(
           padding: const EdgeInsets.only(left: 16, right: 16),
           child: deckState.when(
+            skipLoadingOnReload: true,
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (error, stackTrace) => Center(child: Text(error.toString())),
             data: (deckData) => ListView(

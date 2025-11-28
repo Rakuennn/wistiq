@@ -8,15 +8,13 @@ class WistiqDeckCard extends StatelessWidget {
 
   const WistiqDeckCard({super.key, required this.deckData, required this.wtqClassId});
 
-  double getProgress() {
-    if (deckData.totalCards == 0) {
-      return 0;
-    }
-    return deckData.progressCards / deckData.totalCards;
-  }
-
   @override
   Widget build(BuildContext context) {
+    final double progress = deckData.totalCards > 0
+        ? deckData.progressCards / deckData.totalCards
+        : 0.0;
+    final int percentage = (progress * 100).toInt();
+
     return Padding(
       padding: const EdgeInsets.all(8),
       child: Material(
@@ -46,15 +44,38 @@ class WistiqDeckCard extends StatelessWidget {
                   flex: 2,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Text(deckData.deckName),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('${deckData.progressCards}/${deckData.totalCards}'),
-                          LinearProgressIndicator(value: getProgress()),
-                        ],
+                      const SizedBox(height: 16),
+                      Text('${deckData.progressCards}/${deckData.totalCards} Cards'),
+                      const SizedBox(height: 8),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: progress,
+                          minHeight: 4,
+                          backgroundColor: Colors.grey[700],
+                          valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      deckData.isFavorite ? Icon(Icons.star) : Icon(Icons.star_border),
+                      Text(
+                        "$percentage%",
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
