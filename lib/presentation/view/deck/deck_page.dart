@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/core/enum/card_status.dart';
 import 'package:wistiq_project/core/resources/gen/assets.gen.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/deck_card_state.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/deck_appbar.dart';
@@ -104,14 +105,30 @@ class _DeckPageState extends ConsumerState<DeckPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    StatusCard(number: 100, status: "New", borderColor: Colors.white),
                     StatusCard(
-                      number: 75,
+                      number:
+                          deckCardState.value
+                              ?.where((element) => element.status == CardStatus.NEW)
+                              .length ??
+                          0,
+                      status: "New",
+                      borderColor: Colors.white,
+                    ),
+                    StatusCard(
+                      number:
+                          deckCardState.value
+                              ?.where((element) => element.status == CardStatus.LEARNING)
+                              .length ??
+                          0,
                       status: "Learning",
                       borderColor: Color.fromARGB(197, 255, 247, 135),
                     ),
                     StatusCard(
-                      number: 25,
+                      number:
+                          deckCardState.value
+                              ?.where((element) => element.status == CardStatus.REVIEWED)
+                              .length ??
+                          0,
                       status: "Review",
                       borderColor: const Color.fromARGB(255, 132, 255, 138),
                     ),

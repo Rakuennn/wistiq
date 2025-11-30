@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/core/Enum/visibility_level.dart';
+import 'package:wistiq_project/core/enum/visibility_level.dart';
 import 'package:wistiq_project/core/models/_models.dart';
 import 'package:wistiq_project/data/repositories_Impl/deck_repository.dart';
 import 'package:wistiq_project/data/repositories_Impl/user_repository.dart';

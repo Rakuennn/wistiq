@@ -1,4 +1,4 @@
-import 'package:wistiq_project/core/Enum/visibility_level.dart';
+import 'package:wistiq_project/core/enum/visibility_level.dart';
 
 class WtqPageState {
   final int wtqClassId;

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/core/Enum/card_status.dart';
-import 'package:wistiq_project/core/Enum/visibility_level.dart';
+import 'package:wistiq_project/core/enum/card_status.dart';
+import 'package:wistiq_project/core/enum/visibility_level.dart';
 import 'package:wistiq_project/core/models/deck_card_model.dart';
 import 'package:wistiq_project/data/repositories_Impl/card_repository.dart';
 import 'package:wistiq_project/data/repositories_Impl/deck_repository.dart';

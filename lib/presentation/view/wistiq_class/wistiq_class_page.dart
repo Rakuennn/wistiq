@@ -42,6 +42,13 @@ class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
     final wtqPageViewModel = ref.watch(wtqPageViewModelProvider(widget.wtqClassId));
     final wtqDeckEnrollViewModel = ref.watch(wtqDeckEnrollViewModelProvider(widget.wtqClassId));
 
+    final decks = wtqDeckEnrollViewModel.value ?? [];
+    final newCount = decks.fold<int>(0, (sum, item) => sum + item.newCount);
+    final learningCount = decks.fold<int>(0, (sum, item) => sum + item.learningCount);
+    final reviewCount = decks.fold<int>(0, (sum, item) => sum + item.reviewCount);
+    final totalDecks = decks.length;
+    final favoriteDecks = decks.where((d) => d.isFavorite).length;
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -109,18 +116,14 @@ class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
+                    StatusCard(number: newCount, status: "New", borderColor: Colors.white),
                     StatusCard(
-                      number: 100, //TODO: load actual number
-                      status: "New",
-                      borderColor: Colors.white,
-                    ),
-                    StatusCard(
-                      number: 75, //TODO: load actual number
+                      number: learningCount,
                       status: "Learning",
                       borderColor: Color.fromARGB(197, 255, 247, 135),
                     ),
                     StatusCard(
-                      number: 25, //TODO: load actual number
+                      number: reviewCount,
                       status: "Review",
                       borderColor: const Color.fromARGB(255, 132, 255, 138),
                     ),
@@ -136,7 +139,7 @@ class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [Text("All (12) "), Text("Favorite (1)")], //TODO load actual data
+                    children: [Text("All ($totalDecks) "), Text("Favorite ($favoriteDecks)")],
                   ),
                 ),
                 SizedBox(

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/domain/service/deck_service.dart';
+import 'package:wistiq_project/domain/service/wistiq_class_service.dart';
 
 import 'package:wistiq_project/presentation/state_controller/deck/model/deck_controller_model.dart';
 import 'package:wistiq_project/presentation/state_controller/user_controller.dart';
@@ -17,11 +18,11 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
 
   @override
   FutureOr<DeckControllerModel> build() async {
-    final deckService = ref.watch(deckServiceProvider);
-    final enrollData = await ref.watch(
-      wistiqClassControllerProvider(
-        wtqClassId,
-      ).selectAsync((data) => data.enrolledDecks.firstWhere((element) => element.deckId == deckId)),
+    final deckService = ref.read(deckServiceProvider);
+    final wistiqClassService = ref.read(wistiqClassServiceProvider);
+    final fetchWistiqClasses = await wistiqClassService.fetchWistiqClassById(wtqClassId);
+    final enrollData = fetchWistiqClasses.enrolledDecks.firstWhere(
+      (element) => element.deckId == deckId,
     );
 
     final deckData = await deckService.fetchDeckById(deckId);
@@ -40,6 +41,7 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
     await ref
         .read(wistiqClassControllerProvider(wtqClassId).notifier)
         .toggleDeckFavorite(deckId: deckId);
+    ref.invalidateSelf();
   }
 }
 
