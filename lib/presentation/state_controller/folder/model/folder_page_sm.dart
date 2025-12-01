@@ -1,10 +1,10 @@
-class FolderPageStateModel {
+class FolderAllPageStateModel {
   final int wtqClassId;
   final String wtqClassName;
   final int cardCount;
   final bool isFavorite;
 
-  FolderPageStateModel({
+  FolderAllPageStateModel({
     required this.wtqClassId,
     required this.wtqClassName,
     required this.cardCount,

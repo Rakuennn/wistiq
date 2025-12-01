@@ -8,7 +8,6 @@ final class AppObserver extends ProviderObserver {
   void didUpdateProvider(ProviderObserverContext context, Object? previousValue, Object? newValue) {
     if (newValue is AsyncError) {
       CrashReportingService().logError(newValue.error, newValue.stackTrace);
-      // Show user-friendly message
       GlobalErrorService().showMessage(newValue.error.toString());
     }
   }
@@ -20,8 +19,8 @@ final class Logger extends ProviderObserver {
     log('''
 {
   "provider": "${context.provider}",
-  "newValue": "$newValue",
-  "mutation": "${context.mutation}"
+  "previousValue": "$previousValue"
+  "currentValue": "$newValue",
 }''');
   }
 }

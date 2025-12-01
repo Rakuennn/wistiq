@@ -6,9 +6,9 @@ import 'package:wistiq_project/presentation/state_controller/user_controller.dar
 import 'package:wistiq_project/presentation/state_controller/folder/model/folder_page_sm.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_deck_enroll_vm.dart';
 
-class FolderPageController extends AsyncNotifier<List<FolderPageStateModel>> {
+class FolderAllPageController extends AsyncNotifier<List<FolderAllPageStateModel>> {
   @override
-  FutureOr<List<FolderPageStateModel>> build() async {
+  FutureOr<List<FolderAllPageStateModel>> build() async {
     final userData = await ref.watch(userControllerProvider.future);
     final wistiqClassService = ref.read(wistiqClassServiceProvider);
     final folderData = await wistiqClassService.fetchWistiqClasses();
@@ -21,7 +21,7 @@ class FolderPageController extends AsyncNotifier<List<FolderPageStateModel>> {
         (previousValue, element) => previousValue + element.totalCards,
       );
 
-      return FolderPageStateModel(
+      return FolderAllPageStateModel(
         cardCount: cardCount,
         wtqClassId: wtqClass.id,
         wtqClassName: wtqClass.className,
@@ -43,7 +43,7 @@ class FolderPageController extends AsyncNotifier<List<FolderPageStateModel>> {
 
     ref.invalidate(userControllerProvider);
 
-    final newState = FolderPageStateModel(
+    final newState = FolderAllPageStateModel(
       cardCount: 0,
       wtqClassId: newClassId,
       wtqClassName: className,
@@ -76,6 +76,6 @@ class FolderPageController extends AsyncNotifier<List<FolderPageStateModel>> {
 }
 
 final folderPageControllerProvider =
-    AsyncNotifierProvider.autoDispose<FolderPageController, List<FolderPageStateModel>>(
-      FolderPageController.new,
+    AsyncNotifierProvider.autoDispose<FolderAllPageController, List<FolderAllPageStateModel>>(
+      FolderAllPageController.new,
     );
