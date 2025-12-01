@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/presentation/state_controller/folder/folder_page_controller.dart';
-import 'package:wistiq_project/presentation/view/folder/folder_all_page.dart';
-import 'package:wistiq_project/presentation/view/folder/folder_fav_page.dart';
 import 'package:wistiq_project/presentation/view/folder/widgets/tab_item.dart';
+import 'package:wistiq_project/presentation/view/folder/widgets/folder_list_view.dart';
 
 class FolderTabBar extends ConsumerStatefulWidget {
   const FolderTabBar({super.key});
@@ -31,7 +30,7 @@ class _FolderTabBarState extends ConsumerState<FolderTabBar> {
   Widget build(BuildContext context) {
     final folderNotifier = ref.read(folderPageControllerProvider.notifier);
     return DefaultTabController(
-      initialIndex: 1,
+      initialIndex: 0,
       length: 2,
       child: Scaffold(
         appBar: AppBar(
@@ -101,10 +100,7 @@ class _FolderTabBarState extends ConsumerState<FolderTabBar> {
         ),
         body: SafeArea(
           child: TabBarView(
-            children: [
-              FolderAllPage(),
-              FolderFavoritePage(),
-            ],
+            children: [FolderListView(onlyFavorites: false), FolderListView(onlyFavorites: true)],
           ),
         ),
       ),

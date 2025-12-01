@@ -4,14 +4,16 @@ import 'package:wistiq_project/presentation/state_controller/folder/folder_page_
 import 'package:wistiq_project/presentation/view/wistiq_class/wistiq_class_page.dart';
 import 'package:wistiq_project/presentation/view/folder/widgets/wistiq_class_card.dart';
 
-class FolderFavoritePage extends ConsumerStatefulWidget {
-  const FolderFavoritePage({super.key});
+class FolderListView extends ConsumerStatefulWidget {
+  const FolderListView({super.key, this.onlyFavorites = false});
+
+  final bool onlyFavorites;
 
   @override
-  ConsumerState<FolderFavoritePage> createState() => _FolderFavoritePageState();
+  ConsumerState<FolderListView> createState() => _FolderListViewState();
 }
 
-class _FolderFavoritePageState extends ConsumerState<FolderFavoritePage> {
+class _FolderListViewState extends ConsumerState<FolderListView> {
   @override
   void initState() {
     super.initState();
@@ -46,11 +48,12 @@ class _FolderFavoritePageState extends ConsumerState<FolderFavoritePage> {
           ),
         ),
       ),
-
       data: (list) {
-        final favoriteList = list.where((element) => element.isFavorite).toList();
+        final displayList = widget.onlyFavorites
+            ? list.where((element) => element.isFavorite).toList()
+            : list;
 
-        if (favoriteList.isEmpty) {
+        if (displayList.isEmpty) {
           return Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -62,10 +65,10 @@ class _FolderFavoritePageState extends ConsumerState<FolderFavoritePage> {
         return RefreshIndicator(
           onRefresh: _refreshData,
           child: ListView.builder(
-            padding: EdgeInsets.all(10),
-            itemCount: favoriteList.length,
+            padding: const EdgeInsets.all(10),
+            itemCount: displayList.length,
             itemBuilder: (_, i) {
-              final folderItem = favoriteList[i];
+              final folderItem = displayList[i];
               return WistiqClassCard(
                 classId: folderItem.wtqClassId,
                 className: folderItem.wtqClassName,
