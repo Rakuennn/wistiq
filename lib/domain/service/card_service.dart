@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/data/repositories_Impl/card_repository.dart';
 import 'package:wistiq_project/domain/entities/card_entity.dart';
@@ -18,6 +20,10 @@ class CardService {
 
   Future<int> createCard({required String font, required String back, required String hint}) async {
     return await cardRepository.createCard(CardEntity(id: -1, font: font, back: back, hint: hint));
+  }
+  
+  FutureOr<List<CardEntity>> fetchAllCards() async {
+    return await cardRepository.fetchAllCards();
   }
 }
 

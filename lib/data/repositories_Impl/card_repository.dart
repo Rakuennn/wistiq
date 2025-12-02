@@ -44,6 +44,11 @@ class CardRepository extends ICardRepository {
   Future<void> updateCard(CardEntity card) async {
     await cardBox.put(card.id, card.toHiveModel());
   }
+
+  @override
+  Future<List<CardEntity>> fetchAllCards() async {
+    return cardBox.values.map((card) => card.toEntityModel()).toList();
+  }
 }
 
 final cardRepositoryProvider = Provider<ICardRepository>((ref) {
