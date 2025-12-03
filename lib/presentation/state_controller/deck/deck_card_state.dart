@@ -22,33 +22,28 @@ class DeckCardState extends AsyncNotifier<List<DeckCardStateModel>> {
     final List<DeckCardStateModel> validCards = [];
 
     for (var e in cardList) {
-      try {
-        final deckcard = deck.deckCards.firstWhere((d) => d.cardId == e.id);
-        final Color borderColor;
+      final deckcard = deck.deckCards.firstWhere((d) => d.cardId == e.id);
+      final Color borderColor;
 
-        if (deckcard.cardStatus == CardStatus.LEARNING) {
-          borderColor = Color.fromARGB(197, 255, 247, 135);
-        } else if (deckcard.cardStatus == CardStatus.REVIEWED) {
-          borderColor = Color.fromARGB(255, 132, 255, 138);
-        } else {
-          borderColor = Colors.white;
-        }
-
-        validCards.add(
-          DeckCardStateModel(
-            id: e.id,
-            font: e.font,
-            back: e.back,
-            hint: e.hint,
-            isFavorite: deckcard.isFavorite,
-            borderColor: borderColor,
-            status: deckcard.cardStatus,
-          ),
-        );
-      } catch (error) {
-        // Skip invalid cards
-        continue;
+      if (deckcard.cardStatus == CardStatus.LEARNING) {
+        borderColor = Color.fromARGB(197, 255, 247, 135);
+      } else if (deckcard.cardStatus == CardStatus.REVIEWED) {
+        borderColor = Color.fromARGB(255, 132, 255, 138);
+      } else {
+        borderColor = Colors.white;
       }
+
+      validCards.add(
+        DeckCardStateModel(
+          id: e.id,
+          font: e.font,
+          back: e.back,
+          hint: e.hint,
+          isFavorite: deckcard.isFavorite,
+          borderColor: borderColor,
+          status: deckcard.cardStatus,
+        ),
+      );
     }
 
     return validCards;

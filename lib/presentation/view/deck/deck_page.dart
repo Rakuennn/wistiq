@@ -10,6 +10,7 @@ import 'package:wistiq_project/presentation/view/deck/widgets/deck_header.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/deck_stats.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/deck_filter_bar.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/create_card_button.dart';
+import 'package:wistiq_project/presentation/state_controller/selection/card_selection_controller.dart';
 
 class DeckPage extends ConsumerWidget {
   const DeckPage({super.key, required this.deckId, required this.wtqClassId});
@@ -24,16 +25,22 @@ class DeckPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final deckState = ref.watch(deckControllerProvider((deckId: deckId, wtqClassId: wtqClassId)));
     final deckCardState = ref.watch(deckCardStateProvider(deckId));
+    final selection = ref.watch(cardSelectionControllerProvider);
+    final selectionNotifier = ref.read(cardSelectionControllerProvider.notifier);
 
     return Scaffold(
       appBar: const DeckAppbar(),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          final deckName = deckState.asData?.value.deckName ?? "";
+          final deckName = deckState.value?.deckName ?? "";
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => StudySelection(title: deckName, deckId: deckId),
+              builder: (context) => StudySelection(
+                title: deckName,
+                deckId: deckId,
+                selectedIds:selection.toList()
+              ),
             ),
           );
         },
@@ -42,7 +49,10 @@ class DeckPage extends ConsumerWidget {
         label: SizedBox(
           width: 200,
           child: Center(
-            child: Text("Start (30)", style: TextStyle(fontSize: buttonFontSize)),
+            child: Text(
+              selection.isEmpty ? "Start All" : "Start (${selection.length})",
+              style: TextStyle(fontSize: buttonFontSize),
+            ),
           ),
         ),
       ),
@@ -77,12 +87,22 @@ class DeckPage extends ConsumerWidget {
                     data: (data) => Column(
                       children: [
                         ...data.map(
-                          (e) => WordCard(
-                            font: e.font,
-                            back: e.back,
-                            cardColor: Colors.white,
-                            isFavorite: e.isFavorite,
-                          ),
+                          (e) {
+                            final isSelected = selection.contains(e.id);
+                            return WordCard(
+                              font: e.font,
+                              back: e.back,
+                              cardColor: Colors.white,
+                              isFavorite: e.isFavorite,
+                              isSelected: isSelected,
+                              onLongPress: () => selectionNotifier.toggle(e.id),
+                              onTap: () {
+                                if (selection.isNotEmpty) {
+                                  selectionNotifier.toggle(e.id);
+                                }
+                              },
+                            );
+                          },
                         ),
                       ],
                     ),

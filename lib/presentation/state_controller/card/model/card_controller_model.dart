@@ -1,5 +1,5 @@
 class CardControllerModel {
-  final int id;
+  final int cardId;
   final int deckId;
   final String font;
   final String back;
@@ -7,7 +7,7 @@ class CardControllerModel {
   final bool isFavorite;
 
   CardControllerModel({
-    required this.id,
+    required this.cardId,
     required this.font,
     required this.back,
     required this.hint,
