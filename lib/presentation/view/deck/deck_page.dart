@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/deck_card_state.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/deck_appbar.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/deck_controller.dart';
@@ -12,7 +12,7 @@ import 'package:wistiq_project/presentation/view/deck/widgets/deck_filter_bar.da
 import 'package:wistiq_project/presentation/view/deck/widgets/create_card_button.dart';
 import 'package:wistiq_project/presentation/state_controller/selection/card_selection_controller.dart';
 
-class DeckPage extends ConsumerWidget {
+class DeckPage extends HookConsumerWidget {
   const DeckPage({super.key, required this.deckId, required this.wtqClassId});
 
   final int deckId;
@@ -25,8 +25,8 @@ class DeckPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final deckState = ref.watch(deckControllerProvider((deckId: deckId, wtqClassId: wtqClassId)));
     final deckCardState = ref.watch(deckCardStateProvider(deckId));
-    final selection = ref.watch(cardSelectionControllerProvider);
-    final selectionNotifier = ref.read(cardSelectionControllerProvider.notifier);
+    final selection = useCardSelection();
+    final cardSelectedIds = selection.selectedIds;
 
     return Scaffold(
       appBar: const DeckAppbar(),
@@ -39,7 +39,7 @@ class DeckPage extends ConsumerWidget {
               builder: (context) => StudySelection(
                 title: deckName,
                 deckId: deckId,
-                selectedIds:selection.toList()
+                selectedIds: cardSelectedIds.toList(),
               ),
             ),
           );
@@ -50,7 +50,7 @@ class DeckPage extends ConsumerWidget {
           width: 200,
           child: Center(
             child: Text(
-              selection.isEmpty ? "Start All" : "Start (${selection.length})",
+              cardSelectedIds.isEmpty ? "Start All" : "Start (${cardSelectedIds.length})",
               style: TextStyle(fontSize: buttonFontSize),
             ),
           ),
@@ -86,24 +86,22 @@ class DeckPage extends ConsumerWidget {
                     error: (error, stackTrace) => Center(child: Text(error.toString())),
                     data: (data) => Column(
                       children: [
-                        ...data.map(
-                          (e) {
-                            final isSelected = selection.contains(e.id);
-                            return WordCard(
-                              font: e.font,
-                              back: e.back,
-                              cardColor: Colors.white,
-                              isFavorite: e.isFavorite,
-                              isSelected: isSelected,
-                              onLongPress: () => selectionNotifier.toggle(e.id),
-                              onTap: () {
-                                if (selection.isNotEmpty) {
-                                  selectionNotifier.toggle(e.id);
-                                }
-                              },
-                            );
-                          },
-                        ),
+                        ...data.map((e) {
+                          final isSelected = cardSelectedIds.contains(e.id);
+                          return WordCard(
+                            font: e.font,
+                            back: e.back,
+                            cardColor: Colors.white,
+                            isFavorite: e.isFavorite,
+                            isSelected: isSelected,
+                            onLongPress: () => selection.toggle(e.id),
+                            onTap: () {
+                              if (cardSelectedIds.isNotEmpty) {
+                                selection.toggle(e.id);
+                              }
+                            },
+                          );
+                        }),
                       ],
                     ),
                   ),

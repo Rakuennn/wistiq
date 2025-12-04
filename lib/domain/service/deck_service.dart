@@ -8,6 +8,7 @@ import 'package:wistiq_project/domain/entities/card_entity.dart';
 import 'package:wistiq_project/domain/entities/deck_entity.dart';
 import 'package:wistiq_project/domain/repositories/card_repository.dart';
 import 'package:wistiq_project/domain/repositories/deck_repository.dart';
+import 'package:wistiq_project/presentation/state_controller/flash_card/model/flash_card_model.dart';
 
 class DeckService {
   final IDeckRepository _deckRepository;
@@ -60,11 +61,22 @@ class DeckService {
       cardId: cardId,
       cardStatus: CardStatus.NEW,
       lastReviewedAt: DateTime.now(),
-      nextReviewedAt: DateTime.now().add(Duration(days: 1)),
+      nextReviewedAt: DateTime.now(),
+      interval: 0,
+      easeFactor: 2.5,
       isFavorite: false,
     );
     deck.deckCards.add(card);
     await _deckRepository.updateDeck(deck);
+  }
+
+  Future<void> updateCardProgress(int deckId, DeckCardModel updatedCard) async {
+    DeckEntity deck = await _deckRepository.fetchDeckById(deckId);
+    final index = deck.deckCards.indexWhere((c) => c.cardId == updatedCard.cardId);
+    if (index != -1) {
+      deck.deckCards[index] = updatedCard;
+      await _deckRepository.updateDeck(deck);
+    }
   }
 
   Future<int> createAndAddCardToDeck({
@@ -82,6 +94,23 @@ class DeckService {
     final deck = await _deckRepository.fetchDeckById(deckId);
     final cardIds = deck.deckCards.map((c) => c.cardId).toList();
     return await _cardRepository.fetchCardByIds(cardIds);
+  }
+
+  Future<List<FlashCardModel>> fetchFlashCard(int deckId, List<int> cardIds) async {
+    final deck = await _deckRepository.fetchDeckById(deckId);
+    final cards = await _cardRepository.fetchCardByIds(cardIds);
+
+    return cards.map((card) {
+      final matchingCard = deck.deckCards.firstWhere((deckCard) => deckCard.cardId == card.id);
+      return FlashCardModel(
+        cardId: card.id,
+        deckId: deckId,
+        isFavorite: matchingCard.isFavorite,
+        font: card.font,
+        back: card.back,
+        hint: card.hint,
+      );
+    }).toList();
   }
 }
 

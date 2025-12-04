@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/presentation/view/flash_card/flash_card_page.dart';
 import 'package:wistiq_project/presentation/view/study_selection/widgets/menu_card.dart';
 
-class StudySelection extends ConsumerStatefulWidget {
+class StudySelection extends StatelessWidget {
   const StudySelection({
     super.key,
     required this.title,
@@ -13,13 +12,8 @@ class StudySelection extends ConsumerStatefulWidget {
 
   final String title;
   final int deckId;
-  final List<int>? selectedIds;
+  final List<int> selectedIds;
 
-  @override
-  ConsumerState<StudySelection> createState() => _StudySelectionState();
-}
-
-class _StudySelectionState extends ConsumerState<StudySelection> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,7 +24,7 @@ class _StudySelectionState extends ConsumerState<StudySelection> {
         title: Row(
           children: [
             const Spacer(),
-            Text(widget.title),
+            Text(title),
             const Spacer(),
             IconButton(icon: const Icon(Icons.settings), onPressed: () {}),
           ],
@@ -49,7 +43,13 @@ class _StudySelectionState extends ConsumerState<StudySelection> {
                 title: "Flashcard",
                 icon: Icons.style_outlined,
                 onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => FlashCardPage(title:widget.title)));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          FlashCardPage(title: title, deckId: deckId, selectedIds: selectedIds),
+                    ),
+                  );
                 },
               ),
               MenuCard(title: "Multiple Choice", icon: Icons.help_outline_rounded, onTap: () {}),
