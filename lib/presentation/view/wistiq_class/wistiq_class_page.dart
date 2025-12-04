@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_deck_enroll_vm.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_page_vm.dart';
 import 'package:wistiq_project/core/widgets/dashed_border.dart';
@@ -7,7 +8,7 @@ import 'package:wistiq_project/presentation/view/wistiq_class/widgets/status_car
 import 'package:wistiq_project/presentation/view/wistiq_class/widgets/tag_card.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/widgets/wistiq_deck_card.dart';
 
-class WistiqClassPage extends ConsumerStatefulWidget {
+class WistiqClassPage extends HookConsumerWidget {
   const WistiqClassPage({super.key, required this.wtqClassId});
 
   final int wtqClassId;
@@ -19,28 +20,11 @@ class WistiqClassPage extends ConsumerStatefulWidget {
   final double tagGap = 4;
 
   @override
-  ConsumerState<WistiqClassPage> createState() => _WistiqClassPageState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final wtqPageViewModel = ref.watch(wtqPageViewModelProvider(wtqClassId));
+    final wtqDeckEnrollViewModel = ref.watch(wtqDeckEnrollViewModelProvider(wtqClassId));
 
-class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
-  late final TextEditingController _newDeckNameCtrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _newDeckNameCtrl = TextEditingController();
-  }
-
-  @override
-  void dispose() {
-    _newDeckNameCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final wtqPageViewModel = ref.watch(wtqPageViewModelProvider(widget.wtqClassId));
-    final wtqDeckEnrollViewModel = ref.watch(wtqDeckEnrollViewModelProvider(widget.wtqClassId));
+    final newDeckNameCtrl = useTextEditingController();
 
     final decks = wtqDeckEnrollViewModel.value ?? [];
     final newCount = decks.fold<int>(0, (sum, item) => sum + item.newCount);
@@ -70,7 +54,7 @@ class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
         label: SizedBox(
           width: 200,
           child: Center(
-            child: Text("Start (30)", style: TextStyle(fontSize: widget.buttonFontSize)),
+            child: Text("Start (30)", style: TextStyle(fontSize: buttonFontSize)),
           ),
         ),
       ),
@@ -87,32 +71,27 @@ class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
                 Row(
                   children: [
                     Expanded(
-                      child: Icon(
-                        Icons.layers_outlined,
-                        color: Colors.white,
-                        size: widget.classIconSize,
-                      ),
+                      child: Icon(Icons.layers_outlined, color: Colors.white, size: classIconSize),
                     ),
                     Expanded(
                       flex: 2,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(data.className, style: TextStyle(fontSize: widget.classNameSize)),
-                          Text(data.authorName, style: TextStyle(fontSize: widget.authorNameSize)),
+                          Text(data.className, style: TextStyle(fontSize: classNameSize)),
+                          Text(data.authorName, style: TextStyle(fontSize: authorNameSize)),
                         ],
                       ),
                     ),
                     IconButton(
-                      onPressed: () => ref
-                          .read(wtqPageViewModelProvider(widget.wtqClassId).notifier)
-                          .toggleFavorite(),
+                      onPressed: () =>
+                          ref.read(wtqPageViewModelProvider(wtqClassId).notifier).toggleFavorite(),
                       icon: Icon(data.isFavorite ? Icons.star : Icons.star_border),
                     ),
                   ],
                 ),
                 TagCard(data.wtqClassId),
-                SizedBox(height: widget.sizeBoxHeight),
+                SizedBox(height: sizeBoxHeight),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -129,7 +108,7 @@ class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
                     ),
                   ],
                 ),
-                SizedBox(height: widget.sizeBoxHeight),
+                SizedBox(height: sizeBoxHeight),
                 Container(
                   width: 319,
                   height: 36.99,
@@ -156,14 +135,14 @@ class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
                   padding: const EdgeInsets.all(8),
                   child: GestureDetector(
                     onTap: () {
-                      _newDeckNameCtrl.clear();
+                      newDeckNameCtrl.clear();
                       showDialog(
                         context: context,
                         builder: (context) {
                           return AlertDialog(
                             title: const Text("Create Deck"),
                             content: TextField(
-                              controller: _newDeckNameCtrl,
+                              controller: newDeckNameCtrl,
                               decoration: const InputDecoration(
                                 border: OutlineInputBorder(),
                                 labelText: "Deck Name",
@@ -176,12 +155,10 @@ class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
                               ),
                               TextButton(
                                 onPressed: () {
-                                  final name = _newDeckNameCtrl.text.trim();
+                                  final name = newDeckNameCtrl.text.trim();
 
                                   ref
-                                      .read(
-                                        wtqDeckEnrollViewModelProvider(widget.wtqClassId).notifier,
-                                      )
+                                      .read(wtqDeckEnrollViewModelProvider(wtqClassId).notifier)
                                       .createDeck(name);
                                   Navigator.pop(context);
                                 },
@@ -213,9 +190,7 @@ class _WistiqClassPageState extends ConsumerState<WistiqClassPage> {
                   loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
                   data: (data) => Column(
                     children: [
-                      ...data.map(
-                        (e) => WistiqDeckCard(deckData: e, wtqClassId: widget.wtqClassId),
-                      ),
+                      ...data.map((e) => WistiqDeckCard(deckData: e, wtqClassId: wtqClassId)),
                     ],
                   ),
                 ),

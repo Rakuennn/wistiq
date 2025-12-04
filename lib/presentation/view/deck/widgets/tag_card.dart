@@ -1,29 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/deck_tags.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/model/deck_tags_model.dart';
 import 'package:wistiq_project/presentation/state_controller/tag/tag_controller.dart';
 
-class TagCard extends ConsumerStatefulWidget {
-  const TagCard({super.key,required this.deckId});
+class TagCard extends ConsumerWidget {
+  const TagCard({super.key, required this.deckId});
   final int deckId;
 
   @override
-  ConsumerState<TagCard> createState() => _TagCardState();
-}
-
-class _TagCardState extends ConsumerState<TagCard> {
-  final TextEditingController _controller = TextEditingController();
-
-  @override
-  void dispose() {
-    super.dispose();
-    _controller.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final deckTagsAsync = ref.watch(deckTagsProvider(widget.deckId));
+  Widget build(BuildContext context, WidgetRef ref) {
+    final deckTagsAsync = ref.watch(deckTagsProvider(deckId));
 
     return Padding(
       padding: const EdgeInsets.only(left: 10, right: 10),
@@ -62,8 +50,7 @@ class _TagCardState extends ConsumerState<TagCard> {
                 showModalBottomSheet(
                   context: context,
                   isScrollControlled: true,
-                  builder: (context) =>
-                      _TagCreationAndSelectionContent(deckId: widget.deckId),
+                  builder: (context) => _TagCreationAndSelectionContent(deckId: deckId),
                 );
               },
               child: Container(
@@ -85,30 +72,17 @@ class _TagCardState extends ConsumerState<TagCard> {
   }
 }
 
-class _TagCreationAndSelectionContent extends ConsumerStatefulWidget {
+class _TagCreationAndSelectionContent extends HookConsumerWidget {
   final int deckId;
 
   const _TagCreationAndSelectionContent({required this.deckId});
 
   @override
-  ConsumerState<_TagCreationAndSelectionContent> createState() =>
-      __TagCreationAndSelectionContentState();
-}
-
-class __TagCreationAndSelectionContentState extends ConsumerState<_TagCreationAndSelectionContent> {
-  final TextEditingController _controller = TextEditingController();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final availableTagsAsync = ref.watch(availableDeckTagsProvider(widget.deckId));
-    final selectedTagsAsync = ref.watch(deckTagsProvider(widget.deckId));
-    final deckTagsNotifier = ref.read(deckTagsProvider(widget.deckId).notifier);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final controller = useTextEditingController();
+    final availableTagsAsync = ref.watch(availableDeckTagsProvider(deckId));
+    final selectedTagsAsync = ref.watch(deckTagsProvider(deckId));
+    final deckTagsNotifier = ref.read(deckTagsProvider(deckId).notifier);
 
     return SafeArea(
       child: FractionallySizedBox(
@@ -135,19 +109,17 @@ class __TagCreationAndSelectionContentState extends ConsumerState<_TagCreationAn
               const SizedBox(height: 16),
 
               TextField(
-                controller: _controller,
+                controller: controller,
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: const Color.fromARGB(144, 66, 66, 66),
                   suffixIcon: IconButton(
                     icon: const Icon(Icons.add, color: Colors.white),
                     onPressed: () {
-                      final newTagName = _controller.text.trim();
+                      final newTagName = controller.text.trim();
                       if (newTagName.isNotEmpty) {
-                        ref
-                            .read(tagControllerProvider.notifier)
-                            .createTag(name:newTagName);
-                        _controller.clear();
+                        ref.read(tagControllerProvider.notifier).createTag(name: newTagName);
+                        controller.clear();
                       }
                     },
                   ),
@@ -179,7 +151,7 @@ class __TagCreationAndSelectionContentState extends ConsumerState<_TagCreationAn
                             spacing: 12,
                             runSpacing: 12,
                             children: tagSelectedList.map((tag) {
-                              return _buildTagChip(tag, true, deckTagsNotifier);
+                              return _buildTagChip(context, tag, true, deckTagsNotifier);
                             }).toList(),
                           );
                         },
@@ -201,7 +173,7 @@ class __TagCreationAndSelectionContentState extends ConsumerState<_TagCreationAn
                             spacing: 12,
                             runSpacing: 12,
                             children: availableTags.map((tag) {
-                              return _buildTagChip(tag, false, deckTagsNotifier);
+                              return _buildTagChip(context, tag, false, deckTagsNotifier);
                             }).toList(),
                           );
                         },
@@ -217,7 +189,12 @@ class __TagCreationAndSelectionContentState extends ConsumerState<_TagCreationAn
     );
   }
 
-  Widget _buildTagChip(DeckTagsModel tag, bool isSelected, DeckTags deckTagsNotifier) {
+  Widget _buildTagChip(
+    BuildContext context,
+    DeckTagsModel tag,
+    bool isSelected,
+    DeckTags deckTagsNotifier,
+  ) {
     return FilterChip(
       label: Text(tag.tagName),
       onSelected: (val) {

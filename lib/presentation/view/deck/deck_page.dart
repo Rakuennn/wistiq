@@ -1,16 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/deck_card_state.dart';
-import 'package:wistiq_project/presentation/view/deck/widgets/deck_appbar.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/deck_controller.dart';
-import 'package:wistiq_project/presentation/view/deck/widgets/tag_card.dart';
-import 'package:wistiq_project/presentation/view/deck/widgets/word_card.dart';
-import 'package:wistiq_project/presentation/view/study_selection/study_selection.dart';
-import 'package:wistiq_project/presentation/view/deck/widgets/deck_header.dart';
-import 'package:wistiq_project/presentation/view/deck/widgets/deck_stats.dart';
-import 'package:wistiq_project/presentation/view/deck/widgets/deck_filter_bar.dart';
-import 'package:wistiq_project/presentation/view/deck/widgets/create_card_button.dart';
 import 'package:wistiq_project/presentation/state_controller/selection/card_selection_controller.dart';
+import 'package:wistiq_project/presentation/view/deck/widgets/_deck_widgets.dart';
+import 'package:wistiq_project/presentation/view/study_selection/study_selection.dart';
 
 class DeckPage extends HookConsumerWidget {
   const DeckPage({super.key, required this.deckId, required this.wtqClassId});

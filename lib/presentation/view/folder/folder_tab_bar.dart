@@ -1,34 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/presentation/state_controller/folder/folder_page_controller.dart';
 import 'package:wistiq_project/presentation/view/folder/widgets/tab_item.dart';
 import 'package:wistiq_project/presentation/view/folder/widgets/folder_list_view.dart';
 
-class FolderTabBar extends ConsumerStatefulWidget {
+class FolderTabBar extends HookConsumerWidget {
   const FolderTabBar({super.key});
 
   @override
-  ConsumerState<FolderTabBar> createState() => _FolderTabBarState();
-}
-
-class _FolderTabBarState extends ConsumerState<FolderTabBar> {
-  late final TextEditingController _newClassNameCtrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _newClassNameCtrl = TextEditingController();
-  }
-
-  @override
-  void dispose() {
-    _newClassNameCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final folderNotifier = ref.read(folderPageControllerProvider.notifier);
+    final newClassNameCtrl = useTextEditingController();
+
     return DefaultTabController(
       initialIndex: 0,
       length: 2,
@@ -46,13 +30,13 @@ class _FolderTabBarState extends ConsumerState<FolderTabBar> {
               IconButton(
                 icon: const Icon(Icons.add),
                 onPressed: () {
-                  _newClassNameCtrl.clear();
+                  newClassNameCtrl.clear();
                   showDialog(
                     context: context,
                     builder: (BuildContext context) => AlertDialog(
                       title: const Text('New Class'),
                       content: TextField(
-                        controller: _newClassNameCtrl,
+                        controller: newClassNameCtrl,
                         decoration: const InputDecoration(hintText: "Enter class name"),
                       ),
                       actions: <Widget>[
@@ -62,7 +46,7 @@ class _FolderTabBarState extends ConsumerState<FolderTabBar> {
                         ),
                         TextButton(
                           onPressed: () async {
-                            final name = _newClassNameCtrl.text.trim();
+                            final name = newClassNameCtrl.text.trim();
                             await folderNotifier.createNewWTQClass(name);
                             if (context.mounted) {
                               Navigator.of(context).pop();
