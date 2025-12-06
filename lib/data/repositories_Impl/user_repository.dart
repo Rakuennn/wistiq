@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 import 'package:wistiq_project/data/hive/hive_boxes/user_hb.dart';
 import 'package:wistiq_project/data/hive/hive_box.dart';
-import 'package:wistiq_project/data/mapper/user_mapper.dart';
+import 'package:wistiq_project/core/mapper/user_mapper.dart';
 import 'package:wistiq_project/domain/entities/user_entity.dart';
 import 'package:wistiq_project/domain/repositories/user_repository.dart';
 

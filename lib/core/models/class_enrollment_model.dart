@@ -1,21 +1,21 @@
 class ClassEnrollmentModel {
-  int classId;
+  int wtqClassId;
   DateTime lastReviewedAt;
   bool isFavorite;
 
   ClassEnrollmentModel({
-    required this.classId,
+    required this.wtqClassId,
     required this.lastReviewedAt,
     required this.isFavorite,
   });
 
   ClassEnrollmentModel copyWith({
-    int? classId,
+    int? wtqClassId,
     DateTime? lastReviewedAt,
     bool? isFavorite,
   }) {
     return ClassEnrollmentModel(
-      classId: classId ?? this.classId,
+      wtqClassId: wtqClassId ?? this.wtqClassId,
       lastReviewedAt: lastReviewedAt ?? this.lastReviewedAt,
       isFavorite: isFavorite ?? this.isFavorite,
     );

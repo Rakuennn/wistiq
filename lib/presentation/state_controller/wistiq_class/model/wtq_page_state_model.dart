@@ -1,13 +1,13 @@
 import 'package:wistiq_project/core/enum/visibility_level.dart';
 
-class WtqPageState {
+class WtqPageStateModel {
   final int wtqClassId;
   final String className;
   final String authorName;
   final bool isFavorite;
   final VisibilityLevel visibilityLevel;
 
-  WtqPageState({
+  WtqPageStateModel({
     required this.wtqClassId,
     required this.className,
     required this.authorName,

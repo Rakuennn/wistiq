@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/presentation/state_controller/folder/folder_page_controller.dart';
+import 'package:wistiq_project/presentation/state_controller/folder/folder_controller.dart';
 import 'package:wistiq_project/presentation/view/search/search_page.dart';
 
 class FolderAppbar extends ConsumerStatefulWidget implements PreferredSizeWidget {
@@ -30,7 +30,7 @@ class _FolderAppbarState extends ConsumerState<FolderAppbar> {
 
   @override
   Widget build(BuildContext context) {
-    final folderNotifier = ref.read(folderPageControllerProvider.notifier);
+    final folderNotifier = ref.read(folderControllerProvider.notifier);
 
     return AppBar(
       backgroundColor: Colors.transparent,

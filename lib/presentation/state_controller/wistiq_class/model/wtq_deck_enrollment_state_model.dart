@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-
-class WtqDeckEnrollState {
+class WtqDeckEnrollmentStateModel {
   final int deckId;
   final String deckName;
   final bool isFavorite;
@@ -9,9 +7,8 @@ class WtqDeckEnrollState {
   final int newCount;
   final int learningCount;
   final int reviewCount;
-  final Widget profileIcon;
 
-  WtqDeckEnrollState({
+  WtqDeckEnrollmentStateModel({
     required this.deckName,
     required this.isFavorite,
     required this.progressCards,
@@ -19,12 +16,6 @@ class WtqDeckEnrollState {
     required this.newCount,
     required this.learningCount,
     required this.reviewCount,
-    required this.profileIcon,
     required this.deckId,
   });
-}
-
-class WtqDeckEnrollListState {
-  final List<WtqDeckEnrollState> decks;
-  WtqDeckEnrollListState(this.decks);
 }

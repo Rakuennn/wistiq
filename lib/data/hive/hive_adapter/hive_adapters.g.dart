@@ -306,7 +306,7 @@ class ClassEnrollmentModelAdapter extends TypeAdapter<ClassEnrollmentModel> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return ClassEnrollmentModel(
-      classId: (fields[0] as num).toInt(),
+      wtqClassId: (fields[0] as num).toInt(),
       lastReviewedAt: fields[1] as DateTime,
       isFavorite: fields[2] as bool,
     );
@@ -317,7 +317,7 @@ class ClassEnrollmentModelAdapter extends TypeAdapter<ClassEnrollmentModel> {
     writer
       ..writeByte(3)
       ..writeByte(0)
-      ..write(obj.classId)
+      ..write(obj.wtqClassId)
       ..writeByte(1)
       ..write(obj.lastReviewedAt)
       ..writeByte(2)

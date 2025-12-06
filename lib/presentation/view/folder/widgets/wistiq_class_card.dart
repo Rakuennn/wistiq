@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/presentation/state_controller/folder/folder_page_controller.dart';
+import 'package:wistiq_project/presentation/state_controller/folder/folder_controller.dart';
 
 class WistiqClassCard extends ConsumerWidget {
   final String className;
@@ -31,7 +31,7 @@ class WistiqClassCard extends ConsumerWidget {
           child: Dismissible(
             key: ValueKey<int>(classId),
             onDismissed: (DismissDirection direction) {
-              ref.read(folderPageControllerProvider.notifier).deleteWTQClass(classId);
+              ref.read(folderControllerProvider.notifier).deleteWTQClass(classId);
             },
             child: Ink(
               decoration: const BoxDecoration(

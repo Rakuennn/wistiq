@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:wistiq_project/data/hive/hive_box.dart';
 import 'package:wistiq_project/data/hive/hive_boxes/tag_hb.dart';
-import 'package:wistiq_project/data/mapper/tag_mapper.dart';
+import 'package:wistiq_project/core/mapper/tag_mapper.dart';
 import 'package:wistiq_project/domain/entities/tag_entity.dart';
 import 'package:wistiq_project/domain/repositories/tag_repository.dart';
 
@@ -13,8 +13,8 @@ class TagRepositoryImpl implements ITagRepository {
 
   @override
   Future<int> createTag(String tagName) async {
-    final newTag = TagHiveBox(tagName: tagName);
-    return await tagBox.add(newTag);
+    final newTag = TagEntity(id: -1, tagName: tagName);
+    return await tagBox.add(newTag.toHiveModel());
   }
 
   @override

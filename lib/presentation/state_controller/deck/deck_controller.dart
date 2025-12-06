@@ -1,53 +1,45 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/core/mapper/deck_mapper.dart';
 import 'package:wistiq_project/domain/service/deck_service.dart';
-import 'package:wistiq_project/domain/service/wistiq_class_service.dart';
-
 import 'package:wistiq_project/presentation/state_controller/deck/model/deck_controller_model.dart';
-import 'package:wistiq_project/presentation/state_controller/user_controller.dart';
-import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_class_controller.dart';
+import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_deck_enrollment_state.dart';
 
 class DeckController extends AsyncNotifier<DeckControllerModel> {
   final int deckId;
-  final int wtqClassId;
 
-  DeckController(({int deckId, int wtqClassId}) args)
-    : deckId = args.deckId,
-      wtqClassId = args.wtqClassId;
+  DeckController(this.deckId);
 
   @override
   FutureOr<DeckControllerModel> build() async {
     final deckService = ref.read(deckServiceProvider);
-    final wistiqClassService = ref.read(wistiqClassServiceProvider);
-    final fetchWistiqClasses = await wistiqClassService.fetchWistiqClassById(wtqClassId);
-    final enrollData = fetchWistiqClasses.enrolledDecks.firstWhere(
-      (element) => element.deckId == deckId,
-    );
-
     final deckData = await deckService.fetchDeckById(deckId);
-    final userData = await ref.watch(userControllerProvider.future);
-
-    return DeckControllerModel(
-      deckId: deckId,
-      deckName: deckData.deckName,
-      isFavorite: enrollData.isFavorite,
-      authorName: userData.name,
-      visibilityLevel: deckData.visibilityLevel,
-    );
+    return deckData.toControllerModel();
   }
 
-  FutureOr<void> toggleFavorite() async {
-    await ref
-        .read(wistiqClassControllerProvider(wtqClassId).notifier)
-        .toggleDeckFavorite(deckId: deckId);
+  Future<void> addTag(int tagId) async {
+    await ref.read(deckServiceProvider).addTagToDeck(deckId, tagId);
     ref.invalidateSelf();
+  }
+
+  Future<void> removeTag(int tagId) async {
+    await ref.read(deckServiceProvider).removeTagFromDeck(deckId, tagId);
+    ref.invalidateSelf();
+  }
+
+  FutureOr<void> createCardInDeck({required String font, required String back}) async {
+    await ref
+        .read(deckServiceProvider)
+        .createAndAddCardToDeck(deckId: deckId, font: font, back: back);
+
+    ref.invalidateSelf();
+    ref.invalidate(deckEnrollmentStateProvider);
   }
 }
 
 final deckControllerProvider =
-    AsyncNotifierProvider.family<
-      DeckController,
-      DeckControllerModel,
-      ({int deckId, int wtqClassId})
-    >(isAutoDispose: true, DeckController.new);
+    AsyncNotifierProvider.family<DeckController, DeckControllerModel, int>(
+      isAutoDispose: true,
+      DeckController.new,
+    );

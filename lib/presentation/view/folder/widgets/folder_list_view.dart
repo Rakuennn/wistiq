@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/presentation/state_controller/folder/folder_page_controller.dart';
+import 'package:wistiq_project/presentation/state_controller/folder/folder_controller.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/wistiq_class_page.dart';
 import 'package:wistiq_project/presentation/view/folder/widgets/wistiq_class_card.dart';
 
@@ -24,12 +24,12 @@ class _FolderListViewState extends ConsumerState<FolderListView> {
   }
 
   Future<void> _refreshData() {
-    return ref.refresh(folderPageControllerProvider.future);
+    return ref.refresh(folderControllerProvider.future);
   }
 
   @override
   Widget build(BuildContext context) {
-    final folderState = ref.watch(folderPageControllerProvider);
+    final folderState = ref.watch(folderControllerProvider);
 
     return folderState.when(
       loading: () => const Center(child: CircularProgressIndicator()),

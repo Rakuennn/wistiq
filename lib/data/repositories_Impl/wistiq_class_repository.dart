@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:wistiq_project/data/hive/hive_boxes/wistiq_class_hb.dart';
 import 'package:wistiq_project/data/hive/hive_box.dart';
-import 'package:wistiq_project/data/mapper/wistiq_class_mapper.dart';
+import 'package:wistiq_project/core/mapper/wistiq_class_mapper.dart';
 import 'package:wistiq_project/domain/entities/wistiq_class_entity.dart';
 import 'package:wistiq_project/domain/repositories/wistiq_class_repository.dart';
 

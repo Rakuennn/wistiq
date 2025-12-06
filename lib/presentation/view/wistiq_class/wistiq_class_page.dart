@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_deck_enroll_vm.dart';
-import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_page_vm.dart';
+import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_deck_enrollment_state.dart';
+import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_page_state.dart';
 import 'package:wistiq_project/core/widgets/dashed_border.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/widgets/status_card.dart';
 import 'package:wistiq_project/presentation/view/wistiq_class/widgets/tag_card.dart';
@@ -21,8 +21,8 @@ class WistiqClassPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final wtqPageViewModel = ref.watch(wtqPageViewModelProvider(wtqClassId));
-    final wtqDeckEnrollViewModel = ref.watch(wtqDeckEnrollViewModelProvider(wtqClassId));
+    final wtqPageState = ref.watch(wtqPageStateProvider(wtqClassId));
+    final wtqDeckEnrollViewModel = ref.watch(deckEnrollmentStateProvider(wtqClassId));
 
     final newDeckNameCtrl = useTextEditingController();
 
@@ -62,7 +62,7 @@ class WistiqClassPage extends HookConsumerWidget {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 16, right: 16),
-          child: wtqPageViewModel.when(
+          child: wtqPageState.when(
             skipLoadingOnReload: true,
             error: (e, s) => Scaffold(body: Center(child: Text('fail to fetch Wistiq Class: $e'))),
             loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
@@ -85,7 +85,7 @@ class WistiqClassPage extends HookConsumerWidget {
                     ),
                     IconButton(
                       onPressed: () =>
-                          ref.read(wtqPageViewModelProvider(wtqClassId).notifier).toggleFavorite(),
+                          ref.read(wtqPageStateProvider(wtqClassId).notifier).toggleFavorite(),
                       icon: Icon(data.isFavorite ? Icons.star : Icons.star_border),
                     ),
                   ],
@@ -158,8 +158,8 @@ class WistiqClassPage extends HookConsumerWidget {
                                   final name = newDeckNameCtrl.text.trim();
 
                                   ref
-                                      .read(wtqDeckEnrollViewModelProvider(wtqClassId).notifier)
-                                      .createDeck(name);
+                                      .read(deckEnrollmentStateProvider(wtqClassId).notifier)
+                                      .createDeck(deckName: name);
                                   Navigator.pop(context);
                                 },
                                 child: const Text("Create"),

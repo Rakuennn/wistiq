@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:wistiq_project/presentation/state_controller/deck/deck_tags.dart';
-import 'package:wistiq_project/presentation/state_controller/deck/model/deck_tags_model.dart';
+import 'package:wistiq_project/presentation/state_controller/deck/deck_tags_state.dart';
+import 'package:wistiq_project/presentation/state_controller/deck/model/deck_tags_state_model.dart';
 import 'package:wistiq_project/presentation/state_controller/tag/tag_controller.dart';
 
 class TagCard extends ConsumerWidget {
@@ -191,7 +191,7 @@ class _TagCreationAndSelectionContent extends HookConsumerWidget {
 
   Widget _buildTagChip(
     BuildContext context,
-    DeckTagsModel tag,
+    DeckTagsStateModel tag,
     bool isSelected,
     DeckTags deckTagsNotifier,
   ) {

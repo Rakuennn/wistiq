@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/presentation/state_controller/tag/tag_controller.dart';
-import 'package:wistiq_project/presentation/state_controller/wistiq_class/model/wtq_tag_state.dart';
+import 'package:wistiq_project/presentation/state_controller/wistiq_class/model/wtq_tag_state_model.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_class_controller.dart';
 
-class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
+class WistiqClassTagState extends AsyncNotifier<List<WtqPageTagStateModel>> {
   final int wtqClassId;
 
-  WistiqClassTagViewModel(this.wtqClassId);
+  WistiqClassTagState(this.wtqClassId);
 
   @override
-  Future<List<WtqPageTagState>> build() async {
+  Future<List<WtqPageTagStateModel>> build() async {
     final wistiqClassTags = await ref.watch(
       wistiqClassControllerProvider(wtqClassId).selectAsync((data) => data.tags),
     );
@@ -21,7 +21,7 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
         .where((t) {
           return wistiqClassTags.any((wtqTagId) => wtqTagId == t.id);
         })
-        .map((tag) => WtqPageTagState(tag.id, tag.tagName))
+        .map((tag) => WtqPageTagStateModel(tag.id, tag.tagName))
         .toList();
 
     return filteredTags;
@@ -44,8 +44,8 @@ class WistiqClassTagViewModel extends AsyncNotifier<List<WtqPageTagState>> {
 }
 
 final wistiqClassTagsProvider =
-    AsyncNotifierProvider.family<WistiqClassTagViewModel, List<WtqPageTagState>, int>(
-      WistiqClassTagViewModel.new,
+    AsyncNotifierProvider.family<WistiqClassTagState, List<WtqPageTagStateModel>, int>(
+      WistiqClassTagState.new,
       isAutoDispose: true,
     );
 
@@ -56,7 +56,7 @@ final selectedTagIdsSetProvider = Provider.family<Set<int>, int>((ref, wtqClassI
   return tagIdList;
 });
 
-final availableTagsProvider = FutureProvider.family<List<WtqPageTagState>, int>((
+final availableTagsProvider = FutureProvider.family<List<WtqPageTagStateModel>, int>((
   ref,
   wtqClassId,
 ) async {
@@ -64,7 +64,7 @@ final availableTagsProvider = FutureProvider.family<List<WtqPageTagState>, int>(
   final allTags = await ref.watch(tagControllerProvider.future);
 
   return allTags
-      .map((tag) => WtqPageTagState(tag.id, tag.tagName))
+      .map((tag) => WtqPageTagStateModel(tag.id, tag.tagName))
       .where((tag) => !selectedTagIds.contains(tag.tagId))
       .toList();
 });

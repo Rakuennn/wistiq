@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/resources/gen/assets.gen.dart';
-import 'package:wistiq_project/presentation/state_controller/deck/deck_controller.dart';
-import 'package:wistiq_project/presentation/state_controller/deck/model/deck_controller_model.dart';
+import 'package:wistiq_project/presentation/state_controller/deck/deck_page_state.dart';
+import 'package:wistiq_project/presentation/state_controller/deck/model/deck_page_state_model.dart';
 
 class DeckHeader extends ConsumerWidget {
   const DeckHeader({
@@ -12,7 +12,7 @@ class DeckHeader extends ConsumerWidget {
     required this.wtqClassId,
   });
 
-  final DeckControllerModel deckData;
+  final DeckPageStateModel deckData;
   final int deckId;
   final int wtqClassId;
 
@@ -43,8 +43,8 @@ class DeckHeader extends ConsumerWidget {
         ),
         IconButton(
           onPressed: () => ref
-              .read(deckControllerProvider((deckId: deckId, wtqClassId: wtqClassId)).notifier)
-              .toggleFavorite(),
+              .read(deckPageStateProvider((deckId: deckId, wtqClassId: wtqClassId)).notifier)
+              .toggleDeckEnrollmentFavorite(),
           icon: Icon(deckData.isFavorite ? Icons.star : Icons.star_border),
         ),
       ],

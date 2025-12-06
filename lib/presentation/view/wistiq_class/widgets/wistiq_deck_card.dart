@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:wistiq_project/presentation/view/deck/deck_page.dart';
-import 'package:wistiq_project/presentation/state_controller/wistiq_class/model/wtq_deck_enroll_state.dart';
+import 'package:wistiq_project/presentation/state_controller/wistiq_class/model/wtq_deck_enrollment_state_model.dart';
 
 class WistiqDeckCard extends StatelessWidget {
-  final WtqDeckEnrollState deckData;
+  final WtqDeckEnrollmentStateModel deckData;
   final int wtqClassId;
 
   const WistiqDeckCard({super.key, required this.deckData, required this.wtqClassId});
@@ -38,7 +38,7 @@ class WistiqDeckCard extends StatelessWidget {
             height: 112,
             child: Row(
               children: [
-                Expanded(child: deckData.profileIcon),
+                const Expanded(child: Icon(Icons.person, size: 48)),
                 SizedBox(width: 30),
                 Expanded(
                   flex: 2,

@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:wistiq_project/data/hive/hive_box.dart';
 import 'package:wistiq_project/data/hive/hive_boxes/_hive_models.dart';
-import 'package:wistiq_project/data/mapper/card_mapper.dart';
+import 'package:wistiq_project/core/mapper/card_mapper.dart';
 import 'package:wistiq_project/domain/entities/card_entity.dart';
 import 'package:wistiq_project/domain/repositories/card_repository.dart';
 

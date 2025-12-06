@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/deck_card_state.dart';
-import 'package:wistiq_project/presentation/state_controller/deck/deck_controller.dart';
+import 'package:wistiq_project/presentation/state_controller/deck/deck_page_state.dart';
 import 'package:wistiq_project/presentation/state_controller/selection/card_selection_controller.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/_deck_widgets.dart';
 import 'package:wistiq_project/presentation/view/study_selection/study_selection.dart';
@@ -17,7 +17,7 @@ class DeckPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final deckState = ref.watch(deckControllerProvider((deckId: deckId, wtqClassId: wtqClassId)));
+    final deckState = ref.watch(deckPageStateProvider((deckId: deckId, wtqClassId: wtqClassId)));
     final deckCardState = ref.watch(deckCardStateProvider(deckId));
     final selection = useCardSelection();
     final cardSelectedIds = selection.selectedIds;

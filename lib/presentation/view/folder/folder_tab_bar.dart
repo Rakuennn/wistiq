@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:wistiq_project/presentation/state_controller/folder/folder_page_controller.dart';
+import 'package:wistiq_project/presentation/state_controller/folder/folder_controller.dart';
 import 'package:wistiq_project/presentation/view/folder/widgets/tab_item.dart';
 import 'package:wistiq_project/presentation/view/folder/widgets/folder_list_view.dart';
 
@@ -10,7 +10,7 @@ class FolderTabBar extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final folderNotifier = ref.read(folderPageControllerProvider.notifier);
+    final folderNotifier = ref.read(folderControllerProvider.notifier);
     final newClassNameCtrl = useTextEditingController();
 
     return DefaultTabController(

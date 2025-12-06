@@ -6,9 +6,9 @@ import 'package:wistiq_project/core/exception/global_error_service.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/presentation/view/bottom_navigator/nav_shell.dart';
+import 'package:wistiq_project/presentation/view/nav_shell.dart';
 import 'package:wistiq_project/data/hive/hive_service.dart';
-import 'package:wistiq_project/presentation/state_controller/user_controller.dart';
+import 'package:wistiq_project/presentation/state_controller/user/user_controller.dart';
 
 void main() {
   runZonedGuarded(
