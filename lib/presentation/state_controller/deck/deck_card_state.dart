@@ -16,7 +16,6 @@ class DeckCardState extends AsyncNotifier<List<DeckCardStateModel>> {
     final deckCards = await ref.watch(
       deckControllerProvider(deckId).selectAsync((data) => data.deckCards),
     );
-
     final cardList = await ref.read(deckServiceProvider).fetchCardEntitiesForDeck(deckId);
 
     final validCards = cardList.map((e) {

@@ -47,6 +47,13 @@ class WistiqClassService {
     await _wistiqClassRepository.updateWistiqClass(wtqClass);
   }
 
+  Future<List<DeckEntity>> fetchDecksForWtqClass(int wtqClassId) async {
+    final wtqClass = await fetchWistiqClassById(wtqClassId);
+    final wtqClassDecksIds = wtqClass.enrolledDecks.map((e) => e.deckId).toList();
+    final fetchDecks = await _deckRepository.fetchDecksByIds(wtqClassDecksIds);
+    return fetchDecks;
+  }
+
   Future<void> addTagToWtqClass({required int wtqClassId, required int tagId}) async {
     final currentWtqClass = await fetchWistiqClassById(wtqClassId);
     if (currentWtqClass.tags.contains(tagId)) return;
@@ -54,7 +61,7 @@ class WistiqClassService {
     final newTags = [...currentWtqClass.tags, tagId];
     final updatedWtqClass = currentWtqClass.copyWith(tags: newTags);
 
-    await updateWistiqClass(updatedWtqClass);
+    await _wistiqClassRepository.updateWistiqClass(updatedWtqClass);
   }
 
   Future<void> removeTagFromWtqClass({required int wtqClassId, required int tagId}) async {
@@ -64,7 +71,7 @@ class WistiqClassService {
     final newTags = currentWtqClass.tags.where((id) => id != tagId).toList();
     final updatedWtqClass = currentWtqClass.copyWith(tags: newTags);
 
-    await updateWistiqClass(updatedWtqClass);
+    await _wistiqClassRepository.updateWistiqClass(updatedWtqClass);
   }
 
   Future<void> addWtqDeck({required int wtqClassId, required int deckId}) async {
@@ -87,6 +94,19 @@ class WistiqClassService {
     await _wistiqClassRepository.updateWistiqClass(addNewDeckToWistiqClass);
   }
 
+  Future<void> removeWtqDeck({required int deckId, required int wtqClassId}) async {
+    final wistiqClass = await _wistiqClassRepository.fetchWistiqClassById(wtqClassId);
+    if (wistiqClass == null) {
+      throw Exception('Wistiq class not found');
+    }
+    final updatedWistiqClass = wistiqClass.copyWith(
+      enrolledDecks: wistiqClass.enrolledDecks
+          .where((element) => element.deckId != deckId)
+          .toList(),
+    );
+    await _wistiqClassRepository.updateWistiqClass(updatedWistiqClass);
+  }
+
   Future<void> createAndAddDeck({
     required int wtqClassId,
     required String deckName,
@@ -102,19 +122,6 @@ class WistiqClassService {
     );
     final newDeckId = await _deckRepository.createDeck(newDeck);
     await addWtqDeck(wtqClassId: wtqClassId, deckId: newDeckId);
-  }
-
-  Future<void> removeWtqDeck({required int deckId, required int wtqClassId}) async {
-    final wistiqClass = await _wistiqClassRepository.fetchWistiqClassById(wtqClassId);
-    if (wistiqClass == null) {
-      throw Exception('Wistiq class not found');
-    }
-    final updatedWistiqClass = wistiqClass.copyWith(
-      enrolledDecks: wistiqClass.enrolledDecks
-          .where((element) => element.deckId != deckId)
-          .toList(),
-    );
-    await _wistiqClassRepository.updateWistiqClass(updatedWistiqClass);
   }
 
   Future<DeckEnrollmentModel> toggleFavorite({required int deckId, required int wtqClassId}) async {

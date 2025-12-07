@@ -1,9 +1,12 @@
-class ClassEnrollmentModel {
-  int wtqClassId;
-  DateTime lastReviewedAt;
-  bool isFavorite;
+import 'package:flutter/foundation.dart';
 
-  ClassEnrollmentModel({
+@immutable
+class ClassEnrollmentModel {
+  final int wtqClassId;
+  final DateTime lastReviewedAt;
+  final bool isFavorite;
+
+  const ClassEnrollmentModel({
     required this.wtqClassId,
     required this.lastReviewedAt,
     required this.isFavorite,

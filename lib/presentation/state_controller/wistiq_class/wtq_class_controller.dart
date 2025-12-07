@@ -25,12 +25,12 @@ class WistiqClassController extends AsyncNotifier<WistiqClassControllerModel> {
   }
 
   FutureOr<void> createDeckInWistiqClass({required String deckName}) async {
-    final userControllerData = await ref.watch(userControllerProvider.future);
+    final userId = await ref.read(userControllerProvider.selectAsync((data) => data.id));
 
     final deckService = ref.read(deckServiceProvider);
     final newDeckId = await deckService.createDeck(
       newDeckName: deckName,
-      ownerId: userControllerData.id,
+      ownerId: userId,
     );
 
     final wistiqClassService = ref.read(wistiqClassServiceProvider);

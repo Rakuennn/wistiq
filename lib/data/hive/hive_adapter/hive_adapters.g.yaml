@@ -81,14 +81,14 @@ types:
         index: 2
   ClassEnrollmentModel:
     typeId: 7
-    nextIndex: 3
+    nextIndex: 4
     fields:
-      classId:
-        index: 0
       lastReviewedAt:
         index: 1
       isFavorite:
         index: 2
+      wtqClassId:
+        index: 3
   DeckEnrollmentModel:
     typeId: 8
     nextIndex: 4
@@ -103,7 +103,7 @@ types:
         index: 3
   DeckCardModel:
     typeId: 9
-    nextIndex: 5
+    nextIndex: 7
     fields:
       cardId:
         index: 0
@@ -115,3 +115,7 @@ types:
         index: 3
       isFavorite:
         index: 4
+      interval:
+        index: 5
+      easeFactor:
+        index: 6

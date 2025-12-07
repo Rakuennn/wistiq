@@ -1,10 +1,13 @@
-class DeckEnrollmentModel {
-  int deckId;
-  int progress;
-  DateTime lastReviewedAt;
-  bool isFavorite;
+import 'package:flutter/foundation.dart';
 
-  DeckEnrollmentModel({
+@immutable
+class DeckEnrollmentModel {
+  final int deckId;
+  final int progress;
+  final DateTime lastReviewedAt;
+  final bool isFavorite;
+
+  const DeckEnrollmentModel({
     required this.deckId,
     required this.progress,
     required this.lastReviewedAt,

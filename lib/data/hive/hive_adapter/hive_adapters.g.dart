@@ -306,7 +306,7 @@ class ClassEnrollmentModelAdapter extends TypeAdapter<ClassEnrollmentModel> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return ClassEnrollmentModel(
-      wtqClassId: (fields[0] as num).toInt(),
+      wtqClassId: (fields[3] as num).toInt(),
       lastReviewedAt: fields[1] as DateTime,
       isFavorite: fields[2] as bool,
     );
@@ -316,12 +316,12 @@ class ClassEnrollmentModelAdapter extends TypeAdapter<ClassEnrollmentModel> {
   void write(BinaryWriter writer, ClassEnrollmentModel obj) {
     writer
       ..writeByte(3)
-      ..writeByte(0)
-      ..write(obj.wtqClassId)
       ..writeByte(1)
       ..write(obj.lastReviewedAt)
       ..writeByte(2)
-      ..write(obj.isFavorite);
+      ..write(obj.isFavorite)
+      ..writeByte(3)
+      ..write(obj.wtqClassId);
   }
 
   @override
@@ -393,6 +393,8 @@ class DeckCardModelAdapter extends TypeAdapter<DeckCardModel> {
       cardStatus: fields[1] as CardStatus,
       lastReviewedAt: fields[2] as DateTime,
       nextReviewedAt: fields[3] as DateTime,
+      interval: fields[5] == null ? 0 : (fields[5] as num).toInt(),
+      easeFactor: fields[6] == null ? 2.5 : (fields[6] as num).toDouble(),
       isFavorite: fields[4] as bool,
     );
   }
@@ -400,7 +402,7 @@ class DeckCardModelAdapter extends TypeAdapter<DeckCardModel> {
   @override
   void write(BinaryWriter writer, DeckCardModel obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.cardId)
       ..writeByte(1)
@@ -410,7 +412,11 @@ class DeckCardModelAdapter extends TypeAdapter<DeckCardModel> {
       ..writeByte(3)
       ..write(obj.nextReviewedAt)
       ..writeByte(4)
-      ..write(obj.isFavorite);
+      ..write(obj.isFavorite)
+      ..writeByte(5)
+      ..write(obj.interval)
+      ..writeByte(6)
+      ..write(obj.easeFactor);
   }
 
   @override

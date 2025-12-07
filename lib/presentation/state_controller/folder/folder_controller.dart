@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/domain/service/folder_service.dart';
-import 'package:wistiq_project/domain/service/wistiq_class_service.dart';
-import 'package:wistiq_project/presentation/state_controller/user/user_controller.dart';
 import 'package:wistiq_project/presentation/state_controller/folder/model/folder_controller_model.dart';
+import 'package:wistiq_project/presentation/state_controller/user/user_controller.dart';
+import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_class_controller.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_deck_enrollment_state.dart';
 
 class FolderController extends AsyncNotifier<List<FolderControllerModel>> {
@@ -13,22 +13,29 @@ class FolderController extends AsyncNotifier<List<FolderControllerModel>> {
     final userEnrolledClasses = await ref.watch(
       userControllerProvider.selectAsync((data) => data.enrolledClasses),
     );
-    final folderData = await ref.read(wistiqClassServiceProvider).fetchWistiqClasses();
 
-    final result = userEnrolledClasses.map((classEnroll) async {
-      final wtqClass = folderData.firstWhere((element) => element.id == classEnroll.wtqClassId);
-      final wtqDeckEnroll = await ref.watch(deckEnrollmentStateProvider(wtqClass.id).future);
-      final cardCount = wtqDeckEnroll.fold<int>(0, (prev, elem) => prev + elem.totalCards);
+    final result = await Future.wait(
+      userEnrolledClasses.map((classEnroll) async {
+        final wtqClass = await ref.watch(
+          wistiqClassControllerProvider(classEnroll.wtqClassId).future,
+        );
 
-      return FolderControllerModel(
-        cardCount: cardCount,
-        wtqClassId: wtqClass.id,
-        wtqClassName: wtqClass.className,
-        isFavorite: classEnroll.isFavorite,
-      );
-    }).toList();
+        final wtqDeckEnroll = await ref.watch(
+          deckEnrollmentStateProvider(classEnroll.wtqClassId).future,
+        );
 
-    return Future.wait(result);
+        final cardCount = wtqDeckEnroll.fold<int>(0, (prev, elem) => prev + elem.totalCards);
+
+        return FolderControllerModel(
+          cardCount: cardCount,
+          wtqClassId: wtqClass.id,
+          wtqClassName: wtqClass.className,
+          isFavorite: classEnroll.isFavorite,
+        );
+      }),
+    );
+
+    return result;
   }
 
   Future<void> createNewWTQClass(String className) async {

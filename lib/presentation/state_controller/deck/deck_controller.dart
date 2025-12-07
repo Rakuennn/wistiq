@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/core/mapper/deck_mapper.dart';
 import 'package:wistiq_project/domain/service/deck_service.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/model/deck_controller_model.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_deck_enrollment_state.dart';
@@ -15,7 +14,14 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
   FutureOr<DeckControllerModel> build() async {
     final deckService = ref.read(deckServiceProvider);
     final deckData = await deckService.fetchDeckById(deckId);
-    return deckData.toControllerModel();
+    return DeckControllerModel(
+      id: deckData.id,
+      ownerId: deckData.ownerId,
+      deckName: deckData.deckName,
+      visibilityLevel: deckData.visibilityLevel,
+      deckCards: deckData.deckCards,
+      tags: deckData.tags,
+    );
   }
 
   Future<void> addTag(int tagId) async {

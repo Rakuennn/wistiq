@@ -19,4 +19,22 @@ class DeckEntity {
     required this.tags,
     required this.visibilityLevel,
   });
+
+  DeckEntity copyWith({
+    int? id,
+    int? ownerId,
+    String? deckName,
+    List<DeckCardModel>? deckCards,
+    List<int>? tags,
+    VisibilityLevel? visibilityLevel,
+  }) {
+    return DeckEntity(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      deckName: deckName ?? this.deckName,
+      deckCards: deckCards ?? this.deckCards,
+      tags: tags ?? this.tags,
+      visibilityLevel: visibilityLevel ?? this.visibilityLevel,
+    );
+  }
 }

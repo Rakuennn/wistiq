@@ -17,4 +17,22 @@ class DeckControllerModel {
     required this.tags,
     required this.visibilityLevel,
   });
+
+  DeckControllerModel copyWith({
+    int? id,
+    int? ownerId,
+    String? deckName,
+    List<DeckCardModel>? deckCards,
+    List<int>? tags,
+    VisibilityLevel? visibilityLevel,
+  }) {
+    return DeckControllerModel(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      deckName: deckName ?? this.deckName,
+      deckCards: deckCards ?? this.deckCards,
+      tags: tags ?? this.tags,
+      visibilityLevel: visibilityLevel ?? this.visibilityLevel,
+    );
+  }
 }

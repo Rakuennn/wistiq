@@ -42,23 +42,23 @@ class DeckService {
   }
 
   Future<DeckEntity> addTagToDeck(int deckId, int tagId) async {
-    DeckEntity deck = await _deckRepository.fetchDeckById(deckId);
-    deck.tags.add(tagId);
-    await _deckRepository.updateDeck(deck);
-    return deck;
+    final deck = await _deckRepository.fetchDeckById(deckId);
+    final updatedDeck = deck.copyWith(tags: [...deck.tags, tagId]);
+    await _deckRepository.updateDeck(updatedDeck);
+    return updatedDeck;
   }
 
   Future<DeckEntity> removeTagFromDeck(int deckId, int tagId) async {
-    DeckEntity deck = await _deckRepository.fetchDeckById(deckId);
-    deck.tags.remove(tagId);
-    await _deckRepository.updateDeck(deck);
-    return deck;
+    final deck = await _deckRepository.fetchDeckById(deckId);
+    final updatedDeck = deck.copyWith(tags: deck.tags.where((id) => id != tagId).toList());
+    await _deckRepository.updateDeck(updatedDeck);
+    return updatedDeck;
   }
 
   Future<void> addCardToDeck(int deckId, int cardId) async {
-    DeckEntity deck = await _deckRepository.fetchDeckById(deckId);
+    final deck = await _deckRepository.fetchDeckById(deckId);
 
-    DeckCardModel card = DeckCardModel(
+    final card = DeckCardModel(
       cardId: cardId,
       cardStatus: CardStatus.NEW,
       lastReviewedAt: DateTime.now(),
@@ -67,16 +67,21 @@ class DeckService {
       easeFactor: 2.5,
       isFavorite: false,
     );
-    deck.deckCards.add(card);
-    await _deckRepository.updateDeck(deck);
+
+    final updatedDeck = deck.copyWith(deckCards: [...deck.deckCards, card]);
+    await _deckRepository.updateDeck(updatedDeck);
   }
 
   Future<void> updateCardProgress(int deckId, DeckCardModel updatedCard) async {
-    DeckEntity deck = await _deckRepository.fetchDeckById(deckId);
+    final deck = await _deckRepository.fetchDeckById(deckId);
     final index = deck.deckCards.indexWhere((c) => c.cardId == updatedCard.cardId);
+
     if (index != -1) {
-      deck.deckCards[index] = updatedCard;
-      await _deckRepository.updateDeck(deck);
+      final updatedCards = List<DeckCardModel>.from(deck.deckCards);
+      updatedCards[index] = updatedCard;
+
+      final updatedDeck = deck.copyWith(deckCards: updatedCards);
+      await _deckRepository.updateDeck(updatedDeck);
     }
   }
 
