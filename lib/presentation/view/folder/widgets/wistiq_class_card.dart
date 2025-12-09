@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/core/widgets/slide_animation.dart';
 import 'package:wistiq_project/presentation/state_controller/folder/folder_controller.dart';
 
 class WistiqClassCard extends ConsumerWidget {
@@ -23,22 +24,25 @@ class WistiqClassCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Padding(
       padding: const EdgeInsets.all(8),
-      child: Material(
-        child: InkWell(
-          onTap: onTap,
-          splashFactory: InkRipple.splashFactory,
-          borderRadius: BorderRadius.all(Radius.circular(25)),
-          child: Dismissible(
-            key: ValueKey<int>(classId),
-            onDismissed: (DismissDirection direction) {
-              ref.read(folderControllerProvider.notifier).deleteWTQClass(classId);
-            },
+      child: SlidableItem(
+        maxSlide: 65,
+        action: DeleteSlideAction(
+          borderRadius: BorderRadiusGeometry.all(Radius.circular(25)),
+          padding: EdgeInsetsGeometry.all(6),
+          onTap: () => ref.read(folderControllerProvider.notifier).deleteWTQClass(classId),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            splashFactory: InkRipple.splashFactory,
+            borderRadius: BorderRadius.all(Radius.circular(25)),
             child: Ink(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
                 borderRadius: BorderRadius.all(Radius.circular(25)),
                 border: Border.fromBorderSide(BorderSide(color: Colors.white)),
               ),
-              width: 336,
               height: 112,
               child: Row(
                 children: [

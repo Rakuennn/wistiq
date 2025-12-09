@@ -23,9 +23,7 @@ class WistiqClassPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final wtqPageState = ref.watch(wtqPageStateProvider(wtqClassId));
     final wtqDeckEnrollViewModel = ref.watch(deckEnrollmentStateProvider(wtqClassId));
-
     final newDeckNameCtrl = useTextEditingController();
-
     final decks = wtqDeckEnrollViewModel.value ?? [];
     final newCount = decks.fold<int>(0, (sum, item) => sum + item.newCount);
     final learningCount = decks.fold<int>(0, (sum, item) => sum + item.learningCount);
