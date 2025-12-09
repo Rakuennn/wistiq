@@ -5,11 +5,11 @@ import 'package:wistiq_project/core/Enum/flash_card_rating.dart';
 import 'package:wistiq_project/domain/service/deck_service.dart';
 import 'package:wistiq_project/presentation/state_controller/flash_card/model/flash_card_session_model.dart';
 
-class FlashCardSession extends AsyncNotifier<FlashCardSessionStateModel> {
+class FlashCardSessionController extends AsyncNotifier<FlashCardSessionStateModel> {
   final List<int> cardIds;
   final int deckId;
 
-  FlashCardSession(({int deckId, List<int> cardIds}) args)
+  FlashCardSessionController(({int deckId, List<int> cardIds}) args)
     : deckId = args.deckId,
       cardIds = args.cardIds;
 
@@ -55,9 +55,9 @@ class FlashCardSession extends AsyncNotifier<FlashCardSessionStateModel> {
   }
 }
 
-final flashCardSFlashCardSessionProvider =
+final flashCardSessionControllerProvider =
     AsyncNotifierProvider.family<
-      FlashCardSession,
+      FlashCardSessionController,
       FlashCardSessionStateModel,
       ({List<int> cardIds, int deckId})
-    >(isAutoDispose: true, FlashCardSession.new);
+    >(isAutoDispose: true, FlashCardSessionController.new);

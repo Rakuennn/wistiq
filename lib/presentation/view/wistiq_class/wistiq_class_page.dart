@@ -180,7 +180,6 @@ class WistiqClassPage extends HookConsumerWidget {
                     ),
                   ),
                 ),
-
                 wtqDeckEnrollViewModel.when(
                   skipLoadingOnReload: true,
                   error: (e, s) =>
@@ -188,11 +187,12 @@ class WistiqClassPage extends HookConsumerWidget {
                   loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
                   data: (data) => Column(
                     children: [
-                      ...data.map((e) => WistiqDeckCard(deckData: e, wtqClassId: wtqClassId)),
+                      ...data.map(
+                        (e) => WistiqDeckCard(deckData: e, wtqClassId: wtqClassId),
+                      ),
                     ],
                   ),
                 ),
-
                 SizedBox(height: 100),
               ],
             ),

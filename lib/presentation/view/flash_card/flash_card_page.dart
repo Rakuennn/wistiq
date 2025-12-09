@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/core/Enum/flash_card_rating.dart';
-import 'package:wistiq_project/presentation/state_controller/flash_card/flash_card_session.dart';
+import 'package:wistiq_project/presentation/state_controller/flash_card/flash_card_session_controller.dart';
 
 class FlashCardPage extends HookConsumerWidget {
   const FlashCardPage({
@@ -18,10 +18,10 @@ class FlashCardPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sessionState = ref.watch(
-      flashCardSFlashCardSessionProvider((cardIds: selectedIds, deckId: deckId)),
+      flashCardSessionControllerProvider((cardIds: selectedIds, deckId: deckId)),
     );
     final controller = ref.read(
-      flashCardSFlashCardSessionProvider((cardIds: selectedIds, deckId: deckId)).notifier,
+      flashCardSessionControllerProvider((cardIds: selectedIds, deckId: deckId)).notifier,
     );
 
     return sessionState.when(

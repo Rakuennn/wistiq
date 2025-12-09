@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/domain/service/card_service.dart';
 import 'package:wistiq_project/domain/service/deck_service.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/model/deck_controller_model.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_deck_enrollment_state.dart';
@@ -41,6 +42,11 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
 
     ref.invalidateSelf();
     ref.invalidate(deckEnrollmentStateProvider);
+  }
+
+  Future<void> deleteCardAndCardDeck(int cardId) async {
+    await ref.read(cardServiceProvider).deleteCardAndCardDeck(deckId, cardId);
+    ref.invalidateSelf();
   }
 }
 

@@ -67,7 +67,7 @@ class MyApp extends ConsumerWidget {
         loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
         error: (e, _) => Scaffold(body: Center(child: Text('fail to fetch user: $e'))),
         data: (user) {
-          return const NavShell();
+          return NavShell();
         },
       ),
     );

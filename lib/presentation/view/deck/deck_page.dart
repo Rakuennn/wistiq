@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:wistiq_project/core/widgets/slide_animation.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/deck_card_state.dart';
+import 'package:wistiq_project/presentation/state_controller/deck/deck_controller.dart';
 import 'package:wistiq_project/presentation/state_controller/deck/deck_page_state.dart';
 import 'package:wistiq_project/presentation/state_controller/selection/card_selection_controller.dart';
 import 'package:wistiq_project/presentation/view/deck/widgets/_deck_widgets.dart';
@@ -82,18 +84,31 @@ class DeckPage extends HookConsumerWidget {
                       children: [
                         ...data.map((e) {
                           final isSelected = cardSelectedIds.contains(e.id);
-                          return WordCard(
-                            font: e.font,
-                            back: e.back,
-                            cardColor: Colors.white,
-                            isFavorite: e.isFavorite,
-                            isSelected: isSelected,
-                            onLongPress: () => selection.toggle(e.id),
-                            onTap: () {
-                              if (cardSelectedIds.isNotEmpty) {
-                                selection.toggle(e.id);
-                              }
-                            },
+                          return Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: SlidableItem(
+                              maxSlide: 65,
+                              action: DeleteSlideAction(
+                                padding: const EdgeInsets.all(4.0),
+                                borderRadius: BorderRadius.circular(25),
+                                onTap: () => ref
+                                    .read(deckControllerProvider(deckId).notifier)
+                                    .deleteCardAndCardDeck(e.id),
+                              ),
+                              child: WordCard(
+                                font: e.font,
+                                back: e.back,
+                                cardColor: Colors.white,
+                                isFavorite: e.isFavorite,
+                                isSelected: isSelected,
+                                onLongPress: () => selection.toggle(e.id),
+                                onTap: () {
+                                  if (cardSelectedIds.isNotEmpty) {
+                                    selection.toggle(e.id);
+                                  }
+                                },
+                              ),
+                            ),
                           );
                         }),
                       ],
