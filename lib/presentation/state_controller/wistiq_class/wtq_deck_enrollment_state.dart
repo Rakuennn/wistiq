@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/enum/card_status.dart';
 import 'package:wistiq_project/core/models/deck_enrollment_model.dart';
-import 'package:wistiq_project/domain/service/wistiq_class_service.dart';
+import 'package:wistiq_project/data/repositories/deck/deck_repository_hive.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/model/wtq_deck_enrollment_state_model.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_class_controller.dart';
 
@@ -17,7 +17,8 @@ class WtqDeckEnrollmentState extends AsyncNotifier<List<WtqDeckEnrollmentStateMo
       wistiqClassControllerProvider(wtqClassId).selectAsync((data) => data.enrolledDecks),
     );
 
-    final decks = await ref.read(wistiqClassServiceProvider).fetchDecksForWtqClass(wtqClassId);
+    final deckIds = enrolledDecks.map((e) => e.deckId).toList();
+    final decks = await ref.read(deckRepositoryProvider).fetchDecksByIds(deckIds);
 
     final result = decks.map((e) {
       final deckEnrollmentData = enrolledDecks.firstWhere((element) => element.deckId == e.id);

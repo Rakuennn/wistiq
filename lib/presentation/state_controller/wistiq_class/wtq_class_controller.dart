@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/core/mapper/wistiq_class_mapper.dart';
-import 'package:wistiq_project/domain/service/deck_service.dart';
-import 'package:wistiq_project/domain/service/wistiq_class_service.dart';
+import 'package:wistiq_project/core/logging/app_logger.dart';
+import 'package:wistiq_project/core/models/deck_enrollment_model.dart';
+import 'package:wistiq_project/data/repositories/wistiq_class/wistiq_class_repository_hive.dart';
+import 'package:wistiq_project/domain/use_cases/deck/create_deck_use_case.dart';
+import 'package:wistiq_project/presentation/mappers/wistiq_class_presentation_mapper.dart';
 import 'package:wistiq_project/presentation/state_controller/user/user_controller.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/model/wtq_controller_model.dart';
 
@@ -13,49 +15,117 @@ class WistiqClassController extends AsyncNotifier<WistiqClassControllerModel> {
 
   @override
   FutureOr<WistiqClassControllerModel> build() async {
-    final wistiqClassService = ref.read(wistiqClassServiceProvider);
-    final fetchWistiqClasses = await wistiqClassService.fetchWistiqClassById(wtqClassId);
-    return fetchWistiqClasses.toControllerModel();
+    AppLogger.methodCall('WistiqClassController', 'build', params: {'wtqClassId': wtqClassId});
+
+    final wtqClass = await ref.read(wistiqClassRepositoryProvider).fetchWistiqClassById(wtqClassId);
+    if (wtqClass == null) {
+      throw Exception('Wistiq Class not found');
+    }
+    return wtqClass.toControllerModel();
   }
 
   FutureOr<void> removeDeckFromWistiqClass({required int deckId}) async {
-    final wistiqClassService = ref.read(wistiqClassServiceProvider);
-    await wistiqClassService.removeWtqDeck(deckId: deckId, wtqClassId: wtqClassId);
+    AppLogger.methodCall(
+      'WistiqClassController',
+      'removeDeckFromWistiqClass',
+      params: {'deckId': deckId},
+    );
+
+    final repo = ref.read(wistiqClassRepositoryProvider);
+    final wtqClass = await repo.fetchWistiqClassById(wtqClassId);
+    if (wtqClass == null) return;
+
+    final updatedDecks = wtqClass.enrolledDecks.where((d) => d.deckId != deckId).toList();
+    await repo.updateWistiqClass(wtqClass.copyWith(enrolledDecks: updatedDecks));
     ref.invalidateSelf();
   }
 
   FutureOr<void> createDeckInWistiqClass({required String deckName}) async {
-    final userId = await ref.read(userControllerProvider.selectAsync((data) => data.id));
-
-    final deckService = ref.read(deckServiceProvider);
-    final newDeckId = await deckService.createDeck(
-      newDeckName: deckName,
-      ownerId: userId,
+    AppLogger.methodCall(
+      'WistiqClassController',
+      'createDeckInWistiqClass',
+      params: {'deckName': deckName},
     );
 
-    final wistiqClassService = ref.read(wistiqClassServiceProvider);
-    await wistiqClassService.addWtqDeck(deckId: newDeckId, wtqClassId: wtqClassId);
-    ref.invalidateSelf();
+    final userId = await ref.read(userControllerProvider.selectAsync((data) => data.id));
+
+    final result = await ref
+        .read(createDeckUseCaseProvider)
+        .execute(deckName: deckName, ownerId: userId);
+
+    await result.when(
+      success: (newDeckId) async {
+        final repo = ref.read(wistiqClassRepositoryProvider);
+        final wtqClass = await repo.fetchWistiqClassById(wtqClassId);
+        if (wtqClass == null) return;
+
+        final newEnrollment = DeckEnrollmentModel(
+          deckId: newDeckId,
+          isFavorite: false,
+          progress: 0,
+          lastReviewedAt: DateTime.now(),
+        );
+
+        await repo.updateWistiqClass(
+          wtqClass.copyWith(enrolledDecks: [...wtqClass.enrolledDecks, newEnrollment]),
+        );
+
+        ref.invalidateSelf();
+      },
+      failure: (error) {
+        AppLogger.error('Failed to create deck', error: error);
+      },
+    );
   }
 
   FutureOr<void> addTagToWtqClass(int tagId) async {
-    final wistiqClassService = ref.read(wistiqClassServiceProvider);
+    AppLogger.methodCall('WistiqClassController', 'addTagToWtqClass', params: {'tagId': tagId});
 
-    await wistiqClassService.addTagToWtqClass(tagId: tagId, wtqClassId: wtqClassId);
+    final repo = ref.read(wistiqClassRepositoryProvider);
+    final wtqClass = await repo.fetchWistiqClassById(wtqClassId);
+    if (wtqClass == null) return;
+
+    await repo.updateWistiqClass(wtqClass.copyWith(tags: [...wtqClass.tags, tagId]));
     ref.invalidateSelf();
   }
 
   FutureOr<void> removeWtqClassTag(int tagId) async {
-    final wistiqClassService = ref.read(wistiqClassServiceProvider);
+    AppLogger.methodCall('WistiqClassController', 'removeWtqClassTag', params: {'tagId': tagId});
 
-    await wistiqClassService.removeTagFromWtqClass(tagId: tagId, wtqClassId: wtqClassId);
+    final repo = ref.read(wistiqClassRepositoryProvider);
+    final wtqClass = await repo.fetchWistiqClassById(wtqClassId);
+    if (wtqClass == null) return;
+
+    await repo.updateWistiqClass(
+      wtqClass.copyWith(tags: wtqClass.tags.where((id) => id != tagId).toList()),
+    );
     ref.invalidateSelf();
   }
 
   FutureOr<void> toggleDeckEnrollmentFavorite({required int deckId}) async {
-    await ref
-        .read(wistiqClassServiceProvider)
-        .toggleFavorite(deckId: deckId, wtqClassId: wtqClassId);
+    AppLogger.methodCall(
+      'WistiqClassController',
+      'toggleDeckEnrollmentFavorite',
+      params: {'deckId': deckId},
+    );
+
+    final repo = ref.read(wistiqClassRepositoryProvider);
+    final wtqClass = await repo.fetchWistiqClassById(wtqClassId);
+    if (wtqClass == null) return;
+
+    final updatedDecks = wtqClass.enrolledDecks.map((d) {
+      if (d.deckId == deckId) {
+        return DeckEnrollmentModel(
+          deckId: d.deckId,
+          isFavorite: !d.isFavorite,
+          progress: d.progress,
+          lastReviewedAt: d.lastReviewedAt,
+        );
+      }
+      return d;
+    }).toList();
+
+    await repo.updateWistiqClass(wtqClass.copyWith(enrolledDecks: updatedDecks));
     ref.invalidateSelf();
   }
 }

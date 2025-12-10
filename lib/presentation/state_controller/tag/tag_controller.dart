@@ -1,27 +1,38 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/domain/entities/tag_entity.dart';
-import 'package:wistiq_project/domain/service/tag_service.dart';
+import 'package:wistiq_project/core/logging/app_logger.dart';
+import 'package:wistiq_project/data/repositories/tag/tag_repository_hive.dart';
+import 'package:wistiq_project/presentation/mappers/tag_presentation_mapper.dart';
+import 'package:wistiq_project/presentation/state_controller/tag/model/tag_controller_model.dart';
 
-class TagController extends AsyncNotifier<List<TagEntity>> {
+class TagController extends AsyncNotifier<List<TagControllerModel>> {
   @override
-  FutureOr<List<TagEntity>> build() async {
-    final tagService = ref.watch(tagServiceProvider);
-    return await tagService.fetchTags();
+  FutureOr<List<TagControllerModel>> build() async {
+    AppLogger.methodCall('TagController', 'build');
+
+    return await ref
+        .read(tagRepositoryProvider)
+        .fetchTags()
+        .then((tags) => tags.map((tag) => tag.toControllerModel()).toList());
   }
 
   FutureOr<int> createTag({required String name}) async {
-    final newTag = await ref.read(tagServiceProvider).createTag(name);
+    AppLogger.methodCall('TagController', 'createTag', params: {'name': name});
+
+    final newTagId = await ref.read(tagRepositoryProvider).createTag(name);
     ref.invalidateSelf();
-    return newTag;
+    return newTagId;
   }
 
   FutureOr<void> deleteTag(int tagId) async {
+    AppLogger.methodCall('TagController', 'deleteTag', params: {'tagId': tagId});
+
+    await ref.read(tagRepositoryProvider).deleteTag(tagId);
     ref.invalidateSelf();
   }
 }
 
-final tagControllerProvider = AsyncNotifierProvider<TagController, List<TagEntity>>(
+final tagControllerProvider = AsyncNotifierProvider<TagController, List<TagControllerModel>>(
   TagController.new,
 );

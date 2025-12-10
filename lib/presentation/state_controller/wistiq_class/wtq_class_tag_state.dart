@@ -21,7 +21,7 @@ class WistiqClassTagState extends AsyncNotifier<List<WtqPageTagStateModel>> {
         .where((t) {
           return wistiqClassTags.any((wtqTagId) => wtqTagId == t.id);
         })
-        .map((tag) => WtqPageTagStateModel(tag.id, tag.tagName))
+        .map((tag) => WtqPageTagStateModel(tag.id, tag.name))
         .toList();
 
     return filteredTags;
@@ -64,7 +64,7 @@ final availableTagsProvider = FutureProvider.family<List<WtqPageTagStateModel>, 
   final allTags = await ref.watch(tagControllerProvider.future);
 
   return allTags
-      .map((tag) => WtqPageTagStateModel(tag.id, tag.tagName))
+      .map((tag) => WtqPageTagStateModel(tag.id, tag.name))
       .where((tag) => !selectedTagIds.contains(tag.tagId))
       .toList();
 });

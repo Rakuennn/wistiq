@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/domain/service/folder_service.dart';
+import 'package:wistiq_project/domain/use_cases/wistiq_class/create_wistiq_class_use_case.dart';
+import 'package:wistiq_project/domain/use_cases/wistiq_class/delete_wistiq_class_use_case.dart';
 import 'package:wistiq_project/presentation/state_controller/folder/model/folder_controller_model.dart';
 import 'package:wistiq_project/presentation/state_controller/user/user_controller.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/wtq_class_controller.dart';
@@ -40,21 +41,38 @@ class FolderController extends AsyncNotifier<List<FolderControllerModel>> {
 
   Future<void> createNewWTQClass(String className) async {
     final userId = await ref.read(userControllerProvider.selectAsync((data) => data.id));
-    final folderService = ref.read(folderServiceProvider);
-    await folderService.createWistiqClassAndEnroll(className: className, ownerId: userId);
 
-    ref.invalidate(userControllerProvider);
-    ref.invalidateSelf();
+    final result = await ref
+        .read(createWistiqClassUseCaseProvider)
+        .execute(className: className, ownerId: userId);
+
+    result.when(
+      success: (_) {
+        ref.invalidate(userControllerProvider);
+        ref.invalidateSelf();
+      },
+      failure: (error) {
+        // Handle error if needed
+      },
+    );
   }
 
   Future<void> deleteWTQClass(int classId) async {
     final userId = await ref.read(userControllerProvider.selectAsync((data) => data.id));
-    final folderService = ref.read(folderServiceProvider);
 
-    await folderService.deleteWistiqClassAndUnenroll(classId: classId, userId: userId);
+    final result = await ref
+        .read(deleteWistiqClassUseCaseProvider)
+        .execute(classId: classId, userId: userId);
 
-    ref.invalidate(userControllerProvider);
-    ref.invalidateSelf();
+    result.when(
+      success: (_) {
+        ref.invalidate(userControllerProvider);
+        ref.invalidateSelf();
+      },
+      failure: (error) {
+        // Handle error if needed
+      },
+    );
   }
 }
 

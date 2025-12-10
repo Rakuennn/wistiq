@@ -17,7 +17,7 @@ class DeckTags extends AsyncNotifier<List<DeckTagsStateModel>> {
 
     final filteredTags = tagController
         .where((t) => deckTags.any((deckTagId) => deckTagId == t.id))
-        .map((tag) => DeckTagsStateModel(tag.id, tag.tagName))
+        .map((tag) => DeckTagsStateModel(tag.id, tag.name))
         .toList();
 
     return filteredTags;
@@ -51,7 +51,7 @@ final availableDeckTagsProvider = FutureProvider.family<List<DeckTagsStateModel>
   final allTags = await ref.watch(tagControllerProvider.future);
 
   return allTags
-      .map((tag) => DeckTagsStateModel(tag.id, tag.tagName))
+      .map((tag) => DeckTagsStateModel(tag.id, tag.name))
       .where((tag) => !selectedTagIds.contains(tag.tagId))
       .toList();
 });

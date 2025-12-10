@@ -2,7 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/core/Enum/flash_card_rating.dart';
-import 'package:wistiq_project/domain/service/deck_service.dart';
+import 'package:wistiq_project/core/logging/app_logger.dart';
+import 'package:wistiq_project/data/repositories/card/card_repository_hive.dart';
+import 'package:wistiq_project/data/repositories/deck/deck_repository_hive.dart';
+import 'package:wistiq_project/domain/use_cases/study/process_card_review_use_case.dart';
+import 'package:wistiq_project/presentation/state_controller/flash_card/model/flash_card_model.dart';
 import 'package:wistiq_project/presentation/state_controller/flash_card/model/flash_card_session_model.dart';
 
 class FlashCardSessionController extends AsyncNotifier<FlashCardSessionStateModel> {
@@ -15,8 +19,22 @@ class FlashCardSessionController extends AsyncNotifier<FlashCardSessionStateMode
 
   @override
   FutureOr<FlashCardSessionStateModel> build() async {
-    final deckService = ref.read(deckServiceProvider);
-    final flashCards = await deckService.fetchFlashCard(deckId, cardIds);
+    AppLogger.methodCall('FlashCardSessionController', 'build', params: {'deckId': deckId});
+
+    final deck = await ref.read(deckRepositoryProvider).fetchDeckById(deckId);
+    final cards = await ref.read(cardRepositoryProvider).fetchCardByIds(cardIds);
+
+    final flashCards = cards.map((card) {
+      final matchingCard = deck.deckCards.firstWhere((c) => c.cardId == card.id);
+      return FlashCardModel(
+        cardId: card.id,
+        deckId: deckId,
+        isFavorite: matchingCard.isFavorite,
+        font: card.font,
+        back: card.back,
+        hint: card.hint,
+      );
+    }).toList();
 
     return FlashCardSessionStateModel(cards: flashCards);
   }
@@ -50,8 +68,21 @@ class FlashCardSessionController extends AsyncNotifier<FlashCardSessionStateMode
   }
 
   Future<void> _updateCardSRS(int deckId, int cardId, FlashCardRating rating) async {
-    final deckService = ref.read(deckServiceProvider);
-    await deckService.processCardReview(deckId, cardId, rating);
+    AppLogger.methodCall(
+      'FlashCardSessionController',
+      '_updateCardSRS',
+      params: {'cardId': cardId},
+    );
+
+    // ✅ Complex operation (SM-2 algorithm) → Use Case
+    final result = await ref
+        .read(processCardReviewUseCaseProvider)
+        .execute(deckId: deckId, cardId: cardId, rating: rating);
+
+    result.when(
+      success: (_) => AppLogger.info('Card review processed'),
+      failure: (error) => AppLogger.error('Failed to process card review', error: error),
+    );
   }
 }
 
