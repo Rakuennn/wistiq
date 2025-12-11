@@ -1,14 +1,14 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:wistiq_project/core/logging/crash_reporting_service.dart';
-import 'package:wistiq_project/core/logging/app_observer.dart';
-import 'package:wistiq_project/core/logging/global_error_service.dart';
+import 'package:wistiq_project/src/core/logging/crash_reporting_service.dart';
+import 'package:wistiq_project/src/core/logging/app_observer.dart';
+import 'package:wistiq_project/src/core/logging/global_error_service.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/presentation/view/nav_shell.dart';
-import 'package:wistiq_project/data/service/local/hive/hive_service.dart';
-import 'package:wistiq_project/presentation/state_controller/user/user_controller.dart';
+import 'package:wistiq_project/src/presentation/view/nav_shell.dart';
+import 'package:wistiq_project/src/data/service/local/hive/hive_service.dart';
+import 'package:wistiq_project/src/presentation/state_controller/user/user_controller.dart';
 
 void main() {
   runZonedGuarded(
