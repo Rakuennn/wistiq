@@ -7,10 +7,10 @@ import 'package:wistiq_project/data/mappers/tag_hive_mapper.dart';
 import 'package:wistiq_project/domain/entities/tag_entity.dart';
 import 'package:wistiq_project/data/repositories/tag/tag_repository.dart';
 
-class TagRepositoryImpl implements ITagRepository {
+class TagRepositoryHive implements TagRepository {
   final Box<TagHiveBox> tagBox;
 
-  TagRepositoryImpl({required this.tagBox});
+  TagRepositoryHive({required this.tagBox});
 
   @override
   Future<int> createTag(String tagName) async {
@@ -60,7 +60,7 @@ class TagRepositoryImpl implements ITagRepository {
   }
 }
 
-final tagRepositoryProvider = Provider<ITagRepository>((ref) {
+final tagRepositoryProvider = Provider<TagRepository>((ref) {
   final box = Hive.box<TagHiveBox>(HiveBox.tag);
-  return TagRepositoryImpl(tagBox: box);
+  return TagRepositoryHive(tagBox: box);
 });

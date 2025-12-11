@@ -8,12 +8,12 @@ import 'package:wistiq_project/data/repositories/wistiq_class/wistiq_class_repos
 import 'package:wistiq_project/data/repositories/wistiq_class/wistiq_class_repository_hive.dart';
 
 class DeleteWistiqClassUseCase {
-  final IWistiqClassRepository _wistiqClassRepository;
-  final IUserRepository _userRepository;
+  final WistiqClassRepository _wistiqClassRepository;
+  final UserRepository _userRepository;
 
   DeleteWistiqClassUseCase({
-    required IWistiqClassRepository wistiqClassRepository,
-    required IUserRepository userRepository,
+    required WistiqClassRepository wistiqClassRepository,
+    required UserRepository userRepository,
   }) : _wistiqClassRepository = wistiqClassRepository,
        _userRepository = userRepository;
 
@@ -21,10 +21,8 @@ class DeleteWistiqClassUseCase {
     AppLogger.useCase('DeleteWistiqClassUseCase', params: {'classId': classId, 'userId': userId});
 
     try {
-      // Delete the WistiqClass
       await _wistiqClassRepository.deleteWistiqClass(classId);
 
-      // Remove from user's enrolled classes
       final user = await _userRepository.fetchUserById(userId);
       if (user == null) {
         return Result.failure(NotFoundError(resource: 'User', id: userId));

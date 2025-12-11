@@ -7,26 +7,26 @@ import 'package:wistiq_project/data/mappers/card_hive_mapper.dart';
 import 'package:wistiq_project/domain/entities/card_entity.dart';
 import 'package:wistiq_project/data/repositories/card/card_repository.dart';
 
-class CardRepository extends ICardRepository {
+class CardRepositoryHive extends CardRepository {
   final Box<CardHiveBox> cardBox;
 
-  CardRepository({required this.cardBox});
+  CardRepositoryHive({required this.cardBox});
 
   @override
   Future<int> createCard(CardEntity card) async {
-    AppLogger.repository('CardRepository', 'createCard');
+    AppLogger.repository('CardRepositoryHive', 'createCard');
     return await cardBox.add(card.toHive());
   }
 
   @override
   Future<void> deleteCard(int id) async {
-    AppLogger.repository('CardRepository', 'deleteCard', id: id);
+    AppLogger.repository('CardRepositoryHive', 'deleteCard', id: id);
     await cardBox.delete(id);
   }
 
   @override
   Future<CardEntity> fetchCardById(int id) async {
-    AppLogger.repository('CardRepository', 'fetchCardById', id: id);
+    AppLogger.repository('CardRepositoryHive', 'fetchCardById', id: id);
     final card = cardBox.get(id);
     if (card != null) {
       return Future.value(card.toDomain(id));
@@ -37,7 +37,7 @@ class CardRepository extends ICardRepository {
 
   @override
   Future<List<CardEntity>> fetchCardByIds(List<int> ids) async {
-    AppLogger.repository('CardRepository', 'fetchCardByIds');
+    AppLogger.repository('CardRepositoryHive', 'fetchCardByIds');
     final cards = <CardEntity>[];
     for (final id in ids) {
       final card = cardBox.get(id);
@@ -50,13 +50,13 @@ class CardRepository extends ICardRepository {
 
   @override
   Future<void> updateCard(CardEntity card) async {
-    AppLogger.repository('CardRepository', 'updateCard', id: card.id);
+    AppLogger.repository('CardRepositoryHive', 'updateCard', id: card.id);
     await cardBox.put(card.id, card.toHive());
   }
 
   @override
   Future<List<CardEntity>> fetchAllCards() async {
-    AppLogger.repository('CardRepository', 'fetchAllCards');
+    AppLogger.repository('CardRepositoryHive', 'fetchAllCards');
     final cards = <CardEntity>[];
     for (final key in cardBox.keys) {
       final card = cardBox.get(key);
@@ -68,7 +68,7 @@ class CardRepository extends ICardRepository {
   }
 }
 
-final cardRepositoryProvider = Provider<ICardRepository>((ref) {
+final cardRepositoryProvider = Provider<CardRepository>((ref) {
   final box = Hive.box<CardHiveBox>(HiveBox.card);
-  return CardRepository(cardBox: box);
+  return CardRepositoryHive(cardBox: box);
 });

@@ -7,20 +7,20 @@ import 'package:wistiq_project/data/mappers/user_hive_mapper.dart';
 import 'package:wistiq_project/domain/entities/user_entity.dart';
 import 'package:wistiq_project/data/repositories/user/user_repository.dart';
 
-class UserRepository implements IUserRepository {
+class UserRepositoryHive implements UserRepository {
   final Box<UserHiveBox> _userBox;
 
-  UserRepository(this._userBox);
+  UserRepositoryHive(this._userBox);
 
   @override
   Future<int> createUser(UserEntity user) async {
-    AppLogger.repository('UserRepository', 'createUser');
+    AppLogger.repository('UserRepositoryHive', 'createUser');
     return await _userBox.add(user.toHive());
   }
 
   @override
   Future<UserEntity?> fetchFirstUser() async {
-    AppLogger.repository('UserRepository', 'fetchFirstUser');
+    AppLogger.repository('UserRepositoryHive', 'fetchFirstUser');
     if (_userBox.isEmpty) return null;
     final key = _userBox.keys.first as int;
     return _userBox.getAt(0)?.toDomain(key);
@@ -28,18 +28,18 @@ class UserRepository implements IUserRepository {
 
   @override
   Future<UserEntity?> fetchUserById(int id) async {
-    AppLogger.repository('UserRepository', 'fetchUserById', id: id);
+    AppLogger.repository('UserRepositoryHive', 'fetchUserById', id: id);
     return _userBox.get(id)?.toDomain(id);
   }
 
   @override
   Future<void> updateUser(UserEntity user) async {
-    AppLogger.repository('UserRepository', 'updateUser', id: user.id);
+    AppLogger.repository('UserRepositoryHive', 'updateUser', id: user.id);
     await _userBox.put(user.id, user.toHive());
   }
 }
 
-final userRepositoryProvider = Provider<IUserRepository>((ref) {
+final userRepositoryProvider = Provider<UserRepository>((ref) {
   final box = Hive.box<UserHiveBox>(HiveBox.user);
-  return UserRepository(box);
+  return UserRepositoryHive(box);
 });

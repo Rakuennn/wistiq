@@ -6,20 +6,17 @@ import 'package:wistiq_project/core/errors/domain_error.dart';
 import 'package:wistiq_project/data/repositories/deck/deck_repository.dart';
 import 'package:wistiq_project/data/repositories/deck/deck_repository_hive.dart';
 
-/// Use case for managing deck tags (add/remove)
 class ManageDeckTagsUseCase {
-  final IDeckRepository _deckRepository;
+  final DeckRepository _deckRepository;
 
   ManageDeckTagsUseCase(this._deckRepository);
 
-  /// Adds a tag to a deck
   Future<Result<DeckEntity, DomainError>> addTag({required int deckId, required int tagId}) async {
     AppLogger.useCase('ManageDeckTagsUseCase.addTag', params: {'deckId': deckId, 'tagId': tagId});
 
     try {
       final deck = await _deckRepository.fetchDeckById(deckId);
 
-      // Check if tag already exists
       if (deck.tags.contains(tagId)) {
         return Result.failure(
           ConflictError(resource: 'Tag', message: 'Tag already exists in deck'),
@@ -42,7 +39,6 @@ class ManageDeckTagsUseCase {
     }
   }
 
-  /// Removes a tag from a deck
   Future<Result<DeckEntity, DomainError>> removeTag({
     required int deckId,
     required int tagId,
@@ -55,7 +51,6 @@ class ManageDeckTagsUseCase {
     try {
       final deck = await _deckRepository.fetchDeckById(deckId);
 
-      // Check if tag exists
       if (!deck.tags.contains(tagId)) {
         return Result.failure(NotFoundError(resource: 'Tag in deck', id: tagId));
       }
@@ -77,7 +72,6 @@ class ManageDeckTagsUseCase {
   }
 }
 
-/// Provider for ManageDeckTagsUseCase
 final manageDeckTagsUseCaseProvider = Provider<ManageDeckTagsUseCase>((ref) {
   return ManageDeckTagsUseCase(ref.read(deckRepositoryProvider));
 });

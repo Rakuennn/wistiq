@@ -34,7 +34,6 @@ final class ValidationError extends DomainError {
   const ValidationError({required this.fieldErrors, String? message})
     : super(message ?? 'Validation failed', code: 'VALIDATION_ERROR');
 
-  /// Creates a validation error with a single field error
   factory ValidationError.single(String field, String error) {
     return ValidationError(
       fieldErrors: {
@@ -43,15 +42,12 @@ final class ValidationError extends DomainError {
     );
   }
 
-  /// Creates a validation error with multiple field errors
   factory ValidationError.multiple(Map<String, String> errors) {
     return ValidationError(fieldErrors: errors.map((key, value) => MapEntry(key, [value])));
   }
 
-  /// Returns all error messages as a flat list
   List<String> get allErrors => fieldErrors.values.expand((e) => e).toList();
 
-  /// Returns the first error message for a specific field
   String? errorFor(String field) => fieldErrors[field]?.firstOrNull;
 
   @override

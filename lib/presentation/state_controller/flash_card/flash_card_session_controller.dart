@@ -74,7 +74,6 @@ class FlashCardSessionController extends AsyncNotifier<FlashCardSessionStateMode
       params: {'cardId': cardId},
     );
 
-    // ✅ Complex operation (SM-2 algorithm) → Use Case
     final result = await ref
         .read(processCardReviewUseCaseProvider)
         .execute(deckId: deckId, cardId: cardId, rating: rating);

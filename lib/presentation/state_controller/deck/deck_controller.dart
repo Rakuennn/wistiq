@@ -69,7 +69,6 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
   Future<void> deleteCardAndCardDeck(int cardId) async {
     AppLogger.methodCall('DeckController', 'deleteCardAndCardDeck', params: {'cardId': cardId});
 
-    // ✅ Complex operation (delete + update) → Use Case
     final result = await ref
         .read(deleteCardUseCaseProvider)
         .execute(deckId: deckId, cardId: cardId);

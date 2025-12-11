@@ -11,17 +11,12 @@ import 'package:wistiq_project/domain/validators/card_validator.dart';
 import 'package:wistiq_project/data/repositories/card/card_repository_hive.dart';
 import 'package:wistiq_project/data/repositories/deck/deck_repository_hive.dart';
 
-/// Use case for adding a card to a deck
 class AddCardToDeckUseCase {
-  final IDeckRepository _deckRepository;
-  final ICardRepository _cardRepository;
+  final DeckRepository _deckRepository;
+  final CardRepository _cardRepository;
 
   AddCardToDeckUseCase(this._deckRepository, this._cardRepository);
 
-  /// Creates a new card and adds it to the specified deck
-  ///
-  /// Returns [Result.success] with the new card ID on success,
-  /// or [Result.failure] with appropriate error on failure.
   Future<Result<int, DomainError>> execute({
     required int deckId,
     required String front,
@@ -33,7 +28,6 @@ class AddCardToDeckUseCase {
       params: {'deckId': deckId, 'front': front.substring(0, front.length.clamp(0, 20))},
     );
 
-    // Validate input
     final validationResult = CardValidator.validateCreateCard(front: front, back: back, hint: hint);
 
     if (validationResult.isFailure) {
@@ -43,10 +37,8 @@ class AddCardToDeckUseCase {
     final validated = validationResult.valueOrNull!;
 
     try {
-      // Check if deck exists
       final deck = await _deckRepository.fetchDeckById(deckId);
 
-      // Create the card
       final newCard = CardEntity(
         id: -1,
         font: validated.front,
@@ -56,7 +48,6 @@ class AddCardToDeckUseCase {
 
       final newCardId = await _cardRepository.createCard(newCard);
 
-      // Add card to deck
       final deckCard = DeckCardModel(
         cardId: newCardId,
         cardStatus: CardStatus.NEW,
@@ -87,7 +78,6 @@ class AddCardToDeckUseCase {
   }
 }
 
-/// Provider for AddCardToDeckUseCase
 final addCardToDeckUseCaseProvider = Provider<AddCardToDeckUseCase>((ref) {
   return AddCardToDeckUseCase(ref.read(deckRepositoryProvider), ref.read(cardRepositoryProvider));
 });

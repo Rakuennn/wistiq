@@ -1,6 +1,6 @@
 import 'package:wistiq_project/domain/entities/card_entity.dart';
 
-abstract class ICardRepository {
+abstract class CardRepository {
   Future<int> createCard(CardEntity card);
   Future<void> deleteCard(int id);
   Future<List<CardEntity>> fetchAllCards();

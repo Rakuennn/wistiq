@@ -12,12 +12,12 @@ import 'package:wistiq_project/domain/entities/wistiq_class_entity.dart';
 import 'package:wistiq_project/domain/validators/wistiq_class_validator.dart';
 
 class CreateWistiqClassUseCase {
-  final IWistiqClassRepository _wistiqClassRepository;
-  final IUserRepository _userRepository;
+  final WistiqClassRepository _wistiqClassRepository;
+  final UserRepository _userRepository;
 
   CreateWistiqClassUseCase({
-    required IWistiqClassRepository wistiqClassRepository,
-    required IUserRepository userRepository,
+    required WistiqClassRepository wistiqClassRepository,
+    required UserRepository userRepository,
   }) : _wistiqClassRepository = wistiqClassRepository,
        _userRepository = userRepository;
 
@@ -30,14 +30,12 @@ class CreateWistiqClassUseCase {
       params: {'className': className, 'ownerId': ownerId},
     );
 
-    // Validate class name
     final validationResult = WistiqClassValidator.validateClassName(className);
     if (validationResult.isFailure) {
       return Result.failure(validationResult.errorOrNull!);
     }
 
     try {
-      // Create new WistiqClass
       final newWtqClass = WistiqClassEntity(
         id: 0,
         ownerId: ownerId,
@@ -49,7 +47,6 @@ class CreateWistiqClassUseCase {
 
       final newClassId = await _wistiqClassRepository.createWistiqClass(newWtqClass);
 
-      // Enroll user in the new class
       final user = await _userRepository.fetchUserById(ownerId);
       if (user == null) {
         return Result.failure(NotFoundError(resource: 'User', id: ownerId));

@@ -7,26 +7,26 @@ import 'package:wistiq_project/data/mappers/deck_hive_mapper.dart';
 import 'package:wistiq_project/domain/entities/deck_entity.dart';
 import 'package:wistiq_project/data/repositories/deck/deck_repository.dart';
 
-class DeckRepository implements IDeckRepository {
+class DeckRepositoryHive implements DeckRepository {
   final Box<DeckHiveBox> deckBox;
 
-  DeckRepository({required this.deckBox});
+  DeckRepositoryHive({required this.deckBox});
 
   @override
   Future<int> createDeck(DeckEntity deck) {
-    AppLogger.repository('DeckRepository', 'createDeck');
+    AppLogger.repository('DeckRepositoryHive', 'createDeck');
     return Future.value(deckBox.add(deck.toHive()));
   }
 
   @override
   Future<void> updateDeck(DeckEntity deck) async {
-    AppLogger.repository('DeckRepository', 'updateDeck', id: deck.id);
+    AppLogger.repository('DeckRepositoryHive', 'updateDeck', id: deck.id);
     await deckBox.put(deck.id, deck.toHive());
   }
 
   @override
   Future<DeckEntity> fetchDeckById(int deckId) {
-    AppLogger.repository('DeckRepository', 'fetchDeckById', id: deckId);
+    AppLogger.repository('DeckRepositoryHive', 'fetchDeckById', id: deckId);
     final deck = deckBox.get(deckId);
     if (deck != null) {
       return Future.value(deck.toDomain());
@@ -37,7 +37,7 @@ class DeckRepository implements IDeckRepository {
 
   @override
   Future<List<DeckEntity>> fetchDecksByIds(List<int> deckIds) {
-    AppLogger.repository('DeckRepository', 'fetchDecksByIds');
+    AppLogger.repository('DeckRepositoryHive', 'fetchDecksByIds');
     final decks = deckBox.values
         .where((deck) => deckIds.contains(deck.key))
         .map((deck) => deck.toDomain())
@@ -46,7 +46,7 @@ class DeckRepository implements IDeckRepository {
   }
 }
 
-final deckRepositoryProvider = Provider<DeckRepository>((ref) {
+final deckRepositoryProvider = Provider<DeckRepositoryHive>((ref) {
   final box = Hive.box<DeckHiveBox>(HiveBox.deck);
-  return DeckRepository(deckBox: box);
+  return DeckRepositoryHive(deckBox: box);
 });

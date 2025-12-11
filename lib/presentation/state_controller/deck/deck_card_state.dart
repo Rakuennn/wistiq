@@ -41,7 +41,6 @@ class DeckCardState extends AsyncNotifier<List<DeckCardStateModel>> {
   FutureOr<void> createCard({required String font, required String back}) async {
     AppLogger.methodCall('DeckCardState', 'createCard');
 
-    // Delegate to DeckController (which uses Use Cases)
     await ref
         .read(deckControllerProvider(deckId).notifier)
         .createCardInDeck(font: font, back: back);

@@ -8,20 +8,14 @@ import 'package:wistiq_project/data/repositories/deck/deck_repository.dart';
 import 'package:wistiq_project/domain/validators/deck_validator.dart';
 import 'package:wistiq_project/data/repositories/deck/deck_repository_hive.dart';
 
-/// Use case for creating a new deck
 class CreateDeckUseCase {
-  final IDeckRepository _deckRepository;
+  final DeckRepository _deckRepository;
 
   CreateDeckUseCase(this._deckRepository);
 
-  /// Creates a new deck with the given name and owner
-  ///
-  /// Returns [Result.success] with the new deck ID on success,
-  /// or [Result.failure] with appropriate error on failure.
   Future<Result<int, DomainError>> execute({required String deckName, required int ownerId}) async {
     AppLogger.useCase('CreateDeckUseCase', params: {'deckName': deckName, 'ownerId': ownerId});
 
-    // Validate input
     final validationResult = DeckValidator.validateCreateDeck(deckName: deckName, ownerId: ownerId);
 
     if (validationResult.isFailure) {
@@ -56,7 +50,6 @@ class CreateDeckUseCase {
   }
 }
 
-/// Provider for CreateDeckUseCase
 final createDeckUseCaseProvider = Provider<CreateDeckUseCase>((ref) {
   return CreateDeckUseCase(ref.read(deckRepositoryProvider));
 });

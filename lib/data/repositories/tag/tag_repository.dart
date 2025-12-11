@@ -1,6 +1,6 @@
 import 'package:wistiq_project/domain/entities/tag_entity.dart';
 
-abstract class ITagRepository {
+abstract class TagRepository {
   Future<TagEntity> fetchTagById(int id);
   Future<List<TagEntity>> fetchTags();
   Future<int> createTag(String tagName);

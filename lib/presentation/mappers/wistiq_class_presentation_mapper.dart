@@ -1,7 +1,6 @@
 import 'package:wistiq_project/domain/entities/wistiq_class_entity.dart';
 import 'package:wistiq_project/presentation/state_controller/wistiq_class/model/wtq_controller_model.dart';
 
-
 extension WistiqClassPresentationMapper on WistiqClassEntity {
   WistiqClassControllerModel toControllerModel() {
     return WistiqClassControllerModel(

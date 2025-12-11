@@ -8,15 +8,11 @@ import 'package:wistiq_project/core/errors/domain_error.dart';
 import 'package:wistiq_project/data/repositories/deck/deck_repository.dart';
 import 'package:wistiq_project/data/repositories/deck/deck_repository_hive.dart';
 
-/// Use case for processing a flashcard review using SM-2 algorithm
 class ProcessCardReviewUseCase {
-  final IDeckRepository _deckRepository;
+  final DeckRepository _deckRepository;
 
   ProcessCardReviewUseCase(this._deckRepository);
 
-  /// Processes a card review and updates the card's spaced repetition data
-  ///
-  /// Uses the SM-2 algorithm to calculate the next review interval.
   Future<Result<void, DomainError>> execute({
     required int deckId,
     required int cardId,
@@ -36,11 +32,7 @@ class ProcessCardReviewUseCase {
       }
 
       final existingCard = deck.deckCards[existingCardIndex];
-
-      // Calculate new values using SM-2 algorithm
       final updatedCard = _calculateNewInterval(existingCard, rating);
-
-      // Update deck with the modified card
       final updatedCards = List<DeckCardModel>.from(deck.deckCards);
       updatedCards[existingCardIndex] = updatedCard;
 
@@ -61,7 +53,6 @@ class ProcessCardReviewUseCase {
     }
   }
 
-  /// SM-2 algorithm implementation
   DeckCardModel _calculateNewInterval(DeckCardModel card, FlashCardRating rating) {
     int interval = card.interval;
     double easeFactor = card.easeFactor;
@@ -110,7 +101,6 @@ class ProcessCardReviewUseCase {
   }
 }
 
-/// Provider for ProcessCardReviewUseCase
 final processCardReviewUseCaseProvider = Provider<ProcessCardReviewUseCase>((ref) {
   return ProcessCardReviewUseCase(ref.read(deckRepositoryProvider));
 });

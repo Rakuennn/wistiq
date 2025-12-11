@@ -1,14 +1,11 @@
 import 'package:wistiq_project/core/errors/domain_error.dart';
 import 'package:wistiq_project/core/utils/result.dart';
 
-/// Validator for card-related operations
 class CardValidator {
   CardValidator._();
 
-  /// Maximum length for card content
   static const int maxContentLength = 500;
 
-  /// Validates card front content
   static Result<String, ValidationError> validateFront(String front) {
     final trimmedFront = front.trim();
 
@@ -25,7 +22,6 @@ class CardValidator {
     return Result.success(trimmedFront);
   }
 
-  /// Validates card back content
   static Result<String, ValidationError> validateBack(String back) {
     final trimmedBack = back.trim();
 
@@ -42,7 +38,6 @@ class CardValidator {
     return Result.success(trimmedBack);
   }
 
-  /// Validates card creation parameters
   static Result<({String front, String back, String hint}), ValidationError> validateCreateCard({
     required String front,
     required String back,

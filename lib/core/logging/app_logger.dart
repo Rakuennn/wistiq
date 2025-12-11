@@ -18,41 +18,34 @@ class AppLogger {
 
   static bool _enabled = true;
 
-  /// Enable or disable logging
   static void setEnabled(bool enabled) {
     _enabled = enabled;
   }
 
-  /// Log informational message
   static void info(String message, {String? tag}) {
     if (!_enabled) return;
     _log('INFO', message, tag: tag);
   }
 
-  /// Log debug message (only in debug mode)
   static void debug(String message, {String? tag}) {
     if (!_enabled || kReleaseMode) return;
     _log('DEBUG', message, tag: tag);
   }
 
-  /// Log warning message
   static void warning(String message, {String? tag, Object? error}) {
     if (!_enabled) return;
     _log('WARNING', message, tag: tag, error: error);
   }
 
-  /// Log error message
   static void error(String message, {String? tag, Object? error, StackTrace? stackTrace}) {
     if (!_enabled) return;
     _log('ERROR', message, tag: tag, error: error, stackTrace: stackTrace);
 
-    // In production, send to crash reporting service
     if (kReleaseMode) {
       _reportToCrashlytics(message, error, stackTrace);
     }
   }
 
-  /// Log a method call (useful for debugging)
   static void methodCall(String className, String methodName, {Map<String, dynamic>? params}) {
     if (!_enabled || kReleaseMode) return;
 
@@ -60,7 +53,6 @@ class AppLogger {
     _log('METHOD', '$className.$methodName()$paramsStr');
   }
 
-  /// Log repository operation
   static void repository(String repoName, String operation, {dynamic id}) {
     if (!_enabled || kReleaseMode) return;
 
@@ -68,7 +60,6 @@ class AppLogger {
     _log('REPO', '$repoName.$operation()$idStr');
   }
 
-  /// Log use case execution
   static void useCase(String useCaseName, {Map<String, dynamic>? params}) {
     if (!_enabled || kReleaseMode) return;
 
@@ -76,13 +67,11 @@ class AppLogger {
     _log('USE_CASE', '$useCaseName.execute()$paramsStr');
   }
 
-  /// Log performance timing
   static void timing(String operation, Duration duration) {
     if (!_enabled) return;
     _log('TIMING', '$operation completed in ${duration.inMilliseconds}ms');
   }
 
-  /// Internal log method
   static void _log(
     String level,
     String message, {
@@ -98,16 +87,12 @@ class AppLogger {
       developer.log(logMessage, name: 'Wistiq', error: error, stackTrace: stackTrace);
     }
 
-    // Print to console for easier debugging
     if (kDebugMode) {
-      // ignore: avoid_print
       print(logMessage);
       if (error != null) {
-        // ignore: avoid_print
         print('  Error: $error');
       }
       if (stackTrace != null) {
-        // ignore: avoid_print
         print('  StackTrace: $stackTrace');
       }
     }
@@ -124,7 +109,6 @@ class AppLogger {
   }
 }
 
-/// Mixin for classes that need logging
 mixin Loggable {
   String get logTag => runtimeType.toString();
 
@@ -136,19 +120,16 @@ mixin Loggable {
       AppLogger.error(message, tag: logTag, error: error, stackTrace: stackTrace);
 }
 
-/// Stopwatch utility for performance logging
 class PerformanceTimer {
   final String operation;
   final Stopwatch _stopwatch;
 
   PerformanceTimer(this.operation) : _stopwatch = Stopwatch()..start();
 
-  /// Stop and log the duration
   void stop() {
     _stopwatch.stop();
     AppLogger.timing(operation, _stopwatch.elapsed);
   }
 
-  /// Get elapsed time without stopping
   Duration get elapsed => _stopwatch.elapsed;
 }
