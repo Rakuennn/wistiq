@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:wistiq_project/src/core/Enum/flash_card_rating.dart';
+import 'package:wistiq_project/src/core/enum/flash_card_rating.dart';
 import 'package:wistiq_project/src/presentation/state_controller/flash_card/flash_card_session_controller.dart';
 
 class FlashCardPage extends HookConsumerWidget {

@@ -33,7 +33,7 @@ class DeckValidator {
       return Result.failure(nameResult.errorOrNull!);
     }
 
-    if (ownerId <= 0) {
+    if (ownerId < 0) {
       return Result.failure(ValidationError.single('ownerId', 'Owner ID must be positive'));
     }
 

@@ -1,6 +1,6 @@
 import 'package:hive_ce/hive.dart';
-import 'package:wistiq_project/core/enum/card_status.dart';
-import 'package:wistiq_project/core/enum/visibility_level.dart';
+import 'package:wistiq_project/src/core/enum/card_status.dart';
+import 'package:wistiq_project/src/core/enum/visibility_level.dart';
 import 'package:wistiq_project/src/core/models/_models.dart';
 import 'package:wistiq_project/src/data/service/local/hive/hive_boxes/_hive_models.dart';
 

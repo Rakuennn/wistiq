@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wistiq_project/core/enum/visibility_level.dart';
+import 'package:wistiq_project/src/core/enum/visibility_level.dart';
 import 'package:wistiq_project/src/core/models/deck_card_model.dart';
 
 @immutable

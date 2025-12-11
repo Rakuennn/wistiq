@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:wistiq_project/core/enum/card_status.dart';
+import 'package:wistiq_project/src/core/enum/card_status.dart';
 
 @immutable
 class DeckCardModel {
