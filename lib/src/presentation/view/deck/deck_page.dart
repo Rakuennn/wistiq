@@ -87,6 +87,7 @@ class DeckPage extends HookConsumerWidget {
                           return Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: SlidableItem(
+                              key: ValueKey(e.id),
                               maxSlide: 65,
                               action: DeleteSlideAction(
                                 padding: const EdgeInsets.all(4.0),

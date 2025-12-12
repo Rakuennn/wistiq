@@ -36,6 +36,7 @@ class FolderController extends AsyncNotifier<List<FolderControllerModel>> {
       }),
     );
 
+    await Future.delayed(const Duration(seconds: 3)); // TODO: Remove after testing
     return result;
   }
 

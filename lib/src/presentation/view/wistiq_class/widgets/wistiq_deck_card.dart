@@ -21,6 +21,7 @@ class WistiqDeckCard extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.all(8),
       child: SlidableItem(
+        key: ValueKey(deckData.deckId),
         action: DeleteSlideAction(
           borderRadius: BorderRadiusGeometry.all(Radius.circular(25)),
           padding: EdgeInsetsGeometry.all(6),

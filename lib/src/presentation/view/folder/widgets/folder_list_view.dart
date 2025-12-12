@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/src/core/widgets/shimmer_loading.dart';
 import 'package:wistiq_project/src/presentation/state_controller/folder/folder_controller.dart';
+import 'package:wistiq_project/src/presentation/view/folder/widgets/wistiq_class_card_skeleton.dart';
 import 'package:wistiq_project/src/presentation/view/wistiq_class/wistiq_class_page.dart';
 import 'package:wistiq_project/src/presentation/view/folder/widgets/wistiq_class_card.dart';
 
@@ -32,7 +34,16 @@ class _FolderListViewState extends ConsumerState<FolderListView> {
     final folderState = ref.watch(folderControllerProvider);
 
     return folderState.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          children: [
+            ShimmerLoading(child: const WistiqClassCardSkeleton()),
+            ShimmerLoading(child: const WistiqClassCardSkeleton()),
+            ShimmerLoading(child: const WistiqClassCardSkeleton()),
+          ],
+        ),
+      ),
       error: (e, st) => Center(
         child: Padding(
           padding: const EdgeInsets.all(24.0),

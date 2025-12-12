@@ -25,6 +25,7 @@ class WistiqClassCard extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.all(8),
       child: SlidableItem(
+        key: ValueKey(classId),
         maxSlide: 65,
         action: DeleteSlideAction(
           borderRadius: BorderRadiusGeometry.all(Radius.circular(25)),

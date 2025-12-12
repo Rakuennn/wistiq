@@ -233,7 +233,7 @@ class __TagCreationAndSelectionContentState extends ConsumerState<_TagCreationAn
       selected: isSelected,
       shape: const StadiumBorder(),
       backgroundColor: isSelected
-          ? Theme.of(context).primaryColor.withOpacity(0.8)
+          ? Theme.of(context).primaryColor.withValues(alpha: 0.8)
           : const Color.fromARGB(144, 66, 66, 66),
       labelStyle: const TextStyle(fontSize: 16, color: Colors.white),
       avatar: Icon(isSelected ? Icons.check : Icons.add, size: 20, color: Colors.white),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/data/repositories/user/user_repository_hive.dart';
+import 'package:wistiq_project/src/domain/use_cases/user/create_guest_user_usecase.dart';
 import 'package:wistiq_project/src/presentation/mappers/user_presentation_mapper.dart';
 import 'package:wistiq_project/src/presentation/state_controller/user/model/user_controller_model.dart';
 
@@ -11,11 +12,11 @@ class UserController extends AsyncNotifier<UserControllerModel> {
   FutureOr<UserControllerModel> build() async {
     AppLogger.methodCall('UserController', 'build');
 
-    final user = await ref.read(userRepositoryProvider).fetchFirstUser();
-    if (user == null) {
-      throw Exception('No user found');
-    }
-    return user.toControllerModel();
+    final result = await ref.read(createGuestUserUsecaseProvider)();
+    return result.when(
+      success: (user) => user.toControllerModel(),
+      failure: (error) => throw error,
+    );
   }
 
   FutureOr<void> toggleFavoriteEnrolledClass({required int wtqClassId}) async {

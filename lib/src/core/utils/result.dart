@@ -154,15 +154,15 @@ extension ResultExtensions<T, E> on Result<T, E> {
   }
 }
 
-/// Extension methods for Future<Result>
+// Extension methods for Future<Result>
 extension FutureResultExtensions<T, E> on Future<Result<T, E>> {
-  /// Maps the success value of a Future<Result>
+  // Maps the success value of a Future<Result>
   Future<Result<R, E>> mapAsync<R>(R Function(T value) transform) async {
     final result = await this;
     return result.map(transform);
   }
 
-  /// Flat maps the success value of a Future<Result>
+  // Flat maps the success value of a Future<Result>
   Future<Result<R, E>> flatMapAsync<R>(Future<Result<R, E>> Function(T value) transform) async {
     final result = await this;
     return result.when(
