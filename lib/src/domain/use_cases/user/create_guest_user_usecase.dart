@@ -1,6 +1,6 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/src/core/errors/domain_error.dart';
-import 'package:wistiq_project/src/core/utils/result.dart';
+import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/data/repositories/user/user_repository.dart';
 import 'package:wistiq_project/src/data/repositories/user/user_repository_hive.dart';
 import 'package:wistiq_project/src/domain/entities/user_entity.dart';

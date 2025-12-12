@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:wistiq_project/src/core/widgets/lazy_page_view.dart';
-import 'package:wistiq_project/src/core/widgets/nested_page_notification.dart';
+import 'package:wistiq_project/src/core/widgets/nested_view_page/lazy_page_view.dart';
+import 'package:wistiq_project/src/core/widgets/nested_view_page/nested_page_view_scope.dart';
 import 'package:wistiq_project/src/presentation/view/folder/folder_tab_bar.dart';
 import 'package:wistiq_project/src/presentation/view/home/home_page.dart';
 import 'package:wistiq_project/src/presentation/view/profile/profile_page.dart';
@@ -17,27 +17,14 @@ class NavShell extends HookWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: NotificationListener<NestedPageNotification>(
-          onNotification: (notification) {
-            final currentPage = selectIndex.value;
-            if (notification.direction == NestedPageDirection.previous && currentPage > 0) {
-              pageController.animateToPage(
-                currentPage - 1,
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOut,
-              );
-            } else if (notification.direction == NestedPageDirection.next && currentPage < 2) {
-              pageController.animateToPage(
-                currentPage + 1,
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOut,
-              );
-            }
-            return true;
-          },
+        child: NestedPageViewScope(
+          outerController: pageController,
+          onChildBoundaryDrag: (details) {},
+          onChildBoundaryDragEnd: (details) {},
           child: LazyPageView(
             index: selectIndex.value,
             controller: pageController,
+            physics: selectIndex.value == 1 ? const NeverScrollableScrollPhysics() : null,
             onPageChanged: (value) {
               selectIndex.value = value;
             },

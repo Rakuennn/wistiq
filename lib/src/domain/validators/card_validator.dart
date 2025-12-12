@@ -1,5 +1,5 @@
 import 'package:wistiq_project/src/core/errors/domain_error.dart';
-import 'package:wistiq_project/src/core/utils/result.dart';
+import 'package:wistiq_project/src/core/errors/result.dart';
 
 class CardValidator {
   CardValidator._();

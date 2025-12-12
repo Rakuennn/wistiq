@@ -4,12 +4,18 @@
 /// in the domain layer. They are typed and provide meaningful context.
 library;
 
+import 'package:wistiq_project/src/core/errors/repository_error.dart';
+
 /// Base class for all domain errors
 sealed class DomainError {
   final String message;
   final String? code;
 
-  const DomainError(this.message, {this.code});
+  /// The underlying repository error that caused this domain error.
+  /// Useful for debugging and tracing error chains across layers.
+  final RepositoryError? cause;
+
+  const DomainError(this.message, {this.code, this.cause});
 
   @override
   String toString() => 'DomainError($code): $message';
@@ -58,8 +64,8 @@ final class ValidationError extends DomainError {
 final class StorageError extends DomainError {
   final dynamic originalError;
 
-  const StorageError({required String message, this.originalError})
-    : super(message, code: 'STORAGE_ERROR');
+  const StorageError({required String message, this.originalError, RepositoryError? cause})
+    : super(message, code: 'STORAGE_ERROR', cause: cause);
 
   @override
   String toString() => 'StorageError: $message';
@@ -70,8 +76,12 @@ final class NetworkError extends DomainError {
   final int? statusCode;
   final dynamic originalError;
 
-  const NetworkError({required String message, this.statusCode, this.originalError})
-    : super(message, code: 'NETWORK_ERROR');
+  const NetworkError({
+    required String message,
+    this.statusCode,
+    this.originalError,
+    RepositoryError? cause,
+  }) : super(message, code: 'NETWORK_ERROR', cause: cause);
 
   @override
   String toString() =>
@@ -105,8 +115,12 @@ final class UnexpectedError extends DomainError {
   final dynamic originalError;
   final StackTrace? stackTrace;
 
-  const UnexpectedError({String? message, this.originalError, this.stackTrace})
-    : super(message ?? 'An unexpected error occurred', code: 'UNEXPECTED');
+  const UnexpectedError({
+    String? message,
+    this.originalError,
+    this.stackTrace,
+    RepositoryError? cause,
+  }) : super(message ?? 'An unexpected error occurred', code: 'UNEXPECTED', cause: cause);
 
   @override
   String toString() => 'UnexpectedError: $message';

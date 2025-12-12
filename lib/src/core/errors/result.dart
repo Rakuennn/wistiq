@@ -171,3 +171,21 @@ extension FutureResultExtensions<T, E> on Future<Result<T, E>> {
     );
   }
 }
+
+/// Extension for mapping error types across layers
+extension ResultErrorMapping<T, E> on Result<T, E> {
+  /// Maps the error type to a new error type
+  /// Useful for converting errors between layers (e.g., RepositoryError → DomainError)
+  Result<T, E2> mapError<E2>(E2 Function(E e) convert) {
+    return when(success: (v) => Result.success(v), failure: (e) => Result.failure(convert(e)));
+  }
+}
+
+/// Extension for mapping error types on Future<Result>
+extension FutureResultErrorMapping<T, E> on Future<Result<T, E>> {
+  /// Maps the error type asynchronously
+  Future<Result<T, E2>> mapErrorAsync<E2>(E2 Function(E e) convert) async {
+    final result = await this;
+    return result.mapError(convert);
+  }
+}

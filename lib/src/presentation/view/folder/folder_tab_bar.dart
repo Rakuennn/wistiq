@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:wistiq_project/src/core/widgets/boundary_aware_tab_bar_view.dart';
+import 'package:wistiq_project/src/core/widgets/nested_view_page/boundary_aware_tab_bar_view.dart';
 import 'package:wistiq_project/src/presentation/state_controller/folder/folder_controller.dart';
 import 'package:wistiq_project/src/presentation/view/folder/widgets/tab_item.dart';
 import 'package:wistiq_project/src/presentation/view/folder/widgets/folder_list_view.dart';

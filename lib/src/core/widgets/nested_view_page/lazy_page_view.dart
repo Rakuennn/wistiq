@@ -11,6 +11,7 @@ class LazyPageView extends HookWidget {
     this.sizing = StackFit.loose,
     this.controller,
     this.onPageChanged,
+    this.physics,
   });
 
   final int index;
@@ -19,6 +20,7 @@ class LazyPageView extends HookWidget {
   final List<Widget> children;
   final AlignmentGeometry alignment;
   final StackFit sizing;
+  final ScrollPhysics? physics;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +36,7 @@ class LazyPageView extends HookWidget {
     return PageView(
       controller: controller,
       onPageChanged: onPageChanged,
+      physics: physics,
       children: [
         for (int i = 0; i < children.length; i++)
           loadedIndexes.value.contains(i)
