@@ -4,7 +4,7 @@ import 'package:wistiq_project/src/core/enum/card_status.dart';
 import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/core/models/deck_card_model.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
-import 'package:wistiq_project/src/core/errors/domain_error.dart';
+import 'package:wistiq_project/src/core/errors/domain/domain_error.dart';
 import 'package:wistiq_project/src/data/repositories/deck/deck_repository.dart';
 import 'package:wistiq_project/src/data/repositories/deck/deck_repository_hive.dart';
 

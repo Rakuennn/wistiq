@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/core/enum/visibility_level.dart';
-import 'package:wistiq_project/src/core/errors/domain_error.dart';
+import 'package:wistiq_project/src/core/errors/domain/domain_error.dart';
 import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/core/models/class_enrollment_model.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';

@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/data/service/local/hive/hive_box.dart';
 import 'package:wistiq_project/src/data/service/local/hive/hive_boxes/_hive_models.dart';
 import 'package:wistiq_project/src/data/mappers/deck_hive_mapper.dart';
@@ -14,19 +13,16 @@ class DeckRepositoryHive implements DeckRepository {
 
   @override
   Future<int> createDeck(DeckEntity deck) {
-    AppLogger.repository('DeckRepositoryHive', 'createDeck');
     return Future.value(deckBox.add(deck.toHive()));
   }
 
   @override
   Future<void> updateDeck(DeckEntity deck) async {
-    AppLogger.repository('DeckRepositoryHive', 'updateDeck', id: deck.id);
     await deckBox.put(deck.id, deck.toHive());
   }
 
   @override
   Future<DeckEntity> fetchDeckById(int deckId) {
-    AppLogger.repository('DeckRepositoryHive', 'fetchDeckById', id: deckId);
     final deck = deckBox.get(deckId);
     if (deck != null) {
       return Future.value(deck.toDomain());
@@ -37,7 +33,6 @@ class DeckRepositoryHive implements DeckRepository {
 
   @override
   Future<List<DeckEntity>> fetchDecksByIds(List<int> deckIds) {
-    AppLogger.repository('DeckRepositoryHive', 'fetchDecksByIds');
     final decks = deckBox.values
         .where((deck) => deckIds.contains(deck.key))
         .map((deck) => deck.toDomain())

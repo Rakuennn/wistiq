@@ -4,7 +4,7 @@ import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/core/models/deck_card_model.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/domain/entities/card_entity.dart';
-import 'package:wistiq_project/src/core/errors/domain_error.dart';
+import 'package:wistiq_project/src/core/errors/domain/domain_error.dart';
 import 'package:wistiq_project/src/data/repositories/card/card_repository.dart';
 import 'package:wistiq_project/src/data/repositories/deck/deck_repository.dart';
 import 'package:wistiq_project/src/domain/validators/card_validator.dart';
@@ -23,9 +23,15 @@ class AddCardToDeckUseCase {
     required String back,
     String hint = '',
   }) async {
+    
     AppLogger.useCase(
       'AddCardToDeckUseCase',
-      params: {'deckId': deckId, 'front': front.substring(0, front.length.clamp(0, 20))},
+      params: {
+        'deckId': deckId,
+        'front': front.substring(0, front.length.clamp(0, 20)),
+        'back': back.substring(0, back.length.clamp(0, 20)),
+        'hint': hint.substring(0, hint.length.clamp(0, 20)),
+      },
     );
 
     final validationResult = CardValidator.validateCreateCard(front: front, back: back, hint: hint);

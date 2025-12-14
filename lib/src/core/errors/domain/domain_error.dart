@@ -4,7 +4,7 @@
 /// in the domain layer. They are typed and provide meaningful context.
 library;
 
-import 'package:wistiq_project/src/core/errors/repository_error.dart';
+import 'package:wistiq_project/src/core/errors/repository/repository_error.dart';
 
 /// Base class for all domain errors
 sealed class DomainError {
@@ -130,5 +130,30 @@ final class UnexpectedError extends DomainError {
 extension ExceptionToDomainError on Exception {
   DomainError toDomainError() {
     return UnexpectedError(message: toString(), originalError: this);
+  }
+}
+
+extension RepositoryErrorToDomainError on RepositoryError {
+  DomainError toDomainError({String? customMessage}) {
+    return switch (this) {
+      DatabaseRepoError() => StorageError(
+        message: customMessage ?? 'Database operation failed',
+        cause: this,
+      ),
+      NetworkRepoError() => NetworkError(
+        message: customMessage ?? 'Network operation failed',
+        cause: this,
+      ),
+      CacheRepoError() => StorageError(
+        message: customMessage ?? 'Cache operation failed',
+        cause: this,
+      ),
+      UnexpectedRepoError() => UnexpectedError(
+        message: customMessage ?? message,
+        cause: this,
+        originalError: originalError,
+        stackTrace: stackTrace,
+      ),
+    };
   }
 }

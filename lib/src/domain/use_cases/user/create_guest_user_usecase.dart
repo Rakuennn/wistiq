@@ -1,5 +1,5 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:wistiq_project/src/core/errors/domain_error.dart';
+import 'package:wistiq_project/src/core/errors/domain/domain_error.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/data/repositories/user/user_repository.dart';
 import 'package:wistiq_project/src/data/repositories/user/user_repository_hive.dart';
@@ -20,8 +20,8 @@ class CreateGuestUserUsecase {
         streak: 0,
         enrolledClasses: [],
       );
-      final newId = await userRepository.createUser(newUser);
-      return Result.success(newUser.copyWith(id: newId));
+      final result = await userRepository.createUser(newUser);
+      return Result.success(newUser.copyWith(id: result));
     } else {
       return Result.success(user);
     }

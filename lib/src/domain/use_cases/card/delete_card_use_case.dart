@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
-import 'package:wistiq_project/src/core/errors/domain_error.dart';
+import 'package:wistiq_project/src/core/errors/domain/domain_error.dart';
 import 'package:wistiq_project/src/data/repositories/card/card_repository.dart';
 import 'package:wistiq_project/src/data/repositories/deck/deck_repository.dart';
 import 'package:wistiq_project/src/data/repositories/card/card_repository_hive.dart';
