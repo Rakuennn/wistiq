@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/core/enum/flash_card_rating.dart';
-import 'package:wistiq_project/src/core/enum/card_status.dart';
+import 'package:wistiq_project/src/core/models/enum/flash_card_rating.dart';
+import 'package:wistiq_project/src/core/models/enum/card_status.dart';
 import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/core/models/deck_card_model.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';

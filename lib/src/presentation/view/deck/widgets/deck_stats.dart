@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/core/enum/card_status.dart';
+import 'package:wistiq_project/src/core/models/enum/card_status.dart';
 import 'package:wistiq_project/src/presentation/state_controller/deck/deck_card_state.dart';
 import 'package:wistiq_project/src/presentation/view/deck/widgets/status_card.dart';
 
