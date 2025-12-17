@@ -25,7 +25,7 @@ import 'package:wistiq_project/src/core/widgets/nested_view_page/nested_page_vie
 ///   child: PageView(
 ///     controller: _outerPageController,
 ///     physics: const NeverScrollableScrollPhysics(), // Disable on inner pages
-///     children: [HomePage(), FolderTabBar(), ProfilePage()],
+///     children: [HomePage(), FolderPage(), ProfilePage()],
 ///   ),
 /// )
 ///

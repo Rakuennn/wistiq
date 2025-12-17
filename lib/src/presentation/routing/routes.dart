@@ -3,5 +3,5 @@ abstract class Routes {
   static const String folder = '/folder';
   static const String profile = '/profile';
   static const String deck = '/deck';
-  static const String wistiqClass = '/wistiq-class';
+  static const String wistiqClass = 'wistiq-class/:id';
 }

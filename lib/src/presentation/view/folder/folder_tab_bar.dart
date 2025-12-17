@@ -6,8 +6,8 @@ import 'package:wistiq_project/src/presentation/state_controller/folder/folder_c
 import 'package:wistiq_project/src/presentation/view/folder/widgets/tab_item.dart';
 import 'package:wistiq_project/src/presentation/view/folder/widgets/folder_list_view.dart';
 
-class FolderTabBar extends HookConsumerWidget {
-  const FolderTabBar({super.key});
+class FolderPage extends HookConsumerWidget {
+  const FolderPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

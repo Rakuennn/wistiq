@@ -6,7 +6,7 @@ import 'package:wistiq_project/src/core/logging/global_error_service.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/presentation/view/nav_shell.dart';
+import 'package:wistiq_project/src/presentation/routing/router.dart'; // ← เพิ่ม import
 import 'package:wistiq_project/src/data/service/local/hive/hive_service.dart';
 import 'package:wistiq_project/src/presentation/state_controller/user/user_controller.dart';
 
@@ -39,8 +39,11 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider); 
     final userAsync = ref.watch(userControllerProvider);
-    return MaterialApp(
+
+    return MaterialApp.router(
+      routerConfig: router,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -59,17 +62,15 @@ class MyApp extends ConsumerWidget {
                 );
               });
             }
+
+            if (userAsync.isLoading) {
+              return const Scaffold(body: Center(child: CircularProgressIndicator()));
+            }
+
             return child!;
           },
         );
       },
-      home: userAsync.when(
-        loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
-        error: (e, _) => Scaffold(body: Center(child: Text('fail to fetch user: $e'))),
-        data: (user) {
-          return NavShell();
-        },
-      ),
     );
   }
 }
