@@ -12,10 +12,30 @@ class NavShell extends HookWidget {
   const NavShell({super.key, required this.navigationShell});
   final StatefulNavigationShell navigationShell;
 
+  static const List<Widget> _pages = [HomePage(), FolderPage(), ProfilePage()];
+
   @override
   Widget build(BuildContext context) {
-    final selectIndex = useState(0);
-    final pageController = useMemoized(() => PageController(initialPage: 0));
+    final localIndex = useState(navigationShell.currentIndex);
+    final pageController = usePageController(initialPage: navigationShell.currentIndex);
+
+    final isLocalNavigation = useRef(false);
+
+    useEffect(() {
+      if (isLocalNavigation.value) {
+        isLocalNavigation.value = false;
+        return null;
+      }
+
+      final routerIndex = navigationShell.currentIndex;
+      if (localIndex.value != routerIndex) {
+        localIndex.value = routerIndex;
+        if (!pageController.hasClients || pageController.page?.round() == routerIndex) {
+          return null;
+        }
+      }
+      return null;
+    }, [navigationShell.currentIndex]);
 
     return Scaffold(
       body: SafeArea(
@@ -24,17 +44,15 @@ class NavShell extends HookWidget {
           onChildBoundaryDrag: (details) {},
           onChildBoundaryDragEnd: (details) {},
           child: LazyPageView(
-            index: selectIndex.value,
+            index: localIndex.value,
             controller: pageController,
-            physics: selectIndex.value == 1 ? const NeverScrollableScrollPhysics() : null,
+            physics: localIndex.value == 1 ? const NeverScrollableScrollPhysics() : null,
             onPageChanged: (value) {
-              selectIndex.value = value;
-              navigationShell.goBranch(
-                value,
-                initialLocation: value == navigationShell.currentIndex,
-              );
+              localIndex.value = value;
+              isLocalNavigation.value = true;
+              navigationShell.goBranch(value, initialLocation: false);
             },
-            children: const [HomePage(), FolderPage(), ProfilePage()],
+            children: _pages,
           ),
         ),
       ),
@@ -46,14 +64,16 @@ class NavShell extends HookWidget {
           splashFactory: NoSplash.splashFactory,
         ),
         child: NavigationBar(
-          selectedIndex: selectIndex.value,
+          selectedIndex: localIndex.value,
           onDestinationSelected: (value) {
-            selectIndex.value = value;
+            localIndex.value = value;
+            isLocalNavigation.value = true;
             pageController.animateToPage(
               value,
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
             );
+            navigationShell.goBranch(value, initialLocation: false);
           },
           labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
           indicatorColor: Colors.transparent,

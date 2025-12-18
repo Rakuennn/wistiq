@@ -9,6 +9,8 @@ import 'package:wistiq_project/src/presentation/view/wistiq_class/wistiq_class_p
 import 'package:wistiq_project/src/presentation/routing/routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
+  final userAsync = ref.watch(userControllerProvider);
+
   return GoRouter(
     initialLocation: Routes.home,
 

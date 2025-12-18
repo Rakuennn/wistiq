@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/presentation/routing/router.dart'; // ← เพิ่ม import
 import 'package:wistiq_project/src/data/service/local/hive/hive_service.dart';
-import 'package:wistiq_project/src/presentation/state_controller/user/user_controller.dart';
 
 void main() {
   runZonedGuarded(
@@ -39,8 +38,7 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final router = ref.watch(routerProvider); 
-    final userAsync = ref.watch(userControllerProvider);
+    final router = ref.read(routerProvider); 
 
     return MaterialApp.router(
       routerConfig: router,
@@ -61,10 +59,6 @@ class MyApp extends ConsumerWidget {
                   SnackBar(content: Text(snapshot.data!), backgroundColor: Colors.red),
                 );
               });
-            }
-
-            if (userAsync.isLoading) {
-              return const Scaffold(body: Center(child: CircularProgressIndicator()));
             }
 
             return child!;
