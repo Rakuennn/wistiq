@@ -41,8 +41,6 @@ class NavShell extends HookWidget {
       body: SafeArea(
         child: NestedPageViewScope(
           outerController: pageController,
-          onChildBoundaryDrag: (details) {},
-          onChildBoundaryDragEnd: (details) {},
           child: LazyPageView(
             index: localIndex.value,
             controller: pageController,
@@ -50,7 +48,7 @@ class NavShell extends HookWidget {
             onPageChanged: (value) {
               localIndex.value = value;
               isLocalNavigation.value = true;
-              navigationShell.goBranch(value, initialLocation: false);
+              navigationShell.goBranch(value);
             },
             children: _pages,
           ),

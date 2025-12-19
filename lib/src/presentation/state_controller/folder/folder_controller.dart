@@ -43,23 +43,18 @@ class FolderController extends AsyncNotifier<List<FolderControllerModel>> {
   Future<void> createNewWTQClass(String className) async {
     final userId = await ref.read(userControllerProvider.selectAsync((data) => data.id));
 
-    await ref
-        .read(createWistiqClassUseCaseProvider)
-        .execute(className: className, ownerId: userId);
+    await ref.read(createWistiqClassUseCaseProvider).execute(className: className, ownerId: userId);
     ref.invalidate(userControllerProvider);
     ref.invalidateSelf();
-
   }
 
   Future<void> deleteWTQClass(int classId) async {
     final userId = await ref.read(userControllerProvider.selectAsync((data) => data.id));
 
-    await ref
-        .read(deleteWistiqClassUseCaseProvider)
-        .execute(classId: classId, userId: userId);
+    await ref.read(deleteWistiqClassUseCaseProvider).execute(classId: classId, userId: userId);
 
     ref.invalidate(userControllerProvider);
-        ref.invalidateSelf();
+    ref.invalidateSelf();
   }
 }
 

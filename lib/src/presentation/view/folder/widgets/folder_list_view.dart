@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:wistiq_project/src/core/widgets/shimmer_loading.dart';
+import 'package:wistiq_project/src/presentation/routing/routes.dart';
 import 'package:wistiq_project/src/presentation/state_controller/folder/folder_controller.dart';
 import 'package:wistiq_project/src/presentation/view/folder/widgets/wistiq_class_card_skeleton.dart';
-import 'package:wistiq_project/src/presentation/view/wistiq_class/wistiq_class_page.dart';
 import 'package:wistiq_project/src/presentation/view/folder/widgets/wistiq_class_card.dart';
 
 class FolderListView extends ConsumerStatefulWidget {
@@ -16,15 +17,6 @@ class FolderListView extends ConsumerStatefulWidget {
 }
 
 class _FolderListViewState extends ConsumerState<FolderListView> {
-  @override
-  void initState() {
-    super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _refreshData();
-    });
-  }
-
   Future<void> _refreshData() {
     return ref.refresh(folderControllerProvider.future);
   }
@@ -86,11 +78,9 @@ class _FolderListViewState extends ConsumerState<FolderListView> {
                 cardCount: folderItem.cardCount,
                 isFavorite: folderItem.isFavorite,
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (_) => WistiqClassPage(wtqClassId: folderItem.wtqClassId),
-                    ),
+                  context.pushNamed(
+                    Routes.wistiqClass.name,
+                    pathParameters: {'id': folderItem.wtqClassId.toString()},
                   );
                 },
               );

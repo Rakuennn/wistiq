@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wistiq_project/src/presentation/state_controller/user/user_controller.dart';
@@ -8,26 +9,29 @@ import 'package:wistiq_project/src/presentation/view/profile/profile_page.dart';
 import 'package:wistiq_project/src/presentation/view/wistiq_class/wistiq_class_page.dart';
 import 'package:wistiq_project/src/presentation/routing/routes.dart';
 
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+
 final routerProvider = Provider<GoRouter>((ref) {
-  final userAsync = ref.watch(userControllerProvider);
+  final userAsync = ref.read(userControllerProvider);
 
   return GoRouter(
-    initialLocation: Routes.home,
+    debugLogDiagnostics: true,
+    initialLocation: Routes.home.path,
+    navigatorKey: _rootNavigatorKey,
 
     redirect: (context, state) {
-      final userAsync = ref.read(userControllerProvider);
       final location = state.matchedLocation;
 
-      final protectedRoutes = [Routes.folder, Routes.profile];
+      final protectedRoutes = [Routes.folder.path, Routes.profile.path];
       final isProtectedRoute = protectedRoutes.any((route) => location.startsWith(route));
 
       if (userAsync.isLoading) return null;
-      if (userAsync.hasError && isProtectedRoute) return Routes.home;
+      if (userAsync.hasError && isProtectedRoute) return Routes.home.path;
 
       if (userAsync.hasValue) {
         final user = userAsync.value!;
         if (user.name == 'Guest' && isProtectedRoute) {
-          return Routes.home;
+          return Routes.home.path;
         }
       }
 
@@ -35,6 +39,15 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
 
     routes: [
+      GoRoute(
+        name: Routes.wistiqClass.name,
+        path: Routes.wistiqClass.path,
+        builder: (context, state) {
+          final String idParam = state.pathParameters["id"]!;
+          final int wistiqClassId = int.parse(idParam);
+          return WistiqClassPage(wtqClassId: wistiqClassId);
+        },
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return NavShell(navigationShell: navigationShell);
@@ -42,27 +55,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(name: 'home', path: Routes.home, builder: (context, state) => HomePage()),
-            ],
-          ),
-
-          StatefulShellBranch(
-            routes: [
               GoRoute(
-                name: 'folder',
-                path: Routes.folder,
-                builder: (context, state) => FolderPage(),
-                routes: [
-                  GoRoute(
-                    name: 'wistiq-class',
-                    path: Routes.wistiqClass,
-                    builder: (context, state) {
-                      final String idParam = state.pathParameters["id"]!;
-                      final int wistiqClassId = int.parse(idParam);
-                      return WistiqClassPage(wtqClassId: wistiqClassId);
-                    },
-                  ),
-                ],
+                name: Routes.home.name,
+                path: Routes.home.path,
+                builder: (context, state) => HomePage(),
               ),
             ],
           ),
@@ -70,8 +66,19 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                name: 'profile',
-                path: Routes.profile,
+                name: Routes.folder.name,
+                path: Routes.folder.path,
+                builder: (context, state) => FolderPage(),
+                routes: [],
+              ),
+            ],
+          ),
+
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                name: Routes.profile.name,
+                path: Routes.profile.path,
                 builder: (context, state) => ProfilePage(),
               ),
             ],

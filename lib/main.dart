@@ -6,7 +6,7 @@ import 'package:wistiq_project/src/core/logging/global_error_service.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/presentation/routing/router.dart'; // ← เพิ่ม import
+import 'package:wistiq_project/src/presentation/routing/router.dart';
 import 'package:wistiq_project/src/data/service/local/hive/hive_service.dart';
 
 void main() {
@@ -38,7 +38,7 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final router = ref.read(routerProvider); 
+    final router = ref.read(routerProvider);
 
     return MaterialApp.router(
       routerConfig: router,
@@ -60,7 +60,6 @@ class MyApp extends ConsumerWidget {
                 );
               });
             }
-
             return child!;
           },
         );
