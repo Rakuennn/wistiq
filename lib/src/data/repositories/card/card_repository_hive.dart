@@ -6,7 +6,7 @@ import 'package:wistiq_project/src/data/mappers/card_hive_mapper.dart';
 import 'package:wistiq_project/src/domain/entities/card_entity.dart';
 import 'package:wistiq_project/src/data/repositories/card/card_repository.dart';
 
-class CardRepositoryHive extends CardRepository {
+class CardRepositoryHive implements CardRepository {
   final Box<CardHiveBox> cardBox;
 
   CardRepositoryHive({required this.cardBox});

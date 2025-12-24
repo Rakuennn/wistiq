@@ -37,6 +37,28 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    flavorDimensions += "default"
+
+    productFlavors {
+        development {
+            dimension = "default"
+            manifestPlaceholders = [appName: "[DEV] Wistiq"]
+            applicationIdSuffix = ".dev"
+        }
+
+        staging {
+            dimension = "default"
+            manifestPlaceholders = [appName: "[STG] Wistiq"]
+            applicationIdSuffix = ".stg"
+        }
+
+        production {
+            dimension = "default"
+            manifestPlaceholders = [appName: "Wistiq"]
+            applicationIdSuffix = ""
+        }
+    }
 }
 
 flutter {

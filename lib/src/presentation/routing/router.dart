@@ -48,6 +48,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           return WistiqClassPage(wtqClassId: wistiqClassId);
         },
       ),
+      
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return NavShell(navigationShell: navigationShell);
@@ -69,7 +70,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                 name: Routes.folder.name,
                 path: Routes.folder.path,
                 builder: (context, state) => FolderPage(),
-                routes: [],
               ),
             ],
           ),

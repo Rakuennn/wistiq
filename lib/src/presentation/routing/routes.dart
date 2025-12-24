@@ -1,7 +1,7 @@
 abstract class Routes {
-  static const home = RouteConfig('home', '/'); //top level route
-  static const folder = RouteConfig('folder', '/folder'); //top level route
-  static const profile = RouteConfig('profile', '/profile'); //top level route
+  static const home = RouteConfig('home', '/');
+  static const folder = RouteConfig('folder', '/folder');
+  static const profile = RouteConfig('profile', '/profile');
   static const wistiqClass = RouteConfig('wistiq-class', '/wistiq-class/:id');
 }
 
