@@ -52,7 +52,6 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
   FutureOr<void> createCardInDeck({required String font, required String back}) async {
     AppLogger.methodCall('DeckController', 'createCardInDeck');
 
-    // ✅ Complex operation (create + link) → Use Case
     final result = await ref
         .read(addCardToDeckUseCaseProvider)
         .execute(deckId: deckId, front: font, back: back);
