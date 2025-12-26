@@ -41,21 +41,21 @@ android {
     flavorDimensions += "default"
 
     productFlavors {
-        development {
+        create("development") {
             dimension = "default"
-            manifestPlaceholders = [appName: "[DEV] Wistiq"]
+            manifestPlaceholders["appName"] = "[DEV] Wistiq"
             applicationIdSuffix = ".dev"
         }
 
-        staging {
+        create("staging") {
             dimension = "default"
-            manifestPlaceholders = [appName: "[STG] Wistiq"]
+            manifestPlaceholders["appName"] = "[STG] Wistiq"
             applicationIdSuffix = ".stg"
         }
 
-        production {
+        create("production") {
             dimension = "default"
-            manifestPlaceholders = [appName: "Wistiq"]
+            manifestPlaceholders["appName"] = "Wistiq"
             applicationIdSuffix = ""
         }
     }

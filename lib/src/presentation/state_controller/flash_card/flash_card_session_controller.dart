@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/core/models/enum/flash_card_rating.dart';
 import 'package:wistiq_project/src/data/repositories/card/card_repository_hive.dart';
 import 'package:wistiq_project/src/data/repositories/deck/deck_repository_hive.dart';
@@ -19,7 +18,6 @@ class FlashCardSessionController extends AsyncNotifier<FlashCardSessionStateMode
 
   @override
   FutureOr<FlashCardSessionStateModel> build() async {
-    AppLogger.methodCall('FlashCardSessionController', 'build', params: {'deckId': deckId});
 
     final deck = await ref.read(deckRepositoryProvider).fetchDeckById(deckId);
     final cards = await ref.read(cardRepositoryProvider).fetchCardByIds(cardIds);
@@ -68,19 +66,15 @@ class FlashCardSessionController extends AsyncNotifier<FlashCardSessionStateMode
   }
 
   Future<void> _updateCardSRS(int deckId, int cardId, FlashCardRating rating) async {
-    AppLogger.methodCall(
-      'FlashCardSessionController',
-      '_updateCardSRS',
-      params: {'cardId': cardId},
-    );
+
 
     final result = await ref
         .read(processCardReviewUseCaseProvider)
         .execute(deckId: deckId, cardId: cardId, rating: rating);
 
     result.when(
-      success: (_) => AppLogger.info('Card review processed'),
-      failure: (error) => AppLogger.error('Failed to process card review', error: error),
+      success: (_) => {},
+      failure: (error) => {},
     );
   }
 }

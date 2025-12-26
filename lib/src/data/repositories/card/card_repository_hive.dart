@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:wistiq_project/src/core/errors/failure.dart';
+import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/data/service/local/hive/hive_box.dart';
 import 'package:wistiq_project/src/data/service/local/hive/hive_boxes/_hive_models.dart';
 import 'package:wistiq_project/src/data/mappers/card_hive_mapper.dart';
@@ -12,8 +14,8 @@ class CardRepositoryHive implements CardRepository {
   CardRepositoryHive({required this.cardBox});
 
   @override
-  Future<int> createCard(CardEntity card) async {
-    return await cardBox.add(card.toHive());
+  Future<Result<int, Failure>> createCard(CardEntity card) async {
+    return await cardBox.add(card.toHive()).toResult();
   }
 
   @override

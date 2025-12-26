@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/core/models/enum/visibility_level.dart';
 import 'package:wistiq_project/src/core/errors/domain/domain_error.dart';
-import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/core/models/class_enrollment_model.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/data/repositories/user/user_repository.dart';
@@ -25,10 +24,7 @@ class CreateWistiqClassUseCase {
     required String className,
     required int ownerId,
   }) async {
-    AppLogger.useCase(
-      'CreateWistiqClassUseCase',
-      params: {'className': className, 'ownerId': ownerId},
-    );
+
 
     final validationResult = WistiqClassValidator.validateClassName(className);
     if (validationResult.isFailure) {
@@ -63,13 +59,8 @@ class CreateWistiqClassUseCase {
         ],
       );
       await _userRepository.updateUser(updatedUser);
-
-      AppLogger.info(
-        'CreateWistiqClassUseCase: Created class $newClassId and enrolled user $ownerId',
-      );
       return Result.success(newClassId);
-    } catch (e, s) {
-      AppLogger.error('CreateWistiqClassUseCase failed', error: e, stackTrace: s);
+    } catch (e) {
       return Result.failure(UnexpectedError(message: 'Failed to create class: $e'));
     }
   }

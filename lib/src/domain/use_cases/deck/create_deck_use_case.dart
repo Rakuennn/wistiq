@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/core/models/enum/visibility_level.dart';
 import 'package:wistiq_project/src/domain/entities/deck_entity.dart';
@@ -14,7 +13,6 @@ class CreateDeckUseCase {
   CreateDeckUseCase(this._deckRepository);
 
   Future<Result<int, DomainError>> execute({required String deckName, required int ownerId}) async {
-    AppLogger.useCase('CreateDeckUseCase', params: {'deckName': deckName, 'ownerId': ownerId});
 
     final validationResult = DeckValidator.validateCreateDeck(deckName: deckName, ownerId: ownerId);
 
@@ -36,15 +34,8 @@ class CreateDeckUseCase {
 
       final deckId = await _deckRepository.createDeck(newDeck);
 
-      AppLogger.info('Deck created successfully', tag: 'CreateDeckUseCase');
       return Result.success(deckId);
-    } catch (e, stackTrace) {
-      AppLogger.error(
-        'Failed to create deck',
-        tag: 'CreateDeckUseCase',
-        error: e,
-        stackTrace: stackTrace,
-      );
+    } catch (e) {
       return Result.failure(UnexpectedError(message: 'Failed to create deck', originalError: e));
     }
   }

@@ -1,6 +1,4 @@
-import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:wistiq_project/src/core/logging/crash_reporting_service.dart';
 import 'package:wistiq_project/src/core/logging/app_observer.dart';
 import 'package:wistiq_project/src/core/logging/global_error_service.dart';
 
@@ -9,27 +7,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/presentation/routing/router.dart';
 import 'package:wistiq_project/src/data/service/local/hive/hive_service.dart';
 
-void main() {
-  runZonedGuarded(
-    () async {
-      WidgetsFlutterBinding.ensureInitialized();
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await HiveService().initialize();
 
-      final crashReporting = CrashReportingService();
-      await crashReporting.init();
-
-      FlutterError.onError = (details) {
-        crashReporting.logFlutterError(details);
-      };
-
-      await HiveService().initialize();
-
-      runApp(
-        ProviderScope(observers: [AppObserver(), if (kDebugMode) Logger()], child: const MyApp()),
-      );
-    },
-    (error, stackTrace) {
-      CrashReportingService().logError(error, stackTrace);
-    },
+  runApp(
+    ProviderScope(
+      observers: [AppObserver(), if (kDebugMode) Logger()],
+      child: const MyApp(),
+    ),
   );
 }
 
@@ -56,7 +42,10 @@ class MyApp extends ConsumerWidget {
             if (snapshot.hasData) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(snapshot.data!), backgroundColor: Colors.red),
+                  SnackBar(
+                    content: Text(snapshot.data!),
+                    backgroundColor: Colors.red,
+                  ),
                 );
               });
             }

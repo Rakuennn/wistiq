@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/data/repositories/deck/deck_repository_hive.dart';
 import 'package:wistiq_project/src/domain/use_cases/card/add_card_to_deck_use_case.dart';
 import 'package:wistiq_project/src/domain/use_cases/card/delete_card_use_case.dart';
@@ -17,14 +16,12 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
 
   @override
   FutureOr<DeckControllerModel> build() async {
-    AppLogger.methodCall('DeckController', 'build', params: {'deckId': deckId});
 
     final deckData = await ref.read(deckRepositoryProvider).fetchDeckById(deckId);
     return deckData.toControllerModel();
   }
 
   Future<void> addTag(int tagId) async {
-    AppLogger.methodCall('DeckController', 'addTag', params: {'tagId': tagId});
 
     final result = await ref
         .read(manageDeckTagsUseCaseProvider)
@@ -32,12 +29,11 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
 
     result.when(
       success: (_) => ref.invalidateSelf(),
-      failure: (error) => AppLogger.error('Failed to add tag', error: error),
+      failure: (error) => {},
     );
   }
 
   Future<void> removeTag(int tagId) async {
-    AppLogger.methodCall('DeckController', 'removeTag', params: {'tagId': tagId});
 
     final result = await ref
         .read(manageDeckTagsUseCaseProvider)
@@ -45,12 +41,11 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
 
     result.when(
       success: (_) => ref.invalidateSelf(),
-      failure: (error) => AppLogger.error('Failed to remove tag', error: error),
+      failure: (error) => {},
     );
   }
 
   FutureOr<void> createCardInDeck({required String font, required String back}) async {
-    AppLogger.methodCall('DeckController', 'createCardInDeck');
 
     final result = await ref
         .read(addCardToDeckUseCaseProvider)
@@ -61,12 +56,11 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
         ref.invalidateSelf();
         ref.invalidate(deckEnrollmentStateProvider);
       },
-      failure: (error) => AppLogger.error('Failed to create card', error: error),
+      failure: (error) =>{},
     );
   }
 
   Future<void> deleteCardAndCardDeck(int cardId) async {
-    AppLogger.methodCall('DeckController', 'deleteCardAndCardDeck', params: {'cardId': cardId});
 
     final result = await ref
         .read(deleteCardUseCaseProvider)
@@ -74,7 +68,7 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
 
     result.when(
       success: (_) => ref.invalidateSelf(),
-      failure: (error) => AppLogger.error('Failed to delete card', error: error),
+      failure: (error) => {},
     );
   }
 }

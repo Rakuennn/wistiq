@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/domain/entities/deck_entity.dart';
 import 'package:wistiq_project/src/core/errors/domain/domain_error.dart';
@@ -12,7 +11,6 @@ class ManageDeckTagsUseCase {
   ManageDeckTagsUseCase(this._deckRepository);
 
   Future<Result<DeckEntity, DomainError>> addTag({required int deckId, required int tagId}) async {
-    AppLogger.useCase('ManageDeckTagsUseCase.addTag', params: {'deckId': deckId, 'tagId': tagId});
 
     try {
       final deck = await _deckRepository.fetchDeckById(deckId);
@@ -26,15 +24,9 @@ class ManageDeckTagsUseCase {
       final updatedDeck = deck.copyWith(tags: [...deck.tags, tagId]);
       await _deckRepository.updateDeck(updatedDeck);
 
-      AppLogger.info('Tag added to deck', tag: 'ManageDeckTagsUseCase');
       return Result.success(updatedDeck);
-    } catch (e, stackTrace) {
-      AppLogger.error(
-        'Failed to add tag to deck',
-        tag: 'ManageDeckTagsUseCase',
-        error: e,
-        stackTrace: stackTrace,
-      );
+    } catch (e) {
+
       return Result.failure(UnexpectedError(message: 'Failed to add tag', originalError: e));
     }
   }
@@ -43,10 +35,6 @@ class ManageDeckTagsUseCase {
     required int deckId,
     required int tagId,
   }) async {
-    AppLogger.useCase(
-      'ManageDeckTagsUseCase.removeTag',
-      params: {'deckId': deckId, 'tagId': tagId},
-    );
 
     try {
       final deck = await _deckRepository.fetchDeckById(deckId);
@@ -58,15 +46,8 @@ class ManageDeckTagsUseCase {
       final updatedDeck = deck.copyWith(tags: deck.tags.where((id) => id != tagId).toList());
       await _deckRepository.updateDeck(updatedDeck);
 
-      AppLogger.info('Tag removed from deck', tag: 'ManageDeckTagsUseCase');
       return Result.success(updatedDeck);
-    } catch (e, stackTrace) {
-      AppLogger.error(
-        'Failed to remove tag from deck',
-        tag: 'ManageDeckTagsUseCase',
-        error: e,
-        stackTrace: stackTrace,
-      );
+    } catch (e) {
       return Result.failure(UnexpectedError(message: 'Failed to remove tag', originalError: e));
     }
   }

@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/core/models/enum/flash_card_rating.dart';
 import 'package:wistiq_project/src/core/models/enum/card_status.dart';
-import 'package:wistiq_project/src/core/logging/app_logger.dart';
 import 'package:wistiq_project/src/core/models/deck_card_model.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/core/errors/domain/domain_error.dart';
@@ -18,10 +17,7 @@ class ProcessCardReviewUseCase {
     required int cardId,
     required FlashCardRating rating,
   }) async {
-    AppLogger.useCase(
-      'ProcessCardReviewUseCase',
-      params: {'deckId': deckId, 'cardId': cardId, 'rating': rating.name},
-    );
+
 
     try {
       final deck = await _deckRepository.fetchDeckById(deckId);
@@ -38,15 +34,9 @@ class ProcessCardReviewUseCase {
 
       await _deckRepository.updateDeck(deck.copyWith(deckCards: updatedCards));
 
-      AppLogger.info('Card review processed', tag: 'ProcessCardReviewUseCase');
       return Result.success(null);
-    } catch (e, stackTrace) {
-      AppLogger.error(
-        'Failed to process card review',
-        tag: 'ProcessCardReviewUseCase',
-        error: e,
-        stackTrace: stackTrace,
-      );
+    } catch (e) {
+
       return Result.failure(
         UnexpectedError(message: 'Failed to process card review', originalError: e),
       );

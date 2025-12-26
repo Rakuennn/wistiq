@@ -1,13 +1,11 @@
 import 'dart:developer';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/core/logging/crash_reporting_service.dart';
 import 'package:wistiq_project/src/core/logging/global_error_service.dart';
 
 final class AppObserver extends ProviderObserver {
   @override
   void didUpdateProvider(ProviderObserverContext context, Object? previousValue, Object? newValue) {
     if (newValue is AsyncError) {
-      CrashReportingService().logError(newValue.error, newValue.stackTrace);
       GlobalErrorService().showMessage(newValue.error.toString());
     }
   }
