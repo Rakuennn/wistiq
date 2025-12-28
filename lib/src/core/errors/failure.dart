@@ -12,7 +12,7 @@ abstract class Failure extends Equatable {
 }
 
 class DatabaseFailure extends Failure {
-  const DatabaseFailure([super.message = "Server Failure"]);
+  const DatabaseFailure(super.message);
 }
 
 extension FutureResultExtension<T> on Future<T> {
@@ -21,9 +21,21 @@ extension FutureResultExtension<T> on Future<T> {
       final value = await this;
       return Result.ok(value);
     } on HiveError catch (e) {
-      return Result.err(DatabaseFailure('Database error: ${e.message}'));
+      return Result.err(DatabaseFailure("Database error: ${e.message}"));
     } catch (e) {
-      return Result.err(DatabaseFailure('$e'));
+      return Result.err(DatabaseFailure("Database error: ${e.toString()}"));
+    }
+  }
+}
+
+extension SyncResultExtension<T> on T {
+  Result<T, Failure> toResult() {
+    try {
+      return Result.ok(this);
+    } on HiveError catch (e) {
+      return Result.err(DatabaseFailure("Database error: ${e.message}"));
+    } catch (e) {
+      return Result.err(DatabaseFailure("Database error: ${e.toString()}"));
     }
   }
 }

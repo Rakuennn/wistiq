@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:wistiq_project/src/core/errors/failure.dart';
+import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/data/service/local/hive/hive_boxes/wistiq_class_hb.dart';
 import 'package:wistiq_project/src/data/service/local/hive/hive_box.dart';
 import 'package:wistiq_project/src/data/mappers/wistiq_class_hive_mapper.dart';
@@ -17,27 +19,42 @@ class WistiqClassRepositoryHive implements WistiqClassRepository {
   WistiqClassRepositoryHive(this._wistiqClassBox);
 
   @override
-  Future<WistiqClassEntity?> fetchWistiqClassById(int id) async {
-    return _wistiqClassBox.get(id)?.toDomain();
+  Future<Result<WistiqClassEntity?, Failure>> fetchWistiqClassById(int id) async {
+    try {
+      final wistiqClassHive = _wistiqClassBox.get(id);
+      final wistiqClassEntity = wistiqClassHive?.toDomain();
+      return Result.ok(wistiqClassEntity);
+    } on HiveError catch (e) {
+      return Result.err(DatabaseFailure('Database error: ${e.message}'));
+    } catch (e) {
+      return Result.err(DatabaseFailure('Database error: ${e.toString()}'));
+    }
   }
 
   @override
-  Future<int> createWistiqClass(WistiqClassEntity wistiqClass) async {
-    return await _wistiqClassBox.add(wistiqClass.toHive());
+  Future<Result<int, Failure>> createWistiqClass(WistiqClassEntity wistiqClass) async {
+    return await _wistiqClassBox.add(wistiqClass.toHive()).toResult();
   }
 
   @override
-  Future<void> updateWistiqClass(WistiqClassEntity wistiqClass) async {
-    return _wistiqClassBox.put(wistiqClass.id, wistiqClass.toHive());
+  Future<Result<void, Failure>> updateWistiqClass(WistiqClassEntity wistiqClass) async {
+    return _wistiqClassBox.put(wistiqClass.id, wistiqClass.toHive()).toResult();
   }
 
   @override
-  Future<List<WistiqClassEntity>> fetchWistiqClasses() async {
-    return _wistiqClassBox.values.map((e) => e.toDomain()).toList();
+  Future<Result<List<WistiqClassEntity>, Failure>> fetchWistiqClasses() async {
+    return _wistiqClassBox.values.map((e) => e.toDomain()).toList().toResult();
   }
 
   @override
-  Future<void> deleteWistiqClass(int classId) async {
-    return _wistiqClassBox.delete(classId);
+  Future<Result<void, Failure>> deleteWistiqClass(int classId) async {
+    try {
+      await _wistiqClassBox.delete(classId);
+      return Result.ok(null);
+    } on HiveError catch (e) {
+      return Result.err(DatabaseFailure('Database error: ${e.message}'));
+    } catch (e) {
+      return Result.err(DatabaseFailure('Database error: ${e.toString()}'));
+    }
   }
 }
