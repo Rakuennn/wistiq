@@ -1,4 +1,4 @@
-import 'package:wistiq_project/src/core/errors/domain/domain_error.dart';
+import 'package:wistiq_project/src/core/errors/failure.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 
 class WistiqClassValidator {
@@ -6,19 +6,19 @@ class WistiqClassValidator {
 
   static const int maxNameLength = 100;
 
-  static Result<String, ValidationError> validateClassName(String name) {
+  static Result<void, Failure> validateClassName(String name) {
     final trimmedName = name.trim();
 
     if (trimmedName.isEmpty) {
-      return Result.failure(ValidationError.single('className', 'Class name cannot be empty'));
+      return Result.failure(ValidationFailure('Class name cannot be empty'));
     }
 
     if (trimmedName.length > maxNameLength) {
       return Result.failure(
-        ValidationError.single('className', 'Class name cannot exceed $maxNameLength characters'),
+        ValidationFailure('Class name cannot exceed $maxNameLength characters'),
       );
     }
 
-    return Result.success(trimmedName);
+    return Result.success(null);
   }
 }

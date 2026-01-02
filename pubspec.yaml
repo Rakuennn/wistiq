@@ -30,7 +30,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   custom_lint:
   riverpod_lint: ^3.0.3
-  build_runner: ^2.4.11
+  build_runner: ^2.10.4
   flutter_gen_runner: any
   freezed: ^3.1.0
   hive_ce_generator: ^1.10.0

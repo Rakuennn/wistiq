@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wistiq_project/src/core/widgets/shimmer_loading.dart';
 import 'package:wistiq_project/src/presentation/routing/routes.dart';
-import 'package:wistiq_project/src/presentation/state_controller/folder/folder_controller.dart';
+import 'package:wistiq_project/src/presentation/state/folder/folder_controller.dart';
 import 'package:wistiq_project/src/presentation/view/folder/widgets/wistiq_class_card_skeleton.dart';
 import 'package:wistiq_project/src/presentation/view/folder/widgets/wistiq_class_card.dart';
 

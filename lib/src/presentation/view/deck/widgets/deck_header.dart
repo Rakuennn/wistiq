@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/resources/gen/assets.gen.dart';
-import 'package:wistiq_project/src/presentation/state_controller/deck/deck_page_state.dart';
-import 'package:wistiq_project/src/presentation/state_controller/deck/model/deck_page_state_model.dart';
+import 'package:wistiq_project/src/presentation/state/deck/deck_page_state.dart';
+import 'package:wistiq_project/src/presentation/state/deck/model/deck_page_state_model.dart';
 
 class DeckHeader extends ConsumerWidget {
   const DeckHeader({

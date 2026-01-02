@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:wistiq_project/src/presentation/state_controller/deck/deck_tags_state.dart';
-import 'package:wistiq_project/src/presentation/state_controller/deck/model/deck_tags_state_model.dart';
-import 'package:wistiq_project/src/presentation/state_controller/tag/tag_controller.dart';
+import 'package:wistiq_project/src/presentation/state/deck/deck_tags_state.dart';
+import 'package:wistiq_project/src/presentation/state/deck/model/deck_tags_state_model.dart';
+import 'package:wistiq_project/src/presentation/state/tag/tag_controller.dart';
 
 class TagCard extends ConsumerWidget {
   const TagCard({super.key, required this.deckId});

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/core/widgets/slide_animation.dart';
-import 'package:wistiq_project/src/presentation/state_controller/folder/folder_controller.dart';
+import 'package:wistiq_project/src/presentation/state/folder/folder_controller.dart';
 
 class WistiqClassCard extends ConsumerWidget {
   final String className;

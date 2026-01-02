@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/presentation/state_controller/wistiq_class/wtq_deck_enrollment_state.dart';
+import 'package:wistiq_project/src/presentation/state/wistiq_class/wtq_deck_enrollment_state.dart';
 import 'package:wistiq_project/src/presentation/view/wistiq_class/widgets/status_card.dart';
 
 class WtqClassStats extends ConsumerWidget {

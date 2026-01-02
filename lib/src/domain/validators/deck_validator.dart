@@ -1,4 +1,4 @@
-import 'package:wistiq_project/src/core/errors/domain/domain_error.dart';
+import 'package:wistiq_project/src/core/errors/failure.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 
 class DeckValidator {
@@ -7,36 +7,30 @@ class DeckValidator {
   static const int minNameLength = 1;
   static const int maxNameLength = 100;
 
-  static Result<String, ValidationError> validateDeckName(String name) {
+  static Result<void, Failure> validateDeckName(String name) {
     final trimmedName = name.trim();
 
     if (trimmedName.isEmpty) {
-      return Result.failure(ValidationError.single('deckName', 'Deck name cannot be empty'));
+      return Result.failure(ValidationFailure('Deck name cannot be empty'));
     }
 
     if (trimmedName.length > maxNameLength) {
-      return Result.failure(
-        ValidationError.single('deckName', 'Deck name cannot exceed $maxNameLength characters'),
-      );
+      return Result.failure(ValidationFailure('Deck name cannot exceed $maxNameLength characters'));
     }
 
-    return Result.success(trimmedName);
+    return Result.success(null);
   }
 
-  static Result<({String deckName, int ownerId}), ValidationError> validateCreateDeck({
+  static Result<void, Failure> validateCreateDeck({
     required String deckName,
     required int ownerId,
   }) {
-    final nameResult = validateDeckName(deckName);
-
-    if (nameResult.isFailure) {
-      return Result.failure(nameResult.errorOrNull!);
-    }
+    validateDeckName(deckName);
 
     if (ownerId < 0) {
-      return Result.failure(ValidationError.single('ownerId', 'Owner ID must be positive'));
+      return Result.failure(ValidationFailure('Owner ID must be positive'));
     }
 
-    return Result.success((deckName: nameResult.valueOrNull!, ownerId: ownerId));
+    return Result.success(null);
   }
 }

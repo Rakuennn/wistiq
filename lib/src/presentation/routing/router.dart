@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:wistiq_project/src/presentation/state_controller/user/user_controller.dart';
+import 'package:wistiq_project/src/presentation/state/user/user_controller.dart';
 import 'package:wistiq_project/src/presentation/view/folder/folder_tab_bar.dart';
 import 'package:wistiq_project/src/presentation/view/home/home_page.dart';
 import 'package:wistiq_project/src/presentation/view/nav_shell.dart';
@@ -48,7 +48,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           return WistiqClassPage(wtqClassId: wistiqClassId);
         },
       ),
-      
+
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return NavShell(navigationShell: navigationShell);

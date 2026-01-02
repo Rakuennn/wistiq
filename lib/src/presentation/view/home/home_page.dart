@@ -20,14 +20,8 @@ class HomePage extends StatelessWidget {
             const SizedBox(width: 8),
             Text('12', style: TextStyle(color: Colors.white)),
             const Spacer(),
-            IconButton(
-              icon: const Icon(Icons.grid_view_outlined),
-              onPressed: () {},
-            ),
-            IconButton(
-              icon: const Icon(Icons.calendar_month_outlined),
-              onPressed: () {},
-            ),
+            IconButton(icon: const Icon(Icons.grid_view_outlined), onPressed: () {}),
+            IconButton(icon: const Icon(Icons.calendar_month_outlined), onPressed: () {}),
             IconButton(
               icon: const Icon(Icons.search),
               onPressed: () {
@@ -37,10 +31,7 @@ class HomePage extends StatelessWidget {
                 );
               },
             ),
-            IconButton(
-              icon: const Icon(Icons.notifications_none_outlined),
-              onPressed: () {},
-            ),
+            IconButton(icon: const Icon(Icons.notifications_none_outlined), onPressed: () {}),
           ],
         ),
       ),
@@ -114,9 +105,7 @@ class HomePage extends StatelessWidget {
                     return Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.all(Radius.circular(35)),
-                        border: Border.fromBorderSide(
-                          BorderSide(color: Colors.white),
-                        ),
+                        border: Border.fromBorderSide(BorderSide(color: Colors.white)),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(20),

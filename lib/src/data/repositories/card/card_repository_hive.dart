@@ -8,58 +8,64 @@ import 'package:wistiq_project/src/data/mappers/card_hive_mapper.dart';
 import 'package:wistiq_project/src/domain/entities/card_entity.dart';
 import 'package:wistiq_project/src/data/repositories/card/card_repository.dart';
 
-class CardRepositoryHive implements CardRepository {
+class CardRepositoryHive with HiveErrorHandler implements CardRepository {
   final Box<CardHiveBox> cardBox;
 
   CardRepositoryHive({required this.cardBox});
 
   @override
   Future<Result<int, Failure>> createCard(CardEntity card) async {
-    return await cardBox.add(card.toHive()).toResult();
+    return await safeExecute(() => cardBox.add(card.toHive()));
   }
 
   @override
-  Future<void> deleteCard(int id) async {
-    await cardBox.delete(id);
+  Future<Result<void, Failure>> deleteCard(int id) async {
+    return await safeExecute(() => cardBox.delete(id));
   }
 
   @override
-  Future<CardEntity> fetchCardById(int id) async {
-    final card = cardBox.get(id);
-    if (card != null) {
-      return Future.value(card.toDomain(id));
-    } else {
-      throw Exception('Card not found');
-    }
-  }
-
-  @override
-  Future<List<CardEntity>> fetchCardByIds(List<int> ids) async {
-    final cards = <CardEntity>[];
-    for (final id in ids) {
+  Future<Result<CardEntity, Failure>> fetchCardById(int id) async {
+    return await safeExecute(() {
       final card = cardBox.get(id);
       if (card != null) {
-        cards.add(card.toDomain(id));
+        return Future.value(card.toDomain(id));
+      } else {
+        throw NotFoundFailure('Card not found');
       }
-    }
-    return cards;
+    });
   }
 
   @override
-  Future<void> updateCard(CardEntity card) async {
-    await cardBox.put(card.id, card.toHive());
+  Future<Result<List<CardEntity>, Failure>> fetchCardByIds(List<int> ids) async {
+    return await safeExecute(() async {
+      final cards = <CardEntity>[];
+      for (final id in ids) {
+        final card = cardBox.get(id);
+        if (card != null) {
+          cards.add(card.toDomain(id));
+        }
+      }
+      return cards;
+    });
   }
 
   @override
-  Future<List<CardEntity>> fetchAllCards() async {
-    final cards = <CardEntity>[];
-    for (final key in cardBox.keys) {
-      final card = cardBox.get(key);
-      if (card != null) {
-        cards.add(card.toDomain(key as int));
+  Future<Result<void, Failure>> updateCard(CardEntity card) async {
+    return await safeExecute(() => cardBox.put(card.id, card.toHive()));
+  }
+
+  @override
+  Future<Result<List<CardEntity>, Failure>> fetchAllCards() async {
+    return await safeExecute(() async {
+      final cards = <CardEntity>[];
+      for (final key in cardBox.keys) {
+        final card = cardBox.get(key);
+        if (card != null) {
+          cards.add(card.toDomain(key as int));
+        }
       }
-    }
-    return cards;
+      return cards;
+    });
   }
 }
 

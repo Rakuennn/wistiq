@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/src/core/widgets/slide_animation.dart';
-import 'package:wistiq_project/src/presentation/state_controller/deck/deck_card_state.dart';
-import 'package:wistiq_project/src/presentation/state_controller/deck/deck_controller.dart';
-import 'package:wistiq_project/src/presentation/state_controller/deck/deck_page_state.dart';
-import 'package:wistiq_project/src/presentation/state_controller/selection/card_selection_controller.dart';
+import 'package:wistiq_project/src/presentation/state/deck/deck_card_state.dart';
+import 'package:wistiq_project/src/presentation/state/deck/deck_controller.dart';
+import 'package:wistiq_project/src/presentation/state/deck/deck_page_state.dart';
+import 'package:wistiq_project/src/presentation/state/selection/card_selection_controller.dart';
 import 'package:wistiq_project/src/presentation/view/deck/widgets/_deck_widgets.dart';
 import 'package:wistiq_project/src/presentation/view/study_selection/study_selection.dart';
 

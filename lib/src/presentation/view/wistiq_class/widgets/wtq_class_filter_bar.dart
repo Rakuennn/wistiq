@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/presentation/state_controller/wistiq_class/wtq_deck_enrollment_state.dart';
+import 'package:wistiq_project/src/presentation/state/wistiq_class/wtq_deck_enrollment_state.dart';
 
 class WtqClassFilterBar extends ConsumerWidget {
   const WtqClassFilterBar({super.key, required this.wtqClassId});

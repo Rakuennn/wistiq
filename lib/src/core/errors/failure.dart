@@ -15,27 +15,42 @@ class DatabaseFailure extends Failure {
   const DatabaseFailure(super.message);
 }
 
-extension FutureResultExtension<T> on Future<T> {
-  Future<Result<T, Failure>> toResult() async {
+class ValidationFailure extends Failure {
+  const ValidationFailure(super.message);
+}
+
+class NotFoundFailure extends Failure {
+  const NotFoundFailure(super.message);
+}
+
+class UnexpectedFailure extends Failure {
+  const UnexpectedFailure(super.message);
+}
+
+mixin HiveErrorHandler {
+  Future<Result<T, Failure>> safeExecute<T>(Future<T> Function() action) async {
     try {
-      final value = await this;
-      return Result.ok(value);
+      final result = await action();
+      return Result.success(result);
     } on HiveError catch (e) {
-      return Result.err(DatabaseFailure("Database error: ${e.message}"));
+      return Result.failure(DatabaseFailure('Database error: ${e.message}'));
+    } on NotFoundFailure catch (e) {
+      return Result.failure(NotFoundFailure('Not found error: ${e.message}'));
     } catch (e) {
-      return Result.err(DatabaseFailure("Database error: ${e.toString()}"));
+      return Result.failure(UnexpectedFailure('Unexpected error: ${e.toString()}'));
     }
   }
 }
 
-extension SyncResultExtension<T> on T {
-  Result<T, Failure> toResult() {
+mixin FailureHandler {
+  Future<Result<T, Failure>> safeExecute<T>(Future<T> Function() action) async {
     try {
-      return Result.ok(this);
-    } on HiveError catch (e) {
-      return Result.err(DatabaseFailure("Database error: ${e.message}"));
+      final result = await action();
+      return Result.success(result);
+    } on Failure catch (e) {
+      return Result.failure(e);
     } catch (e) {
-      return Result.err(DatabaseFailure("Database error: ${e.toString()}"));
+      return Result.failure(UnexpectedFailure('Unexpected error: ${e.toString()}'));
     }
   }
 }

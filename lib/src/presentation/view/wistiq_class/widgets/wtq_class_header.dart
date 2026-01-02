@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/presentation/state_controller/wistiq_class/model/wtq_page_state_model.dart';
-import 'package:wistiq_project/src/presentation/state_controller/wistiq_class/wtq_page_state.dart';
+import 'package:wistiq_project/src/presentation/state/wistiq_class/model/wtq_page_state_model.dart';
+import 'package:wistiq_project/src/presentation/state/wistiq_class/wtq_page_state.dart';
 
 class WtqClassHeader extends ConsumerWidget {
   const WtqClassHeader({super.key, required this.classData, required this.wtqClassId});
