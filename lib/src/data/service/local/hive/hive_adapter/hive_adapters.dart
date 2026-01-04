@@ -1,3 +1,5 @@
+
+//build runner file name case sensitive
 import 'package:hive_ce/hive.dart';
 import 'package:wistiq_project/src/core/models/enum/card_status.dart';
 import 'package:wistiq_project/src/core/models/enum/visibility_level.dart';
@@ -18,5 +20,4 @@ part 'hive_adapters.g.dart';
   AdapterSpec<DeckEnrollmentModel>(),
   AdapterSpec<DeckCardModel>(),
 ])
-
 class HiveAdapters {}
