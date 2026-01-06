@@ -9,10 +9,8 @@ class App extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final router = ref.read(routerProvider);
-
     return MaterialApp.router(
-      routerConfig: router,
+      routerConfig: AppRouter().config(),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,

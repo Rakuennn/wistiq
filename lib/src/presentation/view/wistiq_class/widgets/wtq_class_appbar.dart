@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 class WtqClassAppbar extends StatelessWidget implements PreferredSizeWidget {
   const WtqClassAppbar({super.key});
@@ -11,7 +10,6 @@ class WtqClassAppbar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       leading: BackButton(
-        onPressed: () => context.pop(),
       ),
       title: Row(
         children: [

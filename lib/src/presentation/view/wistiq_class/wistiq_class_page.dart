@@ -1,9 +1,11 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/src/presentation/state/wistiq_class/wtq_deck_enrollment_state.dart';
 import 'package:wistiq_project/src/presentation/state/wistiq_class/wtq_page_state.dart';
 import 'package:wistiq_project/src/presentation/view/wistiq_class/widgets/_wtq_class_widgets.dart';
 
+@RoutePage()
 class WistiqClassPage extends ConsumerWidget {
   const WistiqClassPage({super.key, required this.wtqClassId});
 

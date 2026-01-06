@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -6,6 +7,7 @@ import 'package:wistiq_project/src/presentation/state/folder/folder_controller.d
 import 'package:wistiq_project/src/presentation/view/folder/widgets/tab_item.dart';
 import 'package:wistiq_project/src/presentation/view/folder/widgets/folder_list_view.dart';
 
+@RoutePage()
 class FolderPage extends HookConsumerWidget {
   const FolderPage({super.key});
 

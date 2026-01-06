@@ -10,26 +10,26 @@ This project uses **Clean Architecture** combined with **Riverpod** for State Ma
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                  Presentation Layer                      │
+│                  Presentation Layer                     │
 │  (View, State Controllers, UI Mappers)                  │
 └───────────────────────────┬─────────────────────────────┘
                             │
                             ▼
 ┌─────────────────────────────────────────────────────────┐
-│                    Domain Layer                          │
+│                    Domain Layer                         │
 │  (Entities, Use Cases, Validators)                      │
 └───────────────────────────┬─────────────────────────────┘
                             │
                             ▼
 ┌─────────────────────────────────────────────────────────┐
-│                     Data Layer                           │
+│                     Data Layer                          │
 │  (Repositories, Services, Data Mappers)                 │
 └───────────────────────────┬─────────────────────────────┘
                             │
                             ▼
 ┌─────────────────────────────────────────────────────────┐
-│                     Core Layer                           │
-│  (Enums, Resources, Utils, Widgets, Logging, Models)   │
+│                     Core Layer                          │
+│  (Enums, Resources, Utils, Widgets, Logging, Models)    │
 └─────────────────────────────────────────────────────────┘
 ```
 

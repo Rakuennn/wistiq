@@ -17,12 +17,10 @@ dependencies:
   flutter_riverpod: ^3.0.3
   hive_ce: ^2.15.1
   hive_ce_flutter: ^2.3.3
-  freezed_annotation: ^3.1.0
-  json_annotation: ^4.9.0
   flutter_hooks: ^0.21.3+1
   hooks_riverpod: ^3.0.3
-  go_router: ^17.0.1
   equatable: ^2.0.7
+  auto_route: ^11.1.0
 
 dev_dependencies:
   flutter_test:
@@ -32,9 +30,8 @@ dev_dependencies:
   riverpod_lint: ^3.0.3
   build_runner: ^2.10.4
   flutter_gen_runner: any
-  freezed: ^3.1.0
   hive_ce_generator: ^1.10.0
-  json_serializable: ^6.9.0
+  auto_route_generator: ^10.4.0
   
 flutter:
 
@@ -44,7 +41,7 @@ flutter:
   uses-material-design: true
 
 flutter_gen:
-  output: lib/core/resources/gen/
+  output: lib/resources/gen/
   integrations:
     flutter_svg: true
   assets:

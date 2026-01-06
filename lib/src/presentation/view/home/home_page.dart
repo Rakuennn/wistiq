@@ -1,9 +1,11 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wistiq_project/src/presentation/view/home/widgets/more_card.dart';
 import 'package:wistiq_project/src/presentation/view/home/widgets/section_title.dart';
 import 'package:wistiq_project/src/presentation/view/home/widgets/wistiq_card.dart';
 import 'package:wistiq_project/src/presentation/view/search/search_page.dart';
 
+@RoutePage()
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
