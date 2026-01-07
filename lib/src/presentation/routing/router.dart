@@ -9,34 +9,18 @@ class AppRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
-      AutoRoute(
-    page: NavShell.page, 
-    initial: true,
-    children: [
-      AutoRoute(
-        page: HomeRoute.page,
-        initial: true,
-        path: Routes.home.path,
-      ),
-      AutoRoute(
-        page: FolderRoute.page,
-        path: Routes.folder.path,
-        children: [
-          AutoRoute(
-            page: WistiqClassRoute.page,
-            path: Routes.wistiqClass.path,
-          ),
-        ],
-      ),
-      AutoRoute(
-        page: ProfileRoute.page,
-        path: Routes.profile.path,
-      ),
-    ],
-  ),
     AutoRoute(
-      page: SearchRoute.page,
-      path: Routes.search.path,
+      page: NavShell.page,
+      initial: true,
+      children: [
+        AutoRoute(page: HomeRoute.page, initial: true, path: Routes.home.path),
+        AutoRoute(
+          page: FolderRoute.page,
+          path: Routes.folder.path,
+          children: [AutoRoute(page: WistiqClassRoute.page, path: Routes.wistiqClass.path)],
+        ),
+        AutoRoute(page: ProfileRoute.page, path: Routes.profile.path),
+      ],
     ),
   ];
 }

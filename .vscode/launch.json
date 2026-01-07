@@ -6,21 +6,21 @@
             "request": "launch",
             "type": "dart",
             "program": "lib/main_development.dart",
-            "args": []
+            "args": ["--flavor", "development"]
         },
         {
             "name": "Staging",
             "request": "launch",
             "type": "dart",
             "program": "lib/main_staging.dart",
-            "args": []
+            "args": ["--flavor", "staging"]
         },
         {
             "name": "Production",
             "request": "launch",
             "type": "dart",
             "program": "lib/main_production.dart",
-            "args": []
+            "args": ["--flavor", "production"]
         }
     ]
 }
