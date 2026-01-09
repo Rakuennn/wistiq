@@ -1,9 +1,11 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:wistiq_project/src/presentation/view/flash_card/flash_card_page.dart';
+import 'package:wistiq_project/src/presentation/routing/router.gr.dart';
 import 'package:wistiq_project/src/presentation/view/study_selection/widgets/menu_card.dart';
 
-class StudySelection extends StatelessWidget {
-  const StudySelection({
+@RoutePage()
+class StudySelectionPage extends StatelessWidget {
+  const StudySelectionPage({
     super.key,
     required this.title,
     required this.deckId,
@@ -43,12 +45,8 @@ class StudySelection extends StatelessWidget {
                 title: "Flashcard",
                 icon: Icons.style_outlined,
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          FlashCardPage(title: title, deckId: deckId, selectedIds: selectedIds),
-                    ),
+                  context.router.push(
+                    FlashCardRoute(title: title, deckId: deckId, selectedIds: selectedIds),
                   );
                 },
               ),

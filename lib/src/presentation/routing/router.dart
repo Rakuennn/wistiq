@@ -14,12 +14,20 @@ class AppRouter extends RootStackRouter {
       initial: true,
       children: [
         AutoRoute(page: HomeRoute.page, initial: true, path: Routes.home.path),
-        AutoRoute(
-          page: FolderRoute.page,
-          path: Routes.folder.path,
-          children: [AutoRoute(page: WistiqClassRoute.page, path: Routes.wistiqClass.path)],
-        ),
+        AutoRoute(page: FolderRoute.page, path: Routes.folder.path),
         AutoRoute(page: ProfileRoute.page, path: Routes.profile.path),
+      ],
+    ),
+    AutoRoute(page: WistiqClassRoute.page, path: Routes.wistiqClass.path),
+    AutoRoute(
+      page: DeckRoute.page,
+      path: Routes.deck.path,
+      children: [
+        AutoRoute(
+          page: StudySelectionRoute.page,
+          path: Routes.studySelection.path,
+          children: [AutoRoute(page: FlashCardRoute.page, path: Routes.flashCard.path)],
+        ),
       ],
     ),
   ];

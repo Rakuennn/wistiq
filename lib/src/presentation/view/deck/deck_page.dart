@@ -1,13 +1,15 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/src/core/widgets/slide_animation.dart';
+import 'package:wistiq_project/src/presentation/routing/router.gr.dart';
 import 'package:wistiq_project/src/presentation/state/deck/deck_card_state.dart';
 import 'package:wistiq_project/src/presentation/state/deck/deck_controller.dart';
 import 'package:wistiq_project/src/presentation/state/deck/deck_page_state.dart';
 import 'package:wistiq_project/src/presentation/state/selection/card_selection_controller.dart';
 import 'package:wistiq_project/src/presentation/view/deck/widgets/_deck_widgets.dart';
-import 'package:wistiq_project/src/presentation/view/study_selection/study_selection.dart';
 
+@RoutePage()
 class DeckPage extends HookConsumerWidget {
   const DeckPage({super.key, required this.deckId, required this.wtqClassId});
 
@@ -29,14 +31,11 @@ class DeckPage extends HookConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           final deckName = deckState.value?.deckName ?? "";
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => StudySelection(
-                title: deckName,
-                deckId: deckId,
-                selectedIds: cardSelectedIds.toList(),
-              ),
+          context.router.push(
+            StudySelectionRoute(
+              title: deckName,
+              deckId: deckId,
+              selectedIds: cardSelectedIds.toList(),
             ),
           );
         },

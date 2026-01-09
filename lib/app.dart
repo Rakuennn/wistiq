@@ -3,6 +3,7 @@ import 'package:wistiq_project/src/core/logging/global_error_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/presentation/routing/router.dart';
+import 'package:wistiq_project/src/core/logging/route_observer.dart';
 
 class App extends ConsumerWidget {
   const App({super.key});
@@ -10,7 +11,7 @@ class App extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
-      routerConfig: AppRouter().config(),
+      routerConfig: AppRouter().config(navigatorObservers: () => [MyRouteObserver()]),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
