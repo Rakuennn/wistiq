@@ -11,10 +11,14 @@ import 'package:wistiq_project/src/presentation/view/deck/widgets/_deck_widgets.
 
 @RoutePage()
 class DeckPage extends HookConsumerWidget {
-  const DeckPage({super.key, required this.deckId, required this.wtqClassId});
+  const DeckPage({
+    super.key,
+    @PathParam('deckId') required this.deckId,
+    @QueryParam('classId') this.wtqClassId,
+  });
 
   final int deckId;
-  final int wtqClassId;
+  final int? wtqClassId;
 
   final double sizeBoxHeight = 20.0;
   final double buttonFontSize = 18;
@@ -32,11 +36,7 @@ class DeckPage extends HookConsumerWidget {
         onPressed: () {
           final deckName = deckState.value?.deckName ?? "";
           context.router.push(
-            StudySelectionRoute(
-              title: deckName,
-              deckId: deckId,
-              selectedIds: cardSelectedIds.toList(),
-            ),
+            StudySelectionRoute(title: deckName, selectedIds: cardSelectedIds.toList()),
           );
         },
         backgroundColor: Colors.black,
@@ -96,7 +96,7 @@ class DeckPage extends HookConsumerWidget {
                                     .deleteCardAndCardDeck(e.id),
                               ),
                               child: WordCard(
-                                font: e.font,
+                                front: e.front,
                                 back: e.back,
                                 cardColor: Colors.white,
                                 isFavorite: e.isFavorite,

@@ -9,7 +9,7 @@ class FlashCardPage extends HookConsumerWidget {
   const FlashCardPage({
     super.key,
     required this.title,
-    required this.deckId,
+    @PathParam.inherit('deckId') required this.deckId,
     required this.selectedIds,
   });
 
@@ -105,7 +105,7 @@ class FlashCardPage extends HookConsumerWidget {
                                 children: [
                                   Center(
                                     child: Text(
-                                      currentCard.font,
+                                      currentCard.front,
                                       style: TextStyle(
                                         color: Colors.white,
                                         fontSize: 28,

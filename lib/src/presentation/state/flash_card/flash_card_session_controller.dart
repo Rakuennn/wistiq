@@ -30,7 +30,7 @@ class FlashCardSessionController extends AsyncNotifier<FlashCardSessionStateMode
         cardId: card.id,
         deckId: deckId,
         isFavorite: matchingCard.isFavorite,
-        font: card.font,
+        front: card.front,
         back: card.back,
         hint: card.hint,
       );

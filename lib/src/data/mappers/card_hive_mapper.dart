@@ -3,12 +3,12 @@ import 'package:wistiq_project/src/domain/entities/card_entity.dart';
 
 extension CardHiveMapper on CardHiveBox {
   CardEntity toDomain(int id) {
-    return CardEntity(id: id, font: font, back: back, hint: hint);
+    return CardEntity(id: id, front: front, back: back, hint: hint);
   }
 }
 
 extension CardEntityToHiveMapper on CardEntity {
   CardHiveBox toHive() {
-    return CardHiveBox(font: font, back: back, hint: hint);
+    return CardHiveBox(front: front, back: back, hint: hint);
   }
 }

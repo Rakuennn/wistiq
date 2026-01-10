@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class WordCard extends StatelessWidget {
-  final String font;
+  final String front;
   final String back;
   final Color cardColor;
   final bool isSelected;
@@ -11,7 +11,7 @@ class WordCard extends StatelessWidget {
 
   const WordCard({
     super.key,
-    required this.font,
+    required this.front,
     required this.back,
     required this.cardColor,
     this.isFavorite = false,
@@ -44,7 +44,7 @@ class WordCard extends StatelessWidget {
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [Text(font), Text(back)],
+                children: [Text(front), Text(back)],
               ),
               Icon(Icons.star_border),
             ],

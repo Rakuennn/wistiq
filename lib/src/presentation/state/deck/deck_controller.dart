@@ -45,10 +45,10 @@ class DeckController extends AsyncNotifier<DeckControllerModel> {
     result.when(success: (_) => ref.invalidateSelf(), failure: (error) => throw error);
   }
 
-  Future<void> createCardInDeck({required String font, required String back}) async {
+  Future<void> createCardInDeck({required String front, required String back}) async {
     final result = await ref.read(addCardToDeckUseCaseProvider)(
       deckId: deckId,
-      front: font,
+      front: front,
       back: back,
     );
 

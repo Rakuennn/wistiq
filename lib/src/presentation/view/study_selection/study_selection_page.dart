@@ -8,7 +8,7 @@ class StudySelectionPage extends StatelessWidget {
   const StudySelectionPage({
     super.key,
     required this.title,
-    required this.deckId,
+    @PathParam.inherit('deckId') required this.deckId,
     required this.selectedIds,
   });
 
@@ -46,7 +46,7 @@ class StudySelectionPage extends StatelessWidget {
                 icon: Icons.style_outlined,
                 onTap: () {
                   context.router.push(
-                    FlashCardRoute(title: title, deckId: deckId, selectedIds: selectedIds),
+                    FlashCardRoute(title: title, selectedIds: selectedIds),
                   );
                 },
               ),

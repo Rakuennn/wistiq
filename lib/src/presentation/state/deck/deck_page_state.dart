@@ -9,9 +9,9 @@ import 'package:wistiq_project/src/presentation/state/wistiq_class/wtq_class_con
 
 class DeckPageState extends AsyncNotifier<DeckPageStateModel> {
   final int deckId;
-  final int wtqClassId;
+  final int? wtqClassId;
 
-  DeckPageState(({int deckId, int wtqClassId}) args)
+  DeckPageState(({int deckId, int? wtqClassId}) args)
     : deckId = args.deckId,
       wtqClassId = args.wtqClassId;
 
@@ -23,31 +23,37 @@ class DeckPageState extends AsyncNotifier<DeckPageStateModel> {
       ).selectAsync((state) => (deckName: state.deckName, visibilityLevel: state.visibilityLevel)),
     );
 
-    final enrollInfo = ref.watch(
-      deckEnrollmentInfoProvider((deckId: deckId, wtqClassId: wtqClassId)),
-    );
-
     final username = await ref.read(userControllerProvider.selectAsync((state) => state.name));
+
+    var isFavorite = false;
+    if (wtqClassId != null) {
+      final enrollInfo = ref.watch(
+        deckEnrollmentInfoProvider((deckId: deckId, wtqClassId: wtqClassId!)),
+      );
+      isFavorite = enrollInfo.isFavorite;
+    }
 
     return DeckPageStateModel(
       deckId: deckId,
       deckName: deckData.deckName,
-      isFavorite: enrollInfo.isFavorite,
+      isFavorite: isFavorite,
       authorName: username,
       visibilityLevel: deckData.visibilityLevel,
     );
   }
 
   FutureOr<void> toggleDeckEnrollmentFavorite() async {
+    if (wtqClassId == null) return;
     await ref
-        .read(wistiqClassControllerProvider(wtqClassId).notifier)
+        .read(wistiqClassControllerProvider(wtqClassId!).notifier)
         .toggleDeckEnrollmentFavorite(deckId: deckId);
     ref.invalidateSelf();
   }
 }
 
 final deckPageStateProvider =
-    AsyncNotifierProvider.family<DeckPageState, DeckPageStateModel, ({int deckId, int wtqClassId})>(
-      isAutoDispose: true,
-      DeckPageState.new,
-    );
+    AsyncNotifierProvider.family<
+      DeckPageState,
+      DeckPageStateModel,
+      ({int deckId, int? wtqClassId})
+    >(isAutoDispose: true, DeckPageState.new);

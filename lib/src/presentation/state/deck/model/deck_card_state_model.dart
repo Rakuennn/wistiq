@@ -2,7 +2,7 @@ import 'package:wistiq_project/src/core/models/enum/card_status.dart';
 
 class DeckCardStateModel {
   final int id;
-  final String font;
+  final String front;
   final String back;
   final String hint;
   final bool isFavorite;
@@ -10,7 +10,7 @@ class DeckCardStateModel {
 
   DeckCardStateModel({
     required this.id,
-    required this.font,
+    required this.front,
     required this.back,
     required this.hint,
     required this.isFavorite,

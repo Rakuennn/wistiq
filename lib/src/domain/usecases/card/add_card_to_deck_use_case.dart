@@ -23,7 +23,7 @@ class AddCardToDeckUseCase with FailureHandler {
   }) async {
     return safeExecute(() async {
       final deck = (await _deckRepository.fetchDeckById(deckId)).getOrThrow;
-      final newCard = CardEntity(id: -1, font: front, back: back, hint: hint);
+      final newCard = CardEntity(id: -1, front: front, back: back, hint: hint);
       final newCardId = (await _cardRepository.createCard(newCard)).getOrThrow;
 
       final deckCard = DeckCardModel(

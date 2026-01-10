@@ -36,11 +36,11 @@ class DeckRoute extends _i10.PageRouteInfo<DeckRouteArgs> {
   DeckRoute({
     _i11.Key? key,
     required int deckId,
-    required int wtqClassId,
     List<_i10.PageRouteInfo>? children,
   }) : super(
          DeckRoute.name,
-         args: DeckRouteArgs(key: key, deckId: deckId, wtqClassId: wtqClassId),
+         args: DeckRouteArgs(key: key, deckId: deckId),
+         rawPathParams: {'deckId': deckId},
          initialChildren: children,
        );
 
@@ -49,45 +49,40 @@ class DeckRoute extends _i10.PageRouteInfo<DeckRouteArgs> {
   static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<DeckRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<DeckRouteArgs>(
+        orElse: () => DeckRouteArgs(deckId: pathParams.getInt('deckId')),
+      );
       return _i1.DeckPage(
         key: args.key,
         deckId: args.deckId,
-        wtqClassId: args.wtqClassId,
+        wtqClassId: pathParams.optInt('classId'),
       );
     },
   );
 }
 
 class DeckRouteArgs {
-  const DeckRouteArgs({
-    this.key,
-    required this.deckId,
-    required this.wtqClassId,
-  });
+  const DeckRouteArgs({this.key, required this.deckId});
 
   final _i11.Key? key;
 
   final int deckId;
 
-  final int wtqClassId;
-
   @override
   String toString() {
-    return 'DeckRouteArgs{key: $key, deckId: $deckId, wtqClassId: $wtqClassId}';
+    return 'DeckRouteArgs{key: $key, deckId: $deckId}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! DeckRouteArgs) return false;
-    return key == other.key &&
-        deckId == other.deckId &&
-        wtqClassId == other.wtqClassId;
+    return key == other.key && deckId == other.deckId;
   }
 
   @override
-  int get hashCode => key.hashCode ^ deckId.hashCode ^ wtqClassId.hashCode;
+  int get hashCode => key.hashCode ^ deckId.hashCode;
 }
 
 /// generated route for
@@ -96,7 +91,6 @@ class FlashCardRoute extends _i10.PageRouteInfo<FlashCardRouteArgs> {
   FlashCardRoute({
     _i11.Key? key,
     required String title,
-    required int deckId,
     required List<int> selectedIds,
     List<_i10.PageRouteInfo>? children,
   }) : super(
@@ -104,7 +98,6 @@ class FlashCardRoute extends _i10.PageRouteInfo<FlashCardRouteArgs> {
          args: FlashCardRouteArgs(
            key: key,
            title: title,
-           deckId: deckId,
            selectedIds: selectedIds,
          ),
          initialChildren: children,
@@ -115,11 +108,12 @@ class FlashCardRoute extends _i10.PageRouteInfo<FlashCardRouteArgs> {
   static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
+      final pathParams = data.inheritedPathParams;
       final args = data.argsAs<FlashCardRouteArgs>();
       return _i2.FlashCardPage(
         key: args.key,
         title: args.title,
-        deckId: args.deckId,
+        deckId: pathParams.getInt('deckId'),
         selectedIds: args.selectedIds,
       );
     },
@@ -130,7 +124,6 @@ class FlashCardRouteArgs {
   const FlashCardRouteArgs({
     this.key,
     required this.title,
-    required this.deckId,
     required this.selectedIds,
   });
 
@@ -138,13 +131,11 @@ class FlashCardRouteArgs {
 
   final String title;
 
-  final int deckId;
-
   final List<int> selectedIds;
 
   @override
   String toString() {
-    return 'FlashCardRouteArgs{key: $key, title: $title, deckId: $deckId, selectedIds: $selectedIds}';
+    return 'FlashCardRouteArgs{key: $key, title: $title, selectedIds: $selectedIds}';
   }
 
   @override
@@ -153,7 +144,6 @@ class FlashCardRouteArgs {
     if (other is! FlashCardRouteArgs) return false;
     return key == other.key &&
         title == other.title &&
-        deckId == other.deckId &&
         const _i12.ListEquality<int>().equals(selectedIds, other.selectedIds);
   }
 
@@ -161,7 +151,6 @@ class FlashCardRouteArgs {
   int get hashCode =>
       key.hashCode ^
       title.hashCode ^
-      deckId.hashCode ^
       const _i12.ListEquality<int>().hash(selectedIds);
 }
 
@@ -251,7 +240,6 @@ class StudySelectionRoute extends _i10.PageRouteInfo<StudySelectionRouteArgs> {
   StudySelectionRoute({
     _i11.Key? key,
     required String title,
-    required int deckId,
     required List<int> selectedIds,
     List<_i10.PageRouteInfo>? children,
   }) : super(
@@ -259,7 +247,6 @@ class StudySelectionRoute extends _i10.PageRouteInfo<StudySelectionRouteArgs> {
          args: StudySelectionRouteArgs(
            key: key,
            title: title,
-           deckId: deckId,
            selectedIds: selectedIds,
          ),
          initialChildren: children,
@@ -270,11 +257,12 @@ class StudySelectionRoute extends _i10.PageRouteInfo<StudySelectionRouteArgs> {
   static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
+      final pathParams = data.inheritedPathParams;
       final args = data.argsAs<StudySelectionRouteArgs>();
       return _i8.StudySelectionPage(
         key: args.key,
         title: args.title,
-        deckId: args.deckId,
+        deckId: pathParams.getInt('deckId'),
         selectedIds: args.selectedIds,
       );
     },
@@ -285,7 +273,6 @@ class StudySelectionRouteArgs {
   const StudySelectionRouteArgs({
     this.key,
     required this.title,
-    required this.deckId,
     required this.selectedIds,
   });
 
@@ -293,13 +280,11 @@ class StudySelectionRouteArgs {
 
   final String title;
 
-  final int deckId;
-
   final List<int> selectedIds;
 
   @override
   String toString() {
-    return 'StudySelectionRouteArgs{key: $key, title: $title, deckId: $deckId, selectedIds: $selectedIds}';
+    return 'StudySelectionRouteArgs{key: $key, title: $title, selectedIds: $selectedIds}';
   }
 
   @override
@@ -308,7 +293,6 @@ class StudySelectionRouteArgs {
     if (other is! StudySelectionRouteArgs) return false;
     return key == other.key &&
         title == other.title &&
-        deckId == other.deckId &&
         const _i12.ListEquality<int>().equals(selectedIds, other.selectedIds);
   }
 
@@ -316,7 +300,6 @@ class StudySelectionRouteArgs {
   int get hashCode =>
       key.hashCode ^
       title.hashCode ^
-      deckId.hashCode ^
       const _i12.ListEquality<int>().hash(selectedIds);
 }
 
@@ -330,6 +313,7 @@ class WistiqClassRoute extends _i10.PageRouteInfo<WistiqClassRouteArgs> {
   }) : super(
          WistiqClassRoute.name,
          args: WistiqClassRouteArgs(key: key, wtqClassId: wtqClassId),
+         rawPathParams: {'id': wtqClassId},
          initialChildren: children,
        );
 
@@ -338,7 +322,10 @@ class WistiqClassRoute extends _i10.PageRouteInfo<WistiqClassRouteArgs> {
   static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<WistiqClassRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<WistiqClassRouteArgs>(
+        orElse: () => WistiqClassRouteArgs(wtqClassId: pathParams.getInt('id')),
+      );
       return _i9.WistiqClassPage(key: args.key, wtqClassId: args.wtqClassId);
     },
   );

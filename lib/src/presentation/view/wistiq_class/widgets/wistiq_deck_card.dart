@@ -1,8 +1,9 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/core/widgets/slide_animation.dart';
+import 'package:wistiq_project/src/presentation/routing/router.gr.dart';
 import 'package:wistiq_project/src/presentation/state/wistiq_class/wtq_class_controller.dart';
-import 'package:wistiq_project/src/presentation/view/deck/deck_page.dart';
 import 'package:wistiq_project/src/presentation/state/wistiq_class/model/wtq_deck_enrollment_state_model.dart';
 
 class WistiqDeckCard extends ConsumerWidget {
@@ -33,14 +34,7 @@ class WistiqDeckCard extends ConsumerWidget {
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => DeckPage(deckId: deckData.deckId, wtqClassId: wtqClassId),
-                ),
-              );
-            },
+            onTap: () => context.router.push(DeckRoute(deckId: deckData.deckId)),
             splashFactory: InkRipple.splashFactory,
             borderRadius: BorderRadius.all(Radius.circular(25)),
             child: Ink(

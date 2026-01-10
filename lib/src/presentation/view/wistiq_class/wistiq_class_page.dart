@@ -7,7 +7,7 @@ import 'package:wistiq_project/src/presentation/view/wistiq_class/widgets/_wtq_c
 
 @RoutePage()
 class WistiqClassPage extends ConsumerWidget {
-  const WistiqClassPage({super.key, required this.wtqClassId});
+  const WistiqClassPage({super.key, @PathParam('id') required this.wtqClassId});
 
   final int wtqClassId;
 

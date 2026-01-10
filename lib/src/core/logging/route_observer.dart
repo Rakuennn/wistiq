@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 class MyRouteObserver extends AutoRouterObserver {
   @override
   void didPush(Route route, Route? previousRoute) {
-    debugPrint('🟢 New Route Pushed: ${route.settings.name}');
+    debugPrint('🟢 New Route Pushed: ${route.settings.name}, ${route.settings.arguments}');
     super.didPush(route, previousRoute);
   }
 
   @override
   void didPop(Route route, Route? previousRoute) {
-    debugPrint('🔴 Route Popped: ${route.settings.name}');
+    debugPrint('🔴 Route Popped: ${route.settings.name}, ${route.settings.arguments}');
     super.didPop(route, previousRoute);
   }
 

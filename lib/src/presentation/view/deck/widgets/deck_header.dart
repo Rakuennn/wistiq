@@ -14,7 +14,7 @@ class DeckHeader extends ConsumerWidget {
 
   final DeckPageStateModel deckData;
   final int deckId;
-  final int wtqClassId;
+  final int? wtqClassId;
 
   final double deckNameSize = 18.0;
   final double authorNameSize = 16.0;
@@ -41,12 +41,14 @@ class DeckHeader extends ConsumerWidget {
             ],
           ),
         ),
-        IconButton(
-          onPressed: () => ref
-              .read(deckPageStateProvider((deckId: deckId, wtqClassId: wtqClassId)).notifier)
-              .toggleDeckEnrollmentFavorite(),
-          icon: Icon(deckData.isFavorite ? Icons.star : Icons.star_border),
-        ),
+        // TODO: add case deckenrollment to user
+        if (wtqClassId != null)
+          IconButton(
+            onPressed: () => ref
+                .read(deckPageStateProvider((deckId: deckId, wtqClassId: wtqClassId)).notifier)
+                .toggleDeckEnrollmentFavorite(),
+            icon: Icon(deckData.isFavorite ? Icons.star : Icons.star_border),
+          ),
       ],
     );
   }

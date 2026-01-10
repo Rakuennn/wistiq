@@ -26,7 +26,7 @@ class DeckCardState extends AsyncNotifier<List<DeckCardStateModel>> {
 
       return DeckCardStateModel(
         id: e.id,
-        font: e.font,
+        front: e.front,
         back: e.back,
         hint: e.hint,
         isFavorite: deckcard.isFavorite,
@@ -37,10 +37,10 @@ class DeckCardState extends AsyncNotifier<List<DeckCardStateModel>> {
     return validCards;
   }
 
-  FutureOr<void> createCard({required String font, required String back}) async {
+  FutureOr<void> createCard({required String front, required String back}) async {
     await ref
         .read(deckControllerProvider(deckId).notifier)
-        .createCardInDeck(font: font, back: back);
+        .createCardInDeck(front: front, back: back);
   }
 }
 

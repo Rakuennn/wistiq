@@ -29,7 +29,7 @@ class CreateCardButton extends HookConsumerWidget {
                   controller: fontCardCtrl,
                   decoration: const InputDecoration(
                     border: OutlineInputBorder(),
-                    labelText: "font",
+                    labelText: "front",
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -46,12 +46,12 @@ class CreateCardButton extends HookConsumerWidget {
               TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancel")),
               TextButton(
                 onPressed: () {
-                  final font = fontCardCtrl.text.trim();
+                  final front = fontCardCtrl.text.trim();
                   final back = backCardCtrl.text.trim();
 
                   ref
                       .read(deckCardStateProvider(deckId).notifier)
-                      .createCard(font: font, back: back);
+                      .createCard(front: front, back: back);
                   Navigator.pop(context);
                 },
                 child: const Text("Create"),

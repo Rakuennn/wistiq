@@ -57,7 +57,7 @@ types:
         index: 1
       hint:
         index: 2
-      font:
+      front:
         index: 3
   CardStatus:
     typeId: 5
