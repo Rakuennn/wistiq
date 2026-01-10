@@ -10,6 +10,7 @@ class NavShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AutoTabsScaffold(
+      lazyLoad: true, 
       routes: const [HomeRoute(), FolderRoute(), ProfileRoute()],
       bottomNavigationBuilder: (_, tabsRouter) {
         return Theme(
