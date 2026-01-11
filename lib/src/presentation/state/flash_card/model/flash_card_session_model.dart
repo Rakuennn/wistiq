@@ -1,4 +1,4 @@
-import 'package:wistiq_project/src/core/models/enum/flash_card_rating.dart';
+import 'package:wistiq_project/src/core/enum/flash_card_rating.dart';
 import 'package:wistiq_project/src/presentation/state/flash_card/model/flash_card_model.dart';
 
 class FlashCardSessionStateModel {

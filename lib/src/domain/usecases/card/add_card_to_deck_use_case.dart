@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/core/errors/failure.dart';
-import 'package:wistiq_project/src/core/models/enum/card_status.dart';
+import 'package:wistiq_project/src/core/enum/card_status.dart';
 import 'package:wistiq_project/src/core/models/deck_card_model.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/domain/entities/card_entity.dart';

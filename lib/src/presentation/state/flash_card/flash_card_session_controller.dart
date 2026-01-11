@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wistiq_project/src/core/models/enum/flash_card_rating.dart';
+import 'package:wistiq_project/src/core/enum/flash_card_rating.dart';
 import 'package:wistiq_project/src/data/repositories/card/card_repository_hive.dart';
 import 'package:wistiq_project/src/data/repositories/deck/deck_repository_hive.dart';
 import 'package:wistiq_project/src/domain/usecases/study/process_card_review_use_case.dart';

@@ -1,4 +1,4 @@
-import 'package:wistiq_project/src/core/models/enum/visibility_level.dart';
+import 'package:wistiq_project/src/core/enum/visibility_level.dart';
 import 'package:wistiq_project/src/core/models/deck_enrollment_model.dart';
 
 class WistiqClassControllerModel {

@@ -1,4 +1,4 @@
-import 'package:wistiq_project/src/core/models/enum/card_status.dart';
+import 'package:wistiq_project/src/core/enum/card_status.dart';
 
 class DeckCardStateModel {
   final int id;

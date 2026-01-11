@@ -34,7 +34,8 @@ class WistiqDeckCard extends ConsumerWidget {
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            onTap: () => context.router.push(DeckRoute(deckId: deckData.deckId)),
+            onTap: () =>
+                context.router.push(DeckRoute(deckId: deckData.deckId, wtqClassId: wtqClassId)),
             splashFactory: InkRipple.splashFactory,
             borderRadius: BorderRadius.all(Radius.circular(25)),
             child: Ink(

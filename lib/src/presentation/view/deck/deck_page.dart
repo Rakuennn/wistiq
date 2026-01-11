@@ -36,7 +36,7 @@ class DeckPage extends HookConsumerWidget {
         onPressed: () {
           final deckName = deckState.value?.deckName ?? "";
           context.router.push(
-            StudySelectionRoute(title: deckName, selectedIds: cardSelectedIds.toList()),
+            StudySelectionRoute(title: deckName, selectedIds: cardSelectedIds.toList(), deckId: deckId),
           );
         },
         backgroundColor: Colors.black,
