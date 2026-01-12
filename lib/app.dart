@@ -39,12 +39,14 @@ class _AppState extends State<App> {
     if (_error) {
       return MaterialApp(
         home: Scaffold(body: Center(child: Text("Error"))),
+        // TODO: Implement error screen
       );
     }
 
     if (!_initialized) {
       return MaterialApp(
         home: Scaffold(body: Center(child: CircularProgressIndicator())),
+        // TODO: Implement loading screen
       );
     }
 
