@@ -1,18 +1,53 @@
-import 'package:wistiq_project/src/core/logging/global_error_service.dart';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:wistiq_project/src/data/service/local/hive/hive_service.dart';
 import 'package:wistiq_project/src/presentation/routing/router.dart';
 import 'package:wistiq_project/src/core/logging/route_observer.dart';
 
-class App extends ConsumerWidget {
-  const App({super.key});
+class App extends StatefulWidget {
+  @override
+  State<App> createState() => _AppState();
+}
 
+class _AppState extends State<App> {
   static final _router = AppRouter();
   static final _config = _router.config(navigatorObservers: () => [MyRouteObserver()]);
 
+  bool _initialized = false;
+  bool _error = false;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    _initializeApp();
+  }
+
+  Future<void> _initializeApp() async {
+    try {
+      await HiveService().initialize();
+
+      setState(() => _initialized = true);
+    } catch (e) {
+      setState(() => _error = true);
+    } finally {
+      FlutterNativeSplash.remove();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_error) {
+      return MaterialApp(
+        home: Scaffold(body: Center(child: Text("Error"))),
+      );
+    }
+
+    if (!_initialized) {
+      return MaterialApp(
+        home: Scaffold(body: Center(child: CircularProgressIndicator())),
+      );
+    }
+
     return MaterialApp.router(
       routerConfig: _config,
       debugShowCheckedModeBanner: false,
@@ -22,36 +57,6 @@ class App extends ConsumerWidget {
         colorSchemeSeed: Colors.black,
         brightness: Brightness.dark,
       ),
-      builder: (context, child) {
-        return _GlobalErrorListener(child: child!);
-      },
     );
   }
-}
-
-class _GlobalErrorListener extends StatefulWidget {
-  final Widget child;
-  const _GlobalErrorListener({required this.child});
-
-  @override
-  State<_GlobalErrorListener> createState() => _GlobalErrorListenerState();
-}
-
-class _GlobalErrorListenerState extends State<_GlobalErrorListener> {
-  static final _errorService = GlobalErrorService();
-
-  @override
-  void initState() {
-    super.initState();
-    _errorService.errorStream.listen((message) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(message), backgroundColor: Colors.red));
-      }
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => widget.child;
 }

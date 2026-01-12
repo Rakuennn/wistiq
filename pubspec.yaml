@@ -41,6 +41,14 @@ flutter:
     - assets/icons/nav_buttom_icons/
   uses-material-design: true
 
+flutter_native_splash:
+  color: "#242424"
+  image: "assets/icons/logo/wistiq_default.png"
+  fullscreen: true
+  android_12:
+    color: "#242424"
+    image: "assets/icons/logo/wistiq_default.png"
+
 flutter_gen:
   output: lib/resources/gen/
   integrations:
