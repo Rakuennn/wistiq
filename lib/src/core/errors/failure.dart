@@ -8,7 +8,10 @@ abstract class Failure extends Equatable {
   const Failure(this.message);
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [message];
+
+  @override
+  String toString() => message;
 }
 
 class DatabaseFailure extends Failure {
@@ -27,30 +30,28 @@ class UnexpectedFailure extends Failure {
   const UnexpectedFailure(super.message);
 }
 
-mixin HiveErrorHandler {
-  Future<Result<T, Failure>> safeExecute<T>(Future<T> Function() action) async {
-    try {
-      final result = await action();
-      return Result.success(result);
-    } on HiveError catch (e) {
-      return Result.failure(DatabaseFailure('Database error: ${e.message}'));
-    } on NotFoundFailure catch (e) {
-      return Result.failure(NotFoundFailure('Not found error: ${e.message}'));
-    } catch (e) {
-      return Result.failure(UnexpectedFailure('Unexpected error: ${e.toString()}'));
-    }
+Future<Result<T, Failure>> repoSafeExecute<T>(Future<T> Function() action) async {
+  try {
+    final result = await action();
+    return Result.success(result);
+  } on HiveError catch (e) {
+    return Result.failure(DatabaseFailure('Database error: ${e.message}'));
+  } on NotFoundFailure catch (e) {
+    return Result.failure(NotFoundFailure('Not found error: ${e.message}'));
+  } catch (e) {
+    return Result.failure(UnexpectedFailure('Unexpected error: ${e.toString()}'));
   }
 }
 
-mixin FailureHandler {
-  Future<Result<T, Failure>> safeExecute<T>(Future<T> Function() action) async {
-    try {
-      final result = await action();
-      return Result.success(result);
-    } on Failure catch (e) {
-      return Result.failure(e);
-    } catch (e) {
-      return Result.failure(UnexpectedFailure('Unexpected error: ${e.toString()}'));
-    }
+Future<Result<T, Failure>> usecaseSafeExecute<T>(Future<T> Function() action) async {
+  try {
+    final result = await action();
+    return Result.success(result);
+  } on ValidationFailure catch (e) {
+    return Result.failure(ValidationFailure('Validation error:${e.message}'));
+  } on NotFoundFailure catch (e) {
+    return Result.failure(NotFoundFailure('Not found error:${e.message}'));
+  } catch (e) {
+    return Result.failure(UnexpectedFailure('Unexpected error: ${e.toString()}'));
   }
 }

@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:wistiq_project/src/data/service/local/hive/hive_service.dart';
-import 'package:wistiq_project/src/presentation/routing/router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wistiq_project/resources/theme/app_colors.dart';
+import 'package:wistiq_project/resources/theme/app_theme.dart';
+import 'package:wistiq_project/src/core/utils/screen_util.dart';
+import 'package:wistiq_project/src/data/service/hive/hive_service.dart';
+import 'package:wistiq_project/src/domain/usecases/user/user_initial.dart';
+import 'package:wistiq_project/src/routing/router.dart';
 import 'package:wistiq_project/src/core/logging/route_observer.dart';
 
-class App extends StatefulWidget {
+class App extends ConsumerStatefulWidget {
+  const App({super.key});
+
   @override
-  State<App> createState() => _AppState();
+  ConsumerState<App> createState() => _AppState();
 }
 
-class _AppState extends State<App> {
+class _AppState extends ConsumerState<App> {
   static final _router = AppRouter();
   static final _config = _router.config(navigatorObservers: () => [MyRouteObserver()]);
 
@@ -25,7 +32,7 @@ class _AppState extends State<App> {
   Future<void> _initializeApp() async {
     try {
       await HiveService().initialize();
-
+      await ref.read(userInitialProvider).call();
       setState(() => _initialized = true);
     } catch (e) {
       setState(() => _error = true);
@@ -36,6 +43,8 @@ class _AppState extends State<App> {
 
   @override
   Widget build(BuildContext context) {
+    ScreenUtil.init(context, designWidth: 375, designHeight: 812);
+
     if (_error) {
       return MaterialApp(
         home: Scaffold(body: Center(child: Text("Error"))),
@@ -53,12 +62,7 @@ class _AppState extends State<App> {
     return MaterialApp.router(
       routerConfig: _config,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        highlightColor: Colors.transparent,
-        colorSchemeSeed: Colors.black,
-        brightness: Brightness.dark,
-      ),
+      theme: AppTheme.createTheme(AppColors.dark),
     );
   }
 }

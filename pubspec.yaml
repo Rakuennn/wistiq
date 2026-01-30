@@ -22,6 +22,9 @@ dependencies:
   equatable: ^2.0.7
   auto_route: ^11.1.0
   flutter_native_splash: ^2.4.7
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  uuid: ^4.5.2
 
 dev_dependencies:
   flutter_test:
@@ -40,6 +43,26 @@ flutter:
     - assets/icons/appbar_icons/
     - assets/icons/nav_buttom_icons/
   uses-material-design: true
+  
+  fonts:
+    - family: Sora
+      fonts:
+        - asset: assets/font/Sora-Thin.ttf
+          weight: 100
+        - asset: assets/font/Sora-ExtraLight.ttf
+          weight: 200
+        - asset: assets/font/Sora-Light.ttf
+          weight: 300
+        - asset: assets/font/Sora-Regular.ttf
+          weight: 400
+        - asset: assets/font/Sora-Medium.ttf
+          weight: 500
+        - asset: assets/font/Sora-SemiBold.ttf
+          weight: 600
+        - asset: assets/font/Sora-Bold.ttf
+          weight: 700
+        - asset: assets/font/Sora-ExtraBold.ttf
+          weight: 800
 
 flutter_native_splash:
   color: "#242424"
@@ -50,7 +73,7 @@ flutter_native_splash:
     image: "assets/icons/logo/wistiq_default.png"
 
 flutter_gen:
-  output: lib/resources/gen/
+  output: lib/resources/assets/gen/
   integrations:
     flutter_svg: true
   assets:

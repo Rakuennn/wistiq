@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:wistiq_project/src/core/utils/screen_util.dart';
 
 class SlideAnimation extends HookWidget {
   final Widget child;
@@ -75,7 +76,7 @@ class DeleteSlideAction extends StatelessWidget {
         onTap: onTap,
         child: Container(
           alignment: Alignment.centerRight,
-          padding: const EdgeInsets.only(right: 20),
+          padding: EdgeInsets.only(right: 20.w),
           decoration: BoxDecoration(
             color: const Color.fromARGB(255, 134, 47, 41),
             borderRadius: borderRadius,
