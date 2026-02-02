@@ -1,5 +1,7 @@
 library;
 
+import 'package:wistiq_project/src/core/errors/failure.dart';
+
 sealed class Result<T, E> {
   const Result();
 
@@ -36,4 +38,16 @@ final class Err<T, E> extends Result<T, E> {
 
   @override
   T get getOrThrow => throw error as Object;
+}
+
+extension ResultExtension<T> on Result<T, Failure> {
+  Result<T, Failure> onSuccess(void Function(T) action) {
+    if (this is Ok<T, Failure>) action((this as Ok<T, Failure>).value);
+    return this;
+  }
+
+  Result<T, Failure> onFailure(void Function(Failure) action) {
+    if (this is Err<T, Failure>) action((this as Err<T, Failure>).error);
+    return this;
+  }
 }

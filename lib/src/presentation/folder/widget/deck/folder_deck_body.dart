@@ -1,8 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:wistiq_project/resources/localization/app_labels.dart';
-import 'package:wistiq_project/resources/localization/deck_labels.dart';
 import 'package:wistiq_project/resources/theme/app_sizes.dart';
 import 'package:wistiq_project/src/core/utils/screen_util.dart';
 import 'package:wistiq_project/src/core/widgets/custom_pull_to_refresh.dart';
@@ -73,7 +72,7 @@ class FolderDeckBody extends HookConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      AppLabels.error(error),
+                      'error.message'.tr(namedArgs: {'error': error.toString()}),
                       style: Theme.of(context).textTheme.bodyLarge,
                       textAlign: TextAlign.center,
                     ),
@@ -82,7 +81,7 @@ class FolderDeckBody extends HookConsumerWidget {
                       onPressed: () {
                         ref.read(folderDeckNotifierProvider.notifier).refresh();
                       },
-                      child: Text(AppLabels.retry, style: TextStyle(color: Colors.black)),
+                      child: Text('app.retry'.tr(), style: TextStyle(color: Colors.black)),
                     ),
                   ],
                 ),
@@ -107,7 +106,7 @@ class FolderDeckBody extends HookConsumerWidget {
                               ),
                               AppSizes.kGapH16,
                               Text(
-                                DeckLabels.noDeckFound,
+                                'deck.no_deck_found'.tr(),
                                 style: Theme.of(context).textTheme.bodyLarge,
                                 textAlign: TextAlign.center,
                               ),
@@ -120,7 +119,7 @@ class FolderDeckBody extends HookConsumerWidget {
                                   );
                                 },
                                 child: Text(
-                                  DeckLabels.createDeck,
+                                  'deck.create_deck'.tr(),
                                   style: TextStyle(color: Colors.black),
                                 ),
                               ),

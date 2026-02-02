@@ -1,4 +1,5 @@
 import 'package:wistiq_project/resources/constants/app_constants.dart';
+import 'package:wistiq_project/src/core/errors/error_codes.dart';
 import 'package:wistiq_project/src/core/errors/failure.dart';
 
 class CardValidator {
@@ -10,11 +11,14 @@ class CardValidator {
     final String trimmedFront = front.trim();
 
     if (trimmedFront.isEmpty) {
-      throw ValidationFailure('Front side cannot be empty');
+      throw ValidationFailure(ErrorCode.cardFrontEmpty);
     }
 
     if (trimmedFront.length > maxContentLength) {
-      throw ValidationFailure('Front side cannot exceed $maxContentLength characters');
+      throw ValidationFailure(
+        ErrorCode.cardFrontTooLong,
+        devInfo: 'max: $maxContentLength, actual: ${trimmedFront.length}',
+      );
     }
   }
 
@@ -22,12 +26,14 @@ class CardValidator {
     final trimmedBack = back.trim();
 
     if (trimmedBack.isEmpty) {
-      throw ValidationFailure('Back side cannot be empty');
+      throw ValidationFailure(ErrorCode.cardBackEmpty);
     }
 
     if (trimmedBack.length > maxContentLength) {
-      throw ValidationFailure('Back side cannot exceed $maxContentLength characters');
+      throw ValidationFailure(
+        ErrorCode.cardBackTooLong,
+        devInfo: 'max: $maxContentLength, actual: ${trimmedBack.length}',
+      );
     }
-
   }
 }

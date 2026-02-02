@@ -1,6 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:wistiq_project/resources/localization/deck_labels.dart';
 import 'package:wistiq_project/resources/theme/app_sizes.dart';
 import 'package:wistiq_project/src/core/utils/screen_util.dart';
 import 'package:wistiq_project/src/core/widgets/slide_animation.dart';
@@ -52,7 +52,7 @@ class FolderDeckItem extends ConsumerWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
-                        DeckLabels.cardsCount(deckState.cardCount),
+                        'deck.cards_count'.tr(namedArgs: {'count': deckState.cardCount}),
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],

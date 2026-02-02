@@ -1,6 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:wistiq_project/resources/localization/collection_labels.dart';
 import 'package:wistiq_project/resources/theme/app_sizes.dart';
 import 'package:wistiq_project/src/core/utils/screen_util.dart';
 import 'package:wistiq_project/src/core/widgets/slide_animation.dart';
@@ -54,11 +54,11 @@ class FolderCollectionItem extends ConsumerWidget {
                       Column(
                         children: [
                           Text(
-                            CollectionLabels.decksCount(collection.deckCount),
+                            'collection.decks_count'.tr(namedArgs: {'count': collection.deckCount}),
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           Text(
-                            CollectionLabels.cardsCount(collection.cardCount),
+                            'collection.cards_count'.tr(namedArgs: {'count': collection.cardCount}),
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                         ],

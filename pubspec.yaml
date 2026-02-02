@@ -25,6 +25,7 @@ dependencies:
   sqflite: ^2.4.2
   path: ^1.9.1
   uuid: ^4.5.2
+  easy_localization: ^3.0.8
 
 dev_dependencies:
   flutter_test:
@@ -42,6 +43,7 @@ flutter:
   assets:
     - assets/icons/appbar_icons/
     - assets/icons/nav_buttom_icons/
+    - assets/translations/
   uses-material-design: true
   
   fonts:

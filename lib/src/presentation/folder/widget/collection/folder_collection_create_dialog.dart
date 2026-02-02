@@ -1,10 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:wistiq_project/resources/constants/app_constants.dart';
-import 'package:wistiq_project/resources/localization/app_labels.dart';
-import 'package:wistiq_project/resources/localization/collection_labels.dart';
 import 'package:wistiq_project/src/presentation/folder/provider/collection/folder_collection_notifier.dart';
 import 'package:wistiq_project/src/core/widgets/error_dialog.dart';
 
@@ -16,11 +15,11 @@ class FolderCollectionCreateDialog extends HookConsumerWidget {
     final textEditingController = useTextEditingController();
 
     return AlertDialog(
-      title: Text(CollectionLabels.createTitle),
+      title: Text('collection.create_title'.tr()),
       content: TextField(
         inputFormatters: [LengthLimitingTextInputFormatter(AppConstants.collectionNameMaxLength)],
         controller: textEditingController,
-        decoration: InputDecoration(labelText: CollectionLabels.nameLabel),
+        decoration: InputDecoration(labelText: 'collection.name_label'.tr()),
       ),
       actions: [
         TextButton(
@@ -28,7 +27,7 @@ class FolderCollectionCreateDialog extends HookConsumerWidget {
             textEditingController.clear();
             Navigator.pop(context);
           },
-          child: Text(AppLabels.cancel),
+          child: Text('app.cancel'.tr()),
         ),
         TextButton(
           onPressed: () async {
@@ -42,11 +41,11 @@ class FolderCollectionCreateDialog extends HookConsumerWidget {
                 Navigator.pop(context);
               },
               failure: (error) {
-                ErrorDialog.show(context, title: 'Error', message: error.message);
+                ErrorDialog.showFailure(context, error);
               },
             );
           },
-          child: Text(AppLabels.create),
+          child: Text('app.create'.tr()),
         ),
       ],
     );

@@ -53,8 +53,9 @@ class FolderCollectionNotifier extends AsyncNotifier<FolderCollectionPaginationS
     final createCollection = ref.read(createCollectionProvider);
     final result = await createCollection(name: collectionName);
 
-    result.when(success: (data) => refresh(scrollToTop: true), failure: (error) {});
-
+    if (result.isSuccess) {
+      refresh(scrollToTop: true);
+    }
     return result;
   }
 

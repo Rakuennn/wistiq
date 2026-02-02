@@ -1,0 +1,57 @@
+{
+  "error": {
+    "title": "Error",
+    "message": "Error: {error}",
+    "validation": {
+      "collection_name_empty": "Collection name cannot be empty",
+      "collection_name_too_long": "Collection name is too long",
+      "deck_name_empty": "Deck name cannot be empty",
+      "deck_name_too_long": "Deck name is too long",
+      "card_front_empty": "Front side cannot be empty",
+      "card_front_too_long": "Front side is too long",
+      "card_back_empty": "Back side cannot be empty",
+      "card_back_too_long": "Back side is too long"
+    },
+    "database": {
+      "general": "Database error occurred"
+    },
+    "not_found": {
+      "user": "User not found",
+      "collection": "Collection not found",
+      "deck": "Deck not found",
+      "card": "Card not found"
+    },
+    "unexpected": "Something went wrong"
+  },
+  "app": {
+    "cancel": "Cancel",
+    "create": "Create",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "ok": "OK",
+    "retry": "Retry"
+  },
+  "collection": {
+    "create_title": "Create Collection",
+    "name_label": "Collection Name",
+    "no_collection_found": "No collection found",
+    "create_collection": "Create Collection",
+    "decks_count": "{count} Decks",
+    "cards_count": "{count} Cards"
+  },
+  "deck": {
+    "create_title": "Create Deck",
+    "name_label": "Deck Name",
+    "no_deck_found": "No Deck found",
+    "create_deck": "Create Deck",
+    "cards_count": "{count} Cards"
+  },
+  "card": {
+    "create_title": "Create Card",
+    "front_label": "Front",
+    "back_label": "Back",
+    "no_card_found": "No card found",
+    "create_card": "Create Card"
+  }
+}

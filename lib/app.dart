@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,7 +9,7 @@ import 'package:wistiq_project/src/core/utils/screen_util.dart';
 import 'package:wistiq_project/src/data/service/hive/hive_service.dart';
 import 'package:wistiq_project/src/domain/usecases/user/user_initial.dart';
 import 'package:wistiq_project/src/routing/router.dart';
-import 'package:wistiq_project/src/core/logging/route_observer.dart';
+import 'package:wistiq_project/src/core/logging/app_router_observer.dart';
 
 class App extends ConsumerStatefulWidget {
   const App({super.key});
@@ -18,7 +20,9 @@ class App extends ConsumerStatefulWidget {
 
 class _AppState extends ConsumerState<App> {
   static final _router = AppRouter();
-  static final _config = _router.config(navigatorObservers: () => [MyRouteObserver()]);
+  static final _config = _router.config(
+    navigatorObservers: () => [if (kDebugMode) AppRouterObserver()],
+  );
 
   bool _initialized = false;
   bool _error = false;
@@ -63,6 +67,9 @@ class _AppState extends ConsumerState<App> {
       routerConfig: _config,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.createTheme(AppColors.dark),
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
     );
   }
 }

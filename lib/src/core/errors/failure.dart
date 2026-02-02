@@ -1,33 +1,35 @@
 import 'package:equatable/equatable.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:wistiq_project/src/core/errors/error_codes.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 
 abstract class Failure extends Equatable {
-  final String message;
+  final String errorCode;
+  final String? devInfo;
 
-  const Failure(this.message);
-
-  @override
-  List<Object?> get props => [message];
+  const Failure(this.errorCode, {this.devInfo});
 
   @override
-  String toString() => message;
+  List<Object?> get props => [errorCode, devInfo];
+
+  @override
+  String toString() => '$errorCode${devInfo != null ? ' | $devInfo' : ''}';
 }
 
 class DatabaseFailure extends Failure {
-  const DatabaseFailure(super.message);
+  const DatabaseFailure(super.errorCode, {super.devInfo});
 }
 
 class ValidationFailure extends Failure {
-  const ValidationFailure(super.message);
+  const ValidationFailure(super.errorCode, {super.devInfo});
 }
 
 class NotFoundFailure extends Failure {
-  const NotFoundFailure(super.message);
+  const NotFoundFailure(super.errorCode, {super.devInfo});
 }
 
 class UnexpectedFailure extends Failure {
-  const UnexpectedFailure(super.message);
+  const UnexpectedFailure(super.errorCode, {super.devInfo});
 }
 
 Future<Result<T, Failure>> repoSafeExecute<T>(Future<T> Function() action) async {
@@ -35,11 +37,11 @@ Future<Result<T, Failure>> repoSafeExecute<T>(Future<T> Function() action) async
     final result = await action();
     return Result.success(result);
   } on HiveError catch (e) {
-    return Result.failure(DatabaseFailure('Database error: ${e.message}'));
+    return Result.failure(DatabaseFailure(ErrorCode.databaseError, devInfo: e.message));
   } on NotFoundFailure catch (e) {
-    return Result.failure(NotFoundFailure('Not found error: ${e.message}'));
+    return Result.failure(e);
   } catch (e) {
-    return Result.failure(UnexpectedFailure('Unexpected error: ${e.toString()}'));
+    return Result.failure(UnexpectedFailure(ErrorCode.unexpected, devInfo: e.toString()));
   }
 }
 
@@ -48,10 +50,10 @@ Future<Result<T, Failure>> usecaseSafeExecute<T>(Future<T> Function() action) as
     final result = await action();
     return Result.success(result);
   } on ValidationFailure catch (e) {
-    return Result.failure(ValidationFailure('Validation error:${e.message}'));
+    return Result.failure(e);
   } on NotFoundFailure catch (e) {
-    return Result.failure(NotFoundFailure('Not found error:${e.message}'));
+    return Result.failure(e);
   } catch (e) {
-    return Result.failure(UnexpectedFailure('Unexpected error: ${e.toString()}'));
+    return Result.failure(UnexpectedFailure(ErrorCode.unexpected, devInfo: e.toString()));
   }
 }
