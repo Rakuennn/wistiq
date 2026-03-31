@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wistiq_project/src/core/enum/card_sort_type.dart';
+import 'package:wistiq_project/src/core/enum/card_status.dart';
 import 'package:wistiq_project/src/core/errors/failure.dart';
 import 'package:wistiq_project/src/core/errors/result.dart';
 import 'package:wistiq_project/src/data/model/card_model.dart';
@@ -136,6 +137,70 @@ class CardRepositorySqflite implements CardRepository {
         where: '${CardTable.id} = ?',
         whereArgs: [id],
       );
+    });
+  }
+
+  @override
+  Future<Result<int, Failure>> getCardStatusCount(CardStatus cardStatus) {
+    return repoSafeExecute(() async {
+      final db = await _sqfliteService.database;
+      final result = await db.rawQuery('''
+          SELECT COUNT(*) as card_count
+          FROM ${CardTable.tableName}
+          WHERE ${CardTable.status} = ${cardStatus.value}
+        ''');
+      final count = result.first['card_count'] as int? ?? 0;
+      return count;
+    });
+  }
+
+  @override
+  Future<Result<int, Failure>> getCardStatusCountByCollectionId(
+    String collectionId,
+    CardStatus cardStatus,
+  ) {
+    return repoSafeExecute(() async {
+      final db = await _sqfliteService.database;
+      final result = await db.rawQuery(
+        '''
+          SELECT COUNT(dcp.${DeckCardPreferencesTable.cardId}) as card_count
+          FROM ${CollectionItemTable.tableName} ci
+          INNER JOIN ${DeckTable.tableName} d ON ci.${CollectionItemTable.deckId} = d.id
+          INNER JOIN ${DeckCardPreferencesTable.tableName} dcp ON d.id = dcp.${DeckCardPreferencesTable.deckId}
+          INNER JOIN ${CardTable.tableName} c ON dcp.${DeckCardPreferencesTable.cardId} = c.id
+          WHERE ci.${CollectionItemTable.collectionId} = ?
+          AND ci.${CollectionItemTable.isDeleted} = 0
+          AND dcp.${DeckCardPreferencesTable.isDeleted} = 0
+          AND c.${CardTable.status} = ?
+        ''',
+        [collectionId, cardStatus.value],
+      );
+      final count = result.first['card_count'] as int? ?? 0;
+      return count;
+    });
+  }
+
+  @override
+  Future<Result<int, Failure>> getCardStatusCountByDeckId(
+    String deckId,
+    CardStatus cardStatus,
+  ) {
+    return repoSafeExecute(() async {
+      final db = await _sqfliteService.database;
+      final result = await db.rawQuery(
+        '''
+          SELECT COUNT(*) as card_count
+          FROM ${DeckCardPreferencesTable.tableName} dcp
+          INNER JOIN ${CardTable.tableName} c ON dcp.${DeckCardPreferencesTable.cardId} = c.id
+          WHERE dcp.${DeckCardPreferencesTable.deckId} = ?
+          AND dcp.${DeckCardPreferencesTable.isDeleted} = 0
+          AND c.${CardTable.status} = ?
+        ''',
+        [deckId, cardStatus.value],
+      );
+
+      final count = result.first['card_count'] as int? ?? 0;
+      return count;
     });
   }
 }

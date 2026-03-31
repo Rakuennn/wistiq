@@ -33,6 +33,7 @@
     "retry": "Retry"
   },
   "collection": {
+    "title": "Collection",
     "create_title": "Create Collection",
     "name_label": "Collection Name",
     "no_collection_found": "No collection found",
@@ -41,13 +42,17 @@
     "cards_count": "{count} Cards"
   },
   "deck": {
+    "title": "Deck",
     "create_title": "Create Deck",
     "name_label": "Deck Name",
     "no_deck_found": "No Deck found",
     "create_deck": "Create Deck",
-    "cards_count": "{count} Cards"
+    "cards_count": "{count} Cards",
+    "add_decks": "Add Decks",
+    "search_deck_here": "Search deck here"
   },
   "card": {
+    "title": "Card",
     "create_title": "Create Card",
     "front_label": "Front",
     "back_label": "Back",

@@ -19,7 +19,9 @@ class FolderCardItem extends ConsumerWidget {
       action: DeleteSlideAction(
         borderRadius: AppSizes.kRadius25,
         padding: AppSizes.kPaddAll4,
-        onTap: () => ref.read(folderCardNotifierProvider.notifier).deleteCard(cardState.id),
+        onTap: () => ref
+            .read(folderCardNotifierProvider.notifier)
+            .deleteCard(cardState.id),
       ),
       child: Material(
         color: Colors.transparent,

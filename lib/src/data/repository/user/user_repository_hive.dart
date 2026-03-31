@@ -38,11 +38,14 @@ class UserRepositoryHive implements UserRepository {
   }
 
   @override
-  Future<Result<UserEntity?, Failure>> getUserById(String id) async {
+  Future<Result<UserEntity, Failure>> getUserById(String id) async {
     return await repoSafeExecute(() async {
       final userHive = _userBox.get(id);
+      if (userHive == null) {
+        throw NotFoundFailure('User not found');
+      }
 
-      final userEntity = userHive?.toUserEntity(id);
+      final userEntity = userHive.toUserEntity(id);
       return userEntity;
     });
   }

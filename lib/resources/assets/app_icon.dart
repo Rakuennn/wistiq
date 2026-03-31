@@ -10,3 +10,11 @@ class NavIcon {
   static final profileOutlineIcon = Assets.icons.navButtomIcons.profileOutlineIcon.svg();
   static final profileFilledIcon = Assets.icons.navButtomIcons.profileFilledIcon.svg();
 }
+
+class AppIcon {
+  static final starIcon = Assets.icons.starOutline;
+  static final starFilledIcon = Assets.icons.starFilled;
+  static final collectionIcon = Assets.icons.collection;
+  static final deckIcon = Assets.icons.deck;
+  static final cardIcon = Assets.icons.card;
+}

@@ -22,6 +22,14 @@ abstract class AppSizes {
   static double get kBottomSheetHandleHeight => 4.sp;
 
   // Padding
+  static EdgeInsets get folderScreenPadding =>
+      EdgeInsets.symmetric(horizontal: 24.sp, vertical: 16.sp);
+  static EdgeInsets get collectionScreenPadding =>
+      EdgeInsets.only(left: 16.sp, right: 16.sp, top: 12.sp, bottom: 0.sp);
+  static EdgeInsets get collectionAddedDeckPadding =>
+      EdgeInsets.symmetric(horizontal: 24.sp, vertical: 16.sp);
+  static EdgeInsets get deckScreenPadding =>
+      EdgeInsets.symmetric(horizontal: 24.sp, vertical: 16.sp);
   static EdgeInsets get kPaddAll4 => EdgeInsets.all(4.sp);
   static EdgeInsets get kPaddAll8 => EdgeInsets.all(8.sp);
   static EdgeInsets get kPaddAll16 => EdgeInsets.all(16.sp);
@@ -55,10 +63,17 @@ abstract class AppSizes {
   // Gap
   static SizedBox get kGapH4 => SizedBox(height: 4.h);
   static SizedBox get kGapH8 => SizedBox(height: 8.h);
+  static SizedBox get kGapH12 => SizedBox(height: 12.h);
   static SizedBox get kGapH16 => SizedBox(height: 16.h);
+  static SizedBox get kGapH20 => SizedBox(height: 20.h);
+  static SizedBox get kGapH24 => SizedBox(height: 24.h);
   static SizedBox get kGapH32 => SizedBox(height: 32.h);
 
+  static SizedBox get kGapW4 => SizedBox(width: 4.w);
   static SizedBox get kGapW8 => SizedBox(width: 8.w);
+  static SizedBox get kGapW12 => SizedBox(width: 12.w);
   static SizedBox get kGapW16 => SizedBox(width: 16.w);
+  static SizedBox get kGapW20 => SizedBox(width: 20.w);
+  static SizedBox get kGapW24 => SizedBox(width: 24.w);
   static SizedBox get kGapW32 => SizedBox(width: 32.w);
 }

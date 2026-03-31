@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:wistiq_project/resources/assets/app_icon.dart';
 import 'package:wistiq_project/resources/theme/app_sizes.dart';
 import 'package:wistiq_project/src/core/utils/screen_util.dart';
 import 'package:wistiq_project/src/core/widgets/slide_animation.dart';
@@ -20,7 +21,9 @@ class FolderDeckItem extends ConsumerWidget {
       action: DeleteSlideAction(
         borderRadius: AppSizes.kRadius25,
         padding: AppSizes.kPaddAll4,
-        onTap: () => ref.read(folderDeckNotifierProvider.notifier).deleteDeck(deckState.id),
+        onTap: () => ref
+            .read(folderDeckNotifierProvider.notifier)
+            .deleteDeck(deckState.id),
       ),
       child: Material(
         color: Colors.transparent,
@@ -37,7 +40,9 @@ class FolderDeckItem extends ConsumerWidget {
             ),
             child: Row(
               children: [
-                Expanded(child: Icon(Icons.book, size: 40.h)),
+                Expanded(
+                  child: AppIcon.deckIcon.svg(width: 40.w, height: 40.h),
+                ),
                 AppSizes.kGapW16,
                 Expanded(
                   flex: 2,
@@ -52,7 +57,9 @@ class FolderDeckItem extends ConsumerWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
-                        'deck.cards_count'.tr(namedArgs: {'count': deckState.cardCount}),
+                        'deck.cards_count'.tr(
+                          namedArgs: {'count': deckState.cardCount},
+                        ),
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],
@@ -61,13 +68,13 @@ class FolderDeckItem extends ConsumerWidget {
                 Center(
                   child: deckState.isFavorite
                       ? IconButton(
-                          icon: Icon(Icons.star),
+                          icon: AppIcon.starFilledIcon.svg(),
                           onPressed: () => ref
                               .read(folderDeckNotifierProvider.notifier)
                               .toggleFavorite(deckState.id),
                         )
                       : IconButton(
-                          icon: Icon(Icons.star_border),
+                          icon: AppIcon.starIcon.svg(),
                           onPressed: () => ref
                               .read(folderDeckNotifierProvider.notifier)
                               .toggleFavorite(deckState.id),

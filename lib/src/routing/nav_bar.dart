@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:wistiq_project/resources/assets/nav_icon.dart';
+import 'package:wistiq_project/resources/assets/app_icon.dart';
 import 'package:wistiq_project/src/core/utils/screen_util.dart';
 import 'package:wistiq_project/src/routing/router.gr.dart';
 

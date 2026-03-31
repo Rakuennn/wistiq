@@ -43,6 +43,7 @@ flutter:
   assets:
     - assets/icons/appbar_icons/
     - assets/icons/nav_buttom_icons/
+    - assets/icons/
     - assets/translations/
   uses-material-design: true
   

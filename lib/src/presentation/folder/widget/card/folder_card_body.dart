@@ -2,14 +2,16 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:wistiq_project/resources/assets/app_icon.dart';
 import 'package:wistiq_project/resources/theme/app_sizes.dart';
 import 'package:wistiq_project/src/core/utils/screen_util.dart';
-import 'package:wistiq_project/src/core/widgets/custom_pull_to_refresh.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:wistiq_project/src/core/widgets/shimmer_loading.dart';
 import 'package:wistiq_project/src/presentation/folder/provider/card/folder_card_notifier.dart';
 import 'package:wistiq_project/src/presentation/folder/widget/card/folder_card_create_dialog.dart';
 import 'package:wistiq_project/src/presentation/folder/widget/card/folder_card_item.dart';
 import 'package:wistiq_project/src/presentation/folder/widget/folder_card_skeleton.dart';
+import 'package:wistiq_project/src/presentation/folder/pages/folder_error_page.dart';
 
 class FolderCardBody extends HookConsumerWidget {
   const FolderCardBody({super.key});
@@ -21,7 +23,11 @@ class FolderCardBody extends HookConsumerWidget {
 
     void animateToTop() {
       if (scrollController.hasClients) {
-        scrollController.animateTo(0, duration: Duration(milliseconds: 300), curve: Curves.easeOut);
+        scrollController.animateTo(
+          0,
+          duration: Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
       }
     }
 
@@ -36,7 +42,8 @@ class FolderCardBody extends HookConsumerWidget {
 
     useEffect(() {
       void onScroll() {
-        if (scrollController.position.pixels >= scrollController.position.maxScrollExtent * 0.8) {
+        if (scrollController.position.pixels >=
+            scrollController.position.maxScrollExtent * 0.8) {
           ref.read(folderCardNotifierProvider.notifier).loadMore();
         }
       }
@@ -46,64 +53,50 @@ class FolderCardBody extends HookConsumerWidget {
     }, [scrollController]);
 
     return Padding(
-      padding: AppSizes.kPaddAll24,
-      child: CustomPullToRefresh(
-        onRefresh: () => ref.read(folderCardNotifierProvider.notifier).refresh(),
-        onAnimationComplete: () {
-          animateToTop();
-        },
-        child: cardState.when(
-          loading: () => Padding(
-            padding: AppSizes.kPaddAll8,
-            child: Column(
-              children: [
-                ShimmerLoading(child: FolderCardSkeleton()),
-                ShimmerLoading(child: FolderCardSkeleton()),
-                ShimmerLoading(child: FolderCardSkeleton()),
-              ],
+      padding: AppSizes.folderScreenPadding,
+      child: CustomScrollView(
+        controller: scrollController,
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+        slivers: [
+          CupertinoSliverRefreshControl(
+            onRefresh: () async {
+              final refreshFuture =
+                  ref.read(folderCardNotifierProvider.notifier).refresh();
+              final delayFuture = Future.delayed(const Duration(milliseconds: 600));
+              await Future.wait([refreshFuture, delayFuture]);
+            },
+          ),
+          cardState.when(
+          loading: () => SliverToBoxAdapter(
+            child: Padding(
+              padding: AppSizes.kPaddAll8,
+              child: Column(
+                children: [
+                  ShimmerLoading(child: FolderCardSkeleton()),
+                  ShimmerLoading(child: FolderCardSkeleton()),
+                  ShimmerLoading(child: FolderCardSkeleton()),
+                ],
+              ),
             ),
           ),
-          error: (error, stack) => ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            children: [
-              SizedBox(
-                height: ScreenUtil.screenHeight * 0.7,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'error.message'.tr(namedArgs: {'error': error.toString()}),
-                      style: Theme.of(context).textTheme.bodyLarge,
-                      textAlign: TextAlign.center,
-                    ),
-                    AppSizes.kGapH16,
-                    FilledButton(
-                      onPressed: () {
-                        ref.read(folderCardNotifierProvider.notifier).refresh();
-                      },
-                      child: Text('app.retry'.tr(), style: TextStyle(color: Colors.black)),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          error: (error, stackTrace) => SliverToBoxAdapter(
+            child: FolderErrorPage(
+              error: error.toString(),
+              onRetry: () =>
+                  ref.read(folderCardNotifierProvider.notifier).refresh(),
+            ),
           ),
           data: (data) {
             return data.cards.isEmpty
-                ? ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    children: [
-                      SizedBox(
+                ? SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: SizedBox(
                         height: ScreenUtil.screenHeight * 0.7,
                         child: Center(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
-                                Icons.credit_card,
-                                size: 64.sp,
-                                color: Theme.of(context).colorScheme.outline,
-                              ),
+                              AppIcon.cardIcon.svg(width: 64.w, height: 64.h),
                               AppSizes.kGapH16,
                               Text(
                                 'card.no_card_found'.tr(),
@@ -115,7 +108,8 @@ class FolderCardBody extends HookConsumerWidget {
                                 onPressed: () {
                                   showDialog(
                                     context: context,
-                                    builder: (context) => const FolderCardCreateDialog(),
+                                    builder: (context) =>
+                                        const FolderCardCreateDialog(),
                                   );
                                 },
                                 child: Text(
@@ -127,17 +121,16 @@ class FolderCardBody extends HookConsumerWidget {
                           ),
                         ),
                       ),
-                    ],
-                  )
-                : ListView.builder(
-                    controller: scrollController,
-                    physics: const AlwaysScrollableScrollPhysics(),
+                    )
+                : SliverList.builder(
                     itemCount: data.cards.length + (data.hasMore ? 1 : 0),
                     itemBuilder: (context, index) {
                       if (index == data.cards.length) {
                         return Padding(
                           padding: AppSizes.kPaddAll16,
-                          child: const Center(child: CircularProgressIndicator()),
+                          child: const Center(
+                            child: CircularProgressIndicator(),
+                          ),
                         );
                       }
                       final card = data.cards[index];
@@ -149,6 +142,7 @@ class FolderCardBody extends HookConsumerWidget {
                   );
           },
         ),
+        ],
       ),
     );
   }

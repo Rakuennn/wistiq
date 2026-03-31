@@ -24,7 +24,7 @@ class CreateCard {
         front: front,
         back: back,
         hint: '',
-        status: CardStatus.NEW,
+        status: CardStatus.ToLearn,
         isFavorite: false,
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),

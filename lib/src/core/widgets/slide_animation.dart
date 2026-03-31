@@ -10,7 +10,9 @@ class SlideAnimation extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = useAnimationController(duration: const Duration(milliseconds: 300));
+    final controller = useAnimationController(
+      duration: const Duration(milliseconds: 300),
+    );
 
     return GestureDetector(
       onHorizontalDragUpdate: (details) {
@@ -26,7 +28,10 @@ class SlideAnimation extends HookWidget {
       child: AnimatedBuilder(
         animation: controller,
         builder: (context, child) {
-          return Transform.translate(offset: Offset(-maxSlide * controller.value, 0), child: child);
+          return Transform.translate(
+            offset: Offset(-maxSlide * controller.value, 0),
+            child: child,
+          );
         },
         child: child,
       ),
@@ -35,7 +40,12 @@ class SlideAnimation extends HookWidget {
 }
 
 class SlidableItem extends StatelessWidget {
-  const SlidableItem({super.key, required this.action, required this.child, this.maxSlide = 100});
+  const SlidableItem({
+    super.key,
+    required this.action,
+    required this.child,
+    this.maxSlide = 100,
+  });
 
   final Widget action;
   final Widget child;

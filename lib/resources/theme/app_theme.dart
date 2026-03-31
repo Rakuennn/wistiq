@@ -51,6 +51,16 @@ class AppTheme {
         style: IconButton.styleFrom(overlayColor: colors.textPrimary),
       ),
       textTheme: TextTheme(
+        displayLarge: TextStyle(
+          color: colors.textPrimary,
+          fontSize: 48.sp,
+          fontWeight: FontWeight.normal,
+        ),
+        displayMedium: TextStyle(
+          color: colors.textPrimary,
+          fontSize: 24.sp,
+          fontWeight: FontWeight.normal,
+        ),
         headlineLarge: TextStyle(
           color: colors.textPrimary,
           fontSize: 32.sp,
@@ -76,6 +86,11 @@ class AppTheme {
           fontSize: 16.sp,
           fontWeight: FontWeight.w500,
         ),
+        titleSmall: TextStyle(
+          color: colors.textPrimary,
+          fontSize: 14.sp,
+          fontWeight: FontWeight.w500,
+        ),
         bodyLarge: TextStyle(
           color: colors.textPrimary,
           fontSize: 14.sp,
@@ -91,8 +106,41 @@ class AppTheme {
           fontSize: 8.sp,
           fontWeight: FontWeight.normal,
         ),
+        labelLarge: TextStyle(
+          color: colors.textPrimary,
+          fontSize: 14.sp,
+          fontWeight: FontWeight.w500,
+        ),
+        labelMedium: TextStyle(
+          color: colors.textPrimary,
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w500,
+        ),
+        labelSmall: TextStyle(
+          color: colors.textPrimary,
+          fontSize: 11.sp,
+          fontWeight: FontWeight.w500,
+        ),
       ),
       iconTheme: IconThemeData(color: colors.textPrimary, size: 24.sp),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colors.searchBarBackground,
+        focusColor: colors.searchBarBackground,
+        hoverColor: colors.searchBarBackground,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+          borderSide: BorderSide.none,
+        ),
+      ),
     );
   }
 }

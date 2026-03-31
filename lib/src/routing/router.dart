@@ -18,5 +18,8 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: ProfileRoute.page, path: Routes.profile.path),
       ],
     ),
+    AutoRoute(page: CollectionRoute.page, path: Routes.collection.path),
+    AutoRoute(page: CollectionAddedDecksRoute.page, path: Routes.collectionAddedDecks.path),
+    AutoRoute(page: DeckRoute.page, path: Routes.deck.path),
   ];
 }

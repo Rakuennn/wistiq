@@ -15,6 +15,7 @@ class AppColors {
   final Color border;
   final Color error;
   final Color success;
+  final Color searchBarBackground;
 
   const AppColors({
     required this.primary,
@@ -31,6 +32,7 @@ class AppColors {
     required this.border,
     required this.error,
     required this.success,
+    required this.searchBarBackground,
   });
 
   static const AppColors light = AppColors(
@@ -48,11 +50,12 @@ class AppColors {
     divider: Color(0xFFE5E7EB),
     error: Color(0xFFEF4444),
     success: Color(0xFF10B981),
+    searchBarBackground: Color(0xFF374151),
   );
 
   static const AppColors dark = AppColors(
     primary: Color(0xFFFFFFFF),
-    onPrimary: Color(0xFFFFFFFF),
+    onPrimary: Color(0xFF000000),
     secondary: Color(0x66FFFFFF),
     onSecondary: Color(0xFFFFFFFF),
     background: Color(0xFF242424),
@@ -65,5 +68,6 @@ class AppColors {
     divider: Color(0x66FFFFFF),
     error: Color(0xFFEF4444),
     success: Color(0xFF10B981),
+    searchBarBackground: Color(0xFF484848),
   );
 }

@@ -21,9 +21,50 @@ class $AssetsIconsGen {
   $AssetsIconsAppbarIconsGen get appbarIcons =>
       const $AssetsIconsAppbarIconsGen();
 
+  /// File path: assets/icons/card.svg
+  SvgGenImage get card => const SvgGenImage('assets/icons/card.svg');
+
+  /// File path: assets/icons/collection.svg
+  SvgGenImage get collection =>
+      const SvgGenImage('assets/icons/collection.svg');
+
+  /// File path: assets/icons/deck.svg
+  SvgGenImage get deck => const SvgGenImage('assets/icons/deck.svg');
+
   /// Directory path: assets/icons/nav_buttom_icons
   $AssetsIconsNavButtomIconsGen get navButtomIcons =>
       const $AssetsIconsNavButtomIconsGen();
+
+  /// File path: assets/icons/star_filled.svg
+  SvgGenImage get starFilled =>
+      const SvgGenImage('assets/icons/star_filled.svg');
+
+  /// File path: assets/icons/star_outline.svg
+  SvgGenImage get starOutline =>
+      const SvgGenImage('assets/icons/star_outline.svg');
+
+  /// File path: assets/icons/streak.svg
+  SvgGenImage get streak => const SvgGenImage('assets/icons/streak.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    card,
+    collection,
+    deck,
+    starFilled,
+    starOutline,
+    streak,
+  ];
+}
+
+class $AssetsTranslationsGen {
+  const $AssetsTranslationsGen();
+
+  /// File path: assets/translations/en.json
+  String get en => 'assets/translations/en.json';
+
+  /// List of all assets
+  List<String> get values => [en];
 }
 
 class $AssetsIconsAppbarIconsGen {
@@ -86,6 +127,16 @@ class $AssetsIconsNavButtomIconsGen {
   SvgGenImage get decksOutlineIcon =>
       const SvgGenImage('assets/icons/nav_buttom_icons/decks_outline_icon.svg');
 
+  /// File path: assets/icons/nav_buttom_icons/favorite_filled.icon.svg
+  SvgGenImage get favoriteFilledIcon => const SvgGenImage(
+    'assets/icons/nav_buttom_icons/favorite_filled.icon.svg',
+  );
+
+  /// File path: assets/icons/nav_buttom_icons/favorite_outline.icon.svg
+  SvgGenImage get favoriteOutlineIcon => const SvgGenImage(
+    'assets/icons/nav_buttom_icons/favorite_outline.icon.svg',
+  );
+
   /// File path: assets/icons/nav_buttom_icons/home_filled_icon.svg
   SvgGenImage get homeFilledIcon =>
       const SvgGenImage('assets/icons/nav_buttom_icons/home_filled_icon.svg');
@@ -108,6 +159,8 @@ class $AssetsIconsNavButtomIconsGen {
   List<SvgGenImage> get values => [
     decksFilledIcon,
     decksOutlineIcon,
+    favoriteFilledIcon,
+    favoriteOutlineIcon,
     homeFilledIcon,
     homeOutlineIcon,
     profileFilledIcon,
@@ -119,6 +172,7 @@ class Assets {
   const Assets._();
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
+  static const $AssetsTranslationsGen translations = $AssetsTranslationsGen();
 }
 
 class AssetGenImage {
